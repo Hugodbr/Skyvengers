@@ -1,4 +1,4 @@
-#include "any_vector.hpp"
+#include "tasy_any_vector.hpp"
 #include <iostream>
 #include <limits>
 
@@ -36,12 +36,12 @@ std::ostream &operator<<(std::ostream &os, const custom &c) {
 }
 
 int main(void) {
-    any_vector vec{};
+    tasy::any_vector vec{};
     vec.reserve<custom>(8);
     for (size_t i = 0; i < 5; ++i) {
         vec.push<custom>(i * 10);
     }
-    for (size_t i = 0; i < vec.size; ++i) {
+    for (size_t i = 0; i < vec.size(); ++i) {
         std::cout << "Element " << i << ": " << vec.at<custom>(i) << std::endl;
     }
     
@@ -49,16 +49,19 @@ int main(void) {
     std::cout << "After emplace: " << vec.at<custom>(5) << std::endl;
     
     vec.pop<custom>();
-    std::cout << "After pop, size: " << vec.size << std::endl;
+    std::cout << "After pop, size: " << vec.size() << std::endl;
     vec.swap_last_pop<custom>(1);
     std::cout << "After swap_last_pop at index 1:" << std::endl;
-    for (size_t i = 0; i < vec.size; ++i) {
+    for (size_t i = 0; i < vec.size(); ++i) {
         std::cout << "Element " << i << ": " << vec.at<custom>(i) << std::endl;
     }
     vec.truncate<custom>(2);
     vec.shrink<custom>(2);
-    std::cout << "After truncate to size 2, size: " << vec.size << std::endl;
+    std::cout << "After truncate to size 2, size: " << vec.size() << std::endl;
     
+    tasy::any_vector other_vec = {custom{1ull}, custom{2ull}, custom{3ull}};
+    vec.destroy<custom>();
+    vec = std::move(other_vec);
     vec.destroy<custom>();
     return 0;
 }

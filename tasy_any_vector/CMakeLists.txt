@@ -7,4 +7,4 @@ project(any_vec)
         -Wextra
         -Wpedantic
     )
-    add_executable(${PROJECT_NAME} main.cpp)
+    add_executable(${PROJECT_NAME} main.cpp tasy_any_vector.cpp)
