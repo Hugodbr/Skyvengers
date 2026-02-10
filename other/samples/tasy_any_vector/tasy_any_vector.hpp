@@ -10,9 +10,43 @@
 
 namespace tasy {
     struct any_vector {
+        //Stored elements
         void *values{nullptr};
+        //Number of valid elements stored right now
         std::size_t used_size{0ull};
+        //Number of possible elements
         std::size_t allocation_size{0ull};
+
+        //ITERATORS--------------------------------------------------------------------------
+        template <class T>
+        struct View{
+            any_vector* v;
+            struct iterator{
+                T* p;
+                T& operator*() const{return *p;}
+                iterator& operator++(){++p; return *this; }
+                friend bool operator != (const iterator& a, const iterator& b){
+                    return a.p != b.p;
+                }
+            };
+            T* begin_pt(){
+                return static_cast<T*>(v->values);
+            }
+            T* end_pt(){
+                return (static_cast<T*>(v->values)+v->used_size);
+            }
+            iterator begin() {
+                return iterator{static_cast<T*>(v->values)}; 
+            }
+            iterator end() {
+                return iterator{ static_cast<T*>(v->values)+v->used_size};
+            }
+        };
+        template<class T>
+        View<T> as(){ 
+            return View<T>{this};
+        }
+        //----------------------------------------------------------------------------------------
 
         ~any_vector();
         template <typename T>
