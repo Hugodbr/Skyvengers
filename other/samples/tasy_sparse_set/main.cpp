@@ -2,7 +2,7 @@
 #include <iostream>
 int main(){
     tasy::sparse_set set;
-    for (int& P : set.as<int>()) {
+    for (int& P : set.iter<int>()) {
         std::cout << P << ", ";
     }
 }

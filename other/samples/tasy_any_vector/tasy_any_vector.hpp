@@ -38,11 +38,25 @@ namespace tasy {
             iterator end() {
                 return static_cast<T*>(vec.values) + vec.used_size;
             }
+            iterator index(size_t index){
+                if(index >= vec.used_size){
+                    assert(false && "Iterator to element with this index could not be retrieved in call to any_vector::view::index");
+                    exit(EXIT_FAILURE);
+                }
+                return static_cast<T*>(vec.values) + index;
+            }
             const_iterator begin() const {
                 return static_cast<const T*>(vec.values);
             }
             const_iterator end() const {
                 return static_cast<const T*>(vec.values) + vec.used_size;
+            }
+            const_iterator index(size_t index) const {
+                if(index >= vec.used_size){
+                    assert(false && "Iterator to element with this index could not be retrieved in call to any_vector::view::index");
+                    exit(EXIT_FAILURE);
+                }
+                return static_cast<const T*>(vec.values) + index;
             }
         };
 
@@ -275,6 +289,7 @@ namespace tasy {
     }
 
 
+   
     template <typename T>
     inline void any_vector::insert(const std::size_t index, const T &value) {
         if (index > used_size) {
