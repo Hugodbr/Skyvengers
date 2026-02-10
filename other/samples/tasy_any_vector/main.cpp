@@ -52,9 +52,13 @@ int main(void) {
     std::cout << "After pop, size: " << vec.size() << std::endl;
     vec.swap_last_pop<custom>(1);
     std::cout << "After swap_last_pop at index 1:" << std::endl;
-    for (size_t i = 0; i < vec.size(); ++i) {
-        std::cout << "Element " << i << ": " << vec.at<custom>(i) << std::endl;
+    
+    std::size_t i = 0;
+    for (const auto value : vec.iter<custom>()) {
+        std::cout << "Element " << i << ": " << value << std::endl;
+        ++i;
     }
+
     vec.truncate<custom>(2);
     vec.shrink<custom>(2);
     std::cout << "After truncate to size 2, size: " << vec.size() << std::endl;

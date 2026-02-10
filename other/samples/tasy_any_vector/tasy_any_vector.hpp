@@ -4,6 +4,8 @@
 #include <cstdlib>
 #include <memory>
 #include <utility>
+#include <type_traits>
+#include <initializer_list>
 
 // TODO: migrate to `tasy::panic` and alike in `tasy_error.hpp`. Instead of just the default `assert` and `std::exit`.
 #include <cassert>
@@ -18,34 +20,36 @@ namespace tasy {
         std::size_t allocation_size{0ull};
 
         //ITERATORS--------------------------------------------------------------------------
-        template <class T>
-        struct View{
-            any_vector* v;
-            struct iterator{
-                T* p;
-                T& operator*() const{return *p;}
-                iterator& operator++(){++p; return *this; }
-                friend bool operator != (const iterator& a, const iterator& b){
-                    return a.p != b.p;
-                }
-            };
-            T* begin_pt(){
-                return static_cast<T*>(v->values);
-            }
-            T* end_pt(){
-                return (static_cast<T*>(v->values)+v->used_size);
-            }
+        template <typename T>
+        struct view {
+            using any_vector_ref = std::conditional_t<
+                std::is_const_v<T>,
+                const any_vector&,
+                any_vector&
+            >;
+            any_vector_ref vec;
+
+            using iterator = T *;
+            using const_iterator = const T *;
+
             iterator begin() {
-                return iterator{static_cast<T*>(v->values)}; 
+                return static_cast<T*>(vec.values);
             }
             iterator end() {
-                return iterator{ static_cast<T*>(v->values)+v->used_size};
+                return static_cast<T*>(vec.values) + vec.used_size;
+            }
+            const_iterator begin() const {
+                return static_cast<const T*>(vec.values);
+            }
+            const_iterator end() const {
+                return static_cast<const T*>(vec.values) + vec.used_size;
             }
         };
-        template<class T>
-        View<T> as(){ 
-            return View<T>{this};
-        }
+
+        template <typename T>
+        view<T> iter();
+        template <typename T>
+        view<const T> iter() const;
         //----------------------------------------------------------------------------------------
 
         ~any_vector();
@@ -149,7 +153,18 @@ namespace tasy {
     };
 
     template <typename T>
-    inline void any_vector::destroy() {
+    inline any_vector::view<T> any_vector::iter() {
+        return view<T>{*this};
+    }
+    template <typename T>
+    inline any_vector::view<const T> any_vector::iter() const {
+        return view<const T>{*this};
+    }
+    
+
+    template <typename T>
+    inline void any_vector::destroy()
+    {
         if (values != nullptr) {
             for (std::size_t i = 0; i < used_size; ++i) {
                 T *const ptr = &this->operator[]<T>(i);
@@ -161,7 +176,7 @@ namespace tasy {
         used_size = 0;
         allocation_size = 0;
     }
-    
+
     template <typename T>
     inline any_vector::any_vector(const std::size_t initial_size, const T &default_value) {
         extend_with<T>(initial_size, default_value);

@@ -1,7 +1,8 @@
-## LINKTIME
+# LINKTIME
+
 Pedro Pablo mencionó que preferiría que usasemos otra opción
 
-Uso de extern: https://learn.microsoft.com/es-es/cpp/cpp/extern-cpp?view=msvc-170
+Uso de extern: <https://learn.microsoft.com/es-es/cpp/cpp/extern-cpp?view=msvc-170>
 
 - Las funciones en los .h/.hpp deben ir precedidas del modificador extern
 - La función main esta en el juego y llama a la función principal del motor
@@ -18,7 +19,7 @@ Uso de extern: https://learn.microsoft.com/es-es/cpp/cpp/extern-cpp?view=msvc-17
 
 ## RUNTIME
 
-uso de __dclspec (específico de microsoft) https://learn.microsoft.com/en-us/cpp/cpp/declspec?view=msvc-170
+uso de __dclspec (específico de microsoft) <https://learn.microsoft.com/en-us/cpp/cpp/declspec?view=msvc-170>
 
 - El ejecutable es el motor.
 - Las funciones en el game a las que deba poder acceder el motor (o viceversa) deberán ir precedidas de __dclspec(dllexport). Lo que en el motor final, serán a grandes rasgos gameInit(), gameLoop(), gameExit()
