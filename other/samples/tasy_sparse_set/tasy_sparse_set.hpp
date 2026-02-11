@@ -52,10 +52,6 @@ public:
     ~sparse_set();
 
     sparse_set() = default;
-    template <typename T>
-    explicit sparse_set(const std::size_t initialSize, const T& defaultValue);
-    template <typename T>
-    sparse_set(std::initializer_list<T> initList);
     //By Ref
     sparse_set(const sparse_set &other) = delete;
     sparse_set &operator=(const sparse_set &other) = delete;
@@ -81,64 +77,38 @@ public:
         const_iterator begin() const;
         const_iterator end() const;
     };
-
-    // template <typename T>
-    // struct view_key {
-    //     using sparse_set_ref = std::conditional_t<
-    //         std::is_const_v<T>,
-    //         const sparse_set&,
-    //         sparse_set&
-    //     >;
-    //     sparse_set_ref set;
-    //     using iterator = T *;
-    //     using const_iterator = const T *;
-
-    //     iterator begin();
-    //     iterator end();
-
-    //     const_iterator begin() const;
-    //     const_iterator end() const;
-    // };
-    
     template<typename T>
     view<T> iter();
     template<typename T>
     view<const T> iter() const;
-
-    /*Para ITERAR SOBRE UN SPARSE SET set se hace así:
-        sparse_set s;
-        for(auto& cmp : s.as<transformComponent>())
-        {
-        }
-    */
     //CAPACITY---------------------------------------------------------------
-    /**
+    /**X
      * Returns true if the number of elements in this container equals zero
      */
     bool empty(){return data.used_size==0;}
-    /**
+    /**X
      * Returns number of existing elements in this container
      */
     size_t size(){return data.used_size; }
     /**
      * Returns total number of elements that this container could hold
      */
-    size_t max_size(){return size_t{0};}
+    //size_t max_size(){data.}
 
     //MODIFIERS---------------------------------------------------
-    /**
+    /**X
      * Erase all elements from the container
      * After this call, size() returns zero.
      **/
     template<typename T>
     void clear();
-    /**
+    /**X
      * Insert element if its not already contained, otherwise does nothing
      * Returns a pair consisting of an iterator to the inserted element (or to the element that prevented the insertion) and a bool value set to true if and only if the insertion took place.
     **/
     template<class T>
     std::pair<typename view<T>::iterator,bool> insert(const sparse_set::key_t key, T&& value);
-    /**
+    /**X
      * If there was already an element at position key assigns value to that element
      * Otherwise inserts the element as if by insert
      * Returns true if the insertion took place and false if the assignment took place. The iterator component is pointing at the element that was inserted or updated.
@@ -146,7 +116,7 @@ public:
     template<class T>
     std::pair<typename view<T>::iterator,bool> insert_or_assign(const sparse_set::key_t key, T&& value);
 
-    /**
+    /**X
      * Inserts a new element into the container constructed in place with the given args only if there is no element with the key in the container. Otherwise does nothing
      * The constructor of the element is called with the arguments given in args
      * Returns a pair consisting of an iterator to the inserted element (or to the element that prevented the insertion) and a bool value set to true if and only if the insertion took place.
@@ -154,7 +124,7 @@ public:
     template<class T, class... Args>
     std::pair<typename view<T>::iterator,bool>  emplace(const sparse_set::key_t key, Args&&... args);
 
-    /**
+    /**X
      * Remove element with index key from container. This does not call its destructor.
      * Returns true if the element was erased, false if there was not an element to erase with that key
      */
@@ -168,7 +138,7 @@ public:
     template <class T>
     void swap(sparse_set& other);
     */
-    /**
+    /**X
      * Eliminates from the container element in position key and returns it
      */
     template <class T>
@@ -177,26 +147,27 @@ public:
     // Does it make sense to merge two sparseSets?
     //void merge(sparse_set& other);
 
-    /** 
+    /** X
      * Returns a reference to the value of the element with specified key. 
      * If no such element exists, an exception of type std::out_of_range is thrown.
     */
     template <class T>
     T& at(const sparse_set::key_t key);
-    /** 
+    /** X
      * Returns a reference to the value of the element with specified key. 
      * If no such element exists, an exception of type std::out_of_range is thrown.
     */
     template <class T>
     const T& at(const sparse_set::key_t key) const;
 
-    /**
+    /**X
      * Returns a reference to the value stored in index key, performing an insertion if such key does not already exist
+       Sentaxis necesaria: set.operator[]<int>(2)
      */
     template <typename T>
     T& operator[](const sparse_set::key_t key);
 
-    /**
+    /**X
      * Returns the number of elements with key that compares equal to the specified argument key, which is either ​0​ or 1 since this container does not allow duplicates.
      */
     template <typename T>
@@ -224,20 +195,20 @@ public:
 
 template <typename T>
 sparse_set::view<T>::iterator sparse_set::view<T>::begin() {
-    return set.data.template iter<T>().begin();
+    return set.data.iter<T>().begin();
 }
 template <typename T>
 sparse_set::view<T>::iterator sparse_set::view<T>::end() {
-    return set.data.template iter<T>().end();
+    return set.data.iter<T>().end();
 }
 
 template <typename T>
 sparse_set::view<T>::const_iterator sparse_set::view<T>::begin() const {
-    return set.data.template iter<T>().begin();
+    return set.data.iter<T>().begin();
 }
 template <typename T>
 sparse_set::view<T>::const_iterator sparse_set::view<T>::end() const {
-    return set.data.template iter<T>().end();
+    return set.data.iter<T>().end();
 }
 
 template <class T>
@@ -326,7 +297,7 @@ T sparse_set::extract(const sparse_set::key_t key){
         exit(EXIT_FAILURE);
     }
     //Copy value
-    T extracted_elem = data.at<T>(key);
+    T extracted_elem = data.at<T>(indices[key]);
     if(!erase<T>(key)){
         assert(false && "error: no element was erased, but an element to be erased was created at the beginning of the function in call to extract<T>()");
         exit(EXIT_FAILURE);
@@ -339,7 +310,7 @@ T& sparse_set::at(const sparse_set::key_t key){
         assert(false && "error: there is no valid element to return with this key in call to at<T>()");
         exit(EXIT_FAILURE);
     }
-    return data.at<T>(key);
+    return data.at<T>(indices[key]);
 
 }
 template <class T>
@@ -348,19 +319,19 @@ const T& sparse_set::at(const sparse_set::key_t key) const{
         assert(false && "error: there is no valid element to return with this key in call to at<T>()");
         exit(EXIT_FAILURE);
     }
-    return data.at<T>(key);
+    return data.at<T>(indices[key]);
 }
 template <typename T>
 T& sparse_set::operator[](const sparse_set::key_t key){
     //If the position is greater that the current reserved elements we create a new element at the specified position
-    if(key >= data.allocation_size){
-        if(!this->insert<T>(key,T())){
+    if(key >= data.allocation_size || indices[key] == UNUSED){
+        if(!insert<T>(key,T()).second){
             assert(false && "error: a new element at key position could not be created in call to operator[]<T>()");
             exit(EXIT_FAILURE);
         }
         // a new element was inserted, therefore we can return it
     }
-    return this->at<T>(key);
+    return at<T>(key);
 }
 template <typename T>
 int sparse_set::count(const sparse_set::key_t key){
@@ -375,7 +346,11 @@ typename sparse_set::view<T>::iterator sparse_set::find(const sparse_set::key_t 
 
 template <typename T>
 sparse_set::key_t sparse_set::getKey(typename sparse_set::view<T>::iterator it){
-    return key_t{std::distance(data.template iter<T>().begin(), it)};
+    if(it < data.iter<T>().begin() || it >= data.iter<T>().end()){
+        assert(false && "Non valid iterator in call to function sparse_set::getKey()");
+        exit(EXIT_FAILURE);
+    }
+    return keys[std::distance(data.iter<T>().begin(), it)];
 }
 
 template <typename T>
@@ -390,10 +365,8 @@ void sparse_set::extendToFit(sparse_set::key_t new_size){
     }
 
     tasy::sparse_set::key_t number_of_new_elems = new_size-data.allocation_size;
-    //keys.resize(new_size);
     indices.resize(new_size);
     for(sparse_set::key_t i = data.allocation_size; i < new_size; ++i){
-        //keys[i] = UNUSED;
         indices[i] = UNUSED;
     }
     data.reserve<T>(number_of_new_elems);
