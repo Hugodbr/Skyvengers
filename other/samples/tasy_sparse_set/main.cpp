@@ -12,6 +12,7 @@ int main(){
     for (int& P : set.iter<int>()) {
         output += std::to_string(P) + ", ";
     }
-    output += std::to_string(set.contains<int>(6)) + ", ";
+    tasy::sparse_set::view<int>::iterator ss = set.find<int>(5);
+    output += std::to_string(set.getKey<int>(ss)) + ", ";
     set.clear<int>();
 }
