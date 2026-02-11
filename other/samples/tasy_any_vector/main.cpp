@@ -54,7 +54,7 @@ int main(void) {
     std::cout << "After swap_last_pop at index 1:" << std::endl;
     
     std::size_t i = 0;
-    for (const auto value : vec.iter<custom>()) {
+    for (const auto &value : vec.iter<custom>()) {
         std::cout << "Element " << i << ": " << value << std::endl;
         ++i;
     }
