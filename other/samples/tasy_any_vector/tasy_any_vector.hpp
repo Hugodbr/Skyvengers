@@ -58,6 +58,7 @@ namespace tasy {
         //----------------------------------------------------------------------------------------
 
         ~any_vector();
+        void destroy_unchecked();
         template <typename T>
         void destroy();
 
@@ -170,16 +171,11 @@ namespace tasy {
     template <typename T>
     inline void any_vector::destroy()
     {
-        if (values != nullptr) {
-            for (std::size_t i = 0; i < used_size; ++i) {
-                T *const ptr = &this->operator[]<T>(i);
-                std::destroy_at(ptr);
-            }
+        for (std::size_t i = 0; i < used_size; ++i) {
+            T *const ptr = &this->operator[]<T>(i);
+            std::destroy_at(ptr);
         }
-        std::free(values);
-        values = nullptr;
-        used_size = 0;
-        allocation_size = 0;
+        destroy_unchecked();
     }
 
     template <typename T>
@@ -205,14 +201,12 @@ namespace tasy {
             T *const new_values = static_cast<T*>(
                 std::calloc(new_capacity, sizeof(T))
             );
-            if (values != nullptr) {
-                for (std::size_t i = 0; i < used_size; ++i) {
-                    T *const old = &this->operator[]<T>(i);
-                    std::construct_at<T>(new_values + i, std::move(*old));
-                    std::destroy_at(old);
-                }
-                std::free(values);
+            for (std::size_t i = 0; i < used_size; ++i) {
+                T *const old = &this->operator[]<T>(i);
+                std::construct_at<T>(new_values + i, std::move(*old));
+                std::destroy_at(old);
             }
+            std::free(values);
             values = new_values;
             allocation_size = new_capacity;
         }

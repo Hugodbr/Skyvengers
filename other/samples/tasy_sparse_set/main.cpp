@@ -1,6 +1,7 @@
 #include "tasy_sparse_set.hpp"
 #include <iostream>
 #include <string>
+
 int main(){
     tasy::sparse_set set;
     set.insert<int>(2, 10);

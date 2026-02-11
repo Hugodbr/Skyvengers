@@ -10,6 +10,7 @@
 #include "../tasy_any_vector/tasy_any_vector.hpp"
 
 namespace tasy{
+// XXX: maybe rename to any_sparse_set? since it is type erased like any_vector
 struct sparse_set{
     using index_t = size_t;
     using key_t = size_t;
@@ -63,7 +64,7 @@ public:
     //sparse_set(sparse_set &&other) noexcept;
 
     //ITERATORS---------------------------------------------------------------
-    template <class T>
+    template <typename T>
     struct view {
         using sparse_set_ref = std::conditional_t<
             std::is_const_v<T>,
@@ -80,10 +81,30 @@ public:
         const_iterator begin() const;
         const_iterator end() const;
     };
-    template<class T>
+
+    // template <typename T>
+    // struct view_key {
+    //     using sparse_set_ref = std::conditional_t<
+    //         std::is_const_v<T>,
+    //         const sparse_set&,
+    //         sparse_set&
+    //     >;
+    //     sparse_set_ref set;
+    //     using iterator = T *;
+    //     using const_iterator = const T *;
+
+    //     iterator begin();
+    //     iterator end();
+
+    //     const_iterator begin() const;
+    //     const_iterator end() const;
+    // };
+    
+    template<typename T>
     view<T> iter();
-    template<class T>
+    template<typename T>
     view<const T> iter() const;
+
     /*Para ITERAR SOBRE UN SPARSE SET set se hace así:
         sparse_set s;
         for(auto& cmp : s.as<transformComponent>())
@@ -382,13 +403,13 @@ template <typename T>
 inline sparse_set::sparse_set(const std::size_t initialSize, const T &defaultValue) {
     (void)initialSize;
     (void)defaultValue;
-    assert(false && "unimplemented: constructor with initial size and default value in call to sparse_set::sparse_set<T>()");
+    assert(false && "unimplemented: // TODO: constructor with initial size and default value in call to sparse_set::sparse_set<T>()");
     std::exit(EXIT_FAILURE);
 }
 template <typename T>
 inline sparse_set::sparse_set(std::initializer_list<T> initList) {
     (void)initList;
-    assert(false && "unimplemented: constructor with initializer list in call to sparse_set::sparse_set<T>()");
+    assert(false && "unimplemented: // TODO: constructor with initializer list in call to sparse_set::sparse_set<T>()");
     std::exit(EXIT_FAILURE);
 }
 }

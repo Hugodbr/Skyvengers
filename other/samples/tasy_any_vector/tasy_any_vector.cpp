@@ -11,12 +11,16 @@ namespace tasy {
             );
             std::exit(EXIT_FAILURE);
         }
+        destroy_unchecked();
+    }
+
+    void any_vector::destroy_unchecked() {
         std::free(values);
         values = nullptr;
         used_size = 0;
         allocation_size = 0;
     }
-    
+
     any_vector &any_vector::operator=(any_vector &&other) {
         if (used_size > 0) {
             assert(
