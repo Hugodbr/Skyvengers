@@ -357,7 +357,7 @@ typename sparse_set::view<T>::iterator sparse_set::find(const sparse_set::key_t 
 
 template <typename T>
 sparse_set::key_t sparse_set::getKey(typename sparse_set::view<T>::iterator it){
-    return key_t{std::distance(data.template iter<T>().begin(), it)};
+    return key_t{std::distance(data.iter<T>().begin(), it)};
 }
 
 template <typename T>
