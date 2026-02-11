@@ -38,7 +38,7 @@ namespace tasy {
             iterator end() {
                 return static_cast<T*>(vec.values) + vec.used_size;
             }
-            iterator index(size_t index){
+            iterator getIteratorByIndex(size_t index){
                 if(index >= vec.used_size){
                     assert(false && "Iterator to element with this index could not be retrieved in call to any_vector::view::index");
                     exit(EXIT_FAILURE);
@@ -51,17 +51,42 @@ namespace tasy {
             const_iterator end() const {
                 return static_cast<const T*>(vec.values) + vec.used_size;
             }
-            const_iterator index(size_t index) const {
+            const_iterator getIteratorByIndex(size_t index) const {
                 if(index >= vec.used_size){
                     assert(false && "Iterator to element with this index could not be retrieved in call to any_vector::view::index");
                     exit(EXIT_FAILURE);
                 }
                 return static_cast<const T*>(vec.values) + index;
             }
+            size_t getIndexByIterator(const_iterator it) const{
+                if(it < begin() || it > end()){
+                    assert(false && "Iterator out of bounds in call to any_vector::view::getIndexByIterator const");
+                }
+                return it - static_cast<const T*>(vec.values);
+            }
+            size_t getIndexByIterator(iterator it){
+                if(it < begin() || it > end()){
+                    assert(false && "Iterator out of bounds in call to any_vector::view::getIndexByIterator");
+                }
+                return it - static_cast<T*>(vec.values);
+            }
+
         };
 
+        /**
+         * Method to be able to iterate over a tasy_any_vector
+         * Usa as:
+         * for(auto& component : tasy_any_vector_instance.iter<componentType>()){
+         * }
+         */
         template <typename T>
         view<T> iter();
+        /**
+         * Method to be able to iterate over a tasy_any_vector
+         * Usa as:
+         * for(auto& component : tasy_any_vector_instance.iter<componentType>()){
+         * }
+         */
         template <typename T>
         view<const T> iter() const;
         //----------------------------------------------------------------------------------------
