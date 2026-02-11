@@ -52,9 +52,10 @@ public:
     ~sparse_set();
 
     sparse_set() = default;
-    //By Ref
-    sparse_set(const sparse_set &other) = delete;
-    sparse_set &operator=(const sparse_set &other) = delete;
+    template <typename T>
+    sparse_set(const std::size_t initialSize, const T &default_value);
+    template <typename T>
+    sparse_set(std::initializer_list<T> init_list);
     //By move
     //sparse_set &operator=(sparse_set &&other);
     //sparse_set(sparse_set &&other) noexcept;
@@ -195,20 +196,20 @@ public:
 
 template <typename T>
 sparse_set::view<T>::iterator sparse_set::view<T>::begin() {
-    return set.data.iter<T>().begin();
+    return set.data.template iter<T>().begin();
 }
 template <typename T>
 sparse_set::view<T>::iterator sparse_set::view<T>::end() {
-    return set.data.iter<T>().end();
+    return set.data.template iter<T>().end();
 }
 
 template <typename T>
 sparse_set::view<T>::const_iterator sparse_set::view<T>::begin() const {
-    return set.data.iter<T>().begin();
+    return set.data.template iter<T>().begin();
 }
 template <typename T>
 sparse_set::view<T>::const_iterator sparse_set::view<T>::end() const {
-    return set.data.iter<T>().end();
+    return set.data.template iter<T>().end();
 }
 
 template <class T>
