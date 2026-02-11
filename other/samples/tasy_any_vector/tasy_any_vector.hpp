@@ -32,12 +32,9 @@ namespace tasy {
             using iterator = T *;
             using const_iterator = const T *;
 
-            iterator begin() {
-                return static_cast<T*>(vec.values);
-            }
-            iterator end() {
-                return static_cast<T*>(vec.values) + vec.used_size;
-            }
+            iterator begin();
+            iterator end();
+            // TODO: @warning @Eric11195, @ChichoRD suggest use `std::next` in call site
             iterator index(size_t index){
                 if(index >= vec.used_size){
                     assert(false && "Iterator to element with this index could not be retrieved in call to any_vector::view::index");
@@ -45,12 +42,9 @@ namespace tasy {
                 }
                 return static_cast<T*>(vec.values) + index;
             }
-            const_iterator begin() const {
-                return static_cast<const T*>(vec.values);
-            }
-            const_iterator end() const {
-                return static_cast<const T*>(vec.values) + vec.used_size;
-            }
+            const_iterator begin() const;
+            const_iterator end() const;
+            // TODO: @warning @Eric11195, @ChichoRD suggest use `std::next` in call site
             const_iterator index(size_t index) const {
                 if(index >= vec.used_size){
                     assert(false && "Iterator to element with this index could not be retrieved in call to any_vector::view::index");
@@ -465,6 +459,24 @@ namespace tasy {
     }
     inline std::size_t any_vector::capacity() const {
         return allocation_size;
+    }
+    
+    
+    template <typename T>
+    inline any_vector::view<T>::iterator any_vector::view<T>::begin() {
+        return static_cast<T*>(vec.values);
+    }
+    template <typename T>
+    inline any_vector::view<T>::iterator any_vector::view<T>::end() {
+        return static_cast<T*>(vec.values) + vec.used_size;
+    }
+    template <typename T>
+    inline any_vector::view<T>::const_iterator any_vector::view<T>::begin() const {
+        return static_cast<const T*>(vec.values);
+    }
+    template <typename T>
+    inline any_vector::view<T>::const_iterator any_vector::view<T>::end() const {
+        return static_cast<const T*>(vec.values) + vec.used_size;
     }
 }
 
