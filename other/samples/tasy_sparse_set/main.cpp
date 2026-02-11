@@ -15,6 +15,5 @@ int main(){
     }
     tasy::sparse_set::view<int>::iterator ss = set.find<int>(5);
     output += std::to_string(set.getKey<int>(ss)) + ", ";
-    std::cout << output << std::endl;
     set.clear<int>();
 }

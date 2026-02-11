@@ -97,13 +97,37 @@ for (const auto &[entity, alive, healthy] : healthy_view) {
 
 #### Componentes built-in
 
-<!-- TODO -->
+##### Componente `tasy::node`
+
+```c++
+struct tasy::node {
+    std::size_t index;
+    tasy::position position;
+};
+```
+
+<!-- TODO: Ogre, scene (stack) frame -->
+
+##### Componente `tasy::mesh`
+
+```c++
+struct tasy::mesh {
+    std::size_t index;
+    /* 
+    * I think Ogre's meshes can be indexed within the Ogre::SceneNode.
+    * So no need to store instead the name of the mesh or Ogre::SubEntity
+    *
+    * std::array<char, 8> name;
+    * std::size_t size;
+    */ 
+};
+```
 
 ### Recursos
 
 <!-- TODO -->
 
-### Funciones
+### Funciones ECS
 
 #### Función `tasy::engine::allocate_entity`
 
@@ -241,3 +265,195 @@ Devuelve una vista [`tasy::view<LeaderComponent, Components...>`](#tipo-tasyview
 Esta función es similar a [`tasy::engine::iter<Components...>`](#función-tasyengineitercomponents) pero con la diferencia de que el componente `LeaderComponent` es el componente líder de la vista devuelta. Esto implica que la iteración sobre esta vista se optimiza para iterar sobre el componente líder, lo que puede mejorar el rendimiento en algunos casos.
 
 Concretamente, se garantiza que el acceso a sucesivos componentes del tipo `LeaderComponent` durante la iteración sobre la vista devuelta por esta función es acceso secuencial a memoria.
+
+#### Función `tasy::engine::get<Component>`
+
+```c++
+template <typename Component>
+auto tasy::engine::get(const tasy::entity entity) -> Component&;
+
+template <typename Component>
+auto tasy::engine::get(const tasy::entity entity) const -> const Component&;
+```
+
+<!-- TODO -->
+
+#### Función `tasy::engine::has<Component>`
+
+```c++
+template <typename Component>
+bool tasy::engine::has(const tasy::entity entity) const;
+```
+
+<!-- TODO -->
+
+#### Función `tasy::engine::insert_expect<Component>`
+
+```c++
+template <typename Component, typename C = std::remove_cvref_t<Component>>
+void tasy::engine::insert_expect(const tasy::entity entity, C &&component);
+
+template <typename Component>
+void tasy::engine::insert_expect(const tasy::entity entity, const Component &component);
+```
+
+<!-- TODO -->
+
+#### Función `tasy::engine::insert<Component>`
+
+```c++
+template <typename Component, typename C = std::remove_cvref_t<Component>>
+bool tasy::engine::insert(const tasy::entity entity, C &&component);
+
+template <typename Component>
+bool tasy::engine::insert(const tasy::entity entity, const Component &component);
+```
+
+<!-- TODO -->
+
+#### Función `tasy::engine::get_or_insert<Component>`
+
+```c++
+template <typename Component>
+auto tasy::engine::get_or_insert(const tasy::entity entity) -> std::pair<Component *, bool>;
+```
+
+<!-- TODO -->
+
+#### Función `tasy::engine::remove_expect<Component>`
+
+```c++
+template <typename Component>
+void tasy::engine::remove_expect(const tasy::entity entity);
+```
+
+<!-- TODO -->
+
+#### Función `tasy::engine::remove<Component>`
+
+```c++
+template <typename Component>
+bool tasy::engine::remove(const tasy::entity entity);
+```
+
+<!-- TODO -->
+
+#### Función `tasy::engine::find_expect<Resource>`
+
+```c++
+template <typename Resource>
+auto tasy::engine::find_expect(const tasy::resource resource) -> Resource&;
+
+template <typename Resource>
+auto tasy::engine::find_expect(const tasy::resource resource) const -> const Resource&;
+```
+
+<!-- TODO -->
+
+<!-- XXX: needs ``tasy::engine::allocate_resource`, `tasy::engine::free_resource`, `tasy::engine::register_resource`, `tasy::engine::deregister_resource` -->
+#### Función `tasy::engine::find<Resource>`
+
+```c++
+template <typename Resource>
+auto tasy::engine::find(const tasy::resource resource) -> std::optional<std::reference_wrapper<Resource>>;
+
+template <typename Resource>
+auto tasy::engine::find(const tasy::resource resource) const -> std::optional<std::reference_wrapper<const Resource>>;
+```
+
+<!-- TODO -->
+
+#### Función `tasy::engine::insert_expect<Resource>`
+
+```c++
+template <typename Resource, typename R = std::remove_cvref_t<Resource>>
+void tasy::engine::insert_expect(const tasy::resource resource, R &&res);
+
+template <typename Resource>
+void tasy::engine::insert_expect(const tasy::resource resource, const Resource &res);
+```
+
+<!-- TODO -->
+
+#### Función `tasy::engine::insert<Resource>`
+
+```c++
+template <typename Resource, typename R = std::remove_cvref_t<Resource>>
+auto tasy::engine::insert(const tasy::resource resource, R &&res) -> std::pair<Resource *, bool>;
+
+template <typename Resource>
+auto tasy::engine::insert(const tasy::resource resource, const Resource &res) -> std::pair<Resource *, bool>;
+```
+
+<!-- TODO -->
+
+#### Función `tasy::engine::emplace<Resource, Args...>`
+
+```c++
+template <typename Resource, typename... Args>
+auto tasy::engine::emplace(const tasy::resource resource, Args&&... args) -> std::pair<Resource *, bool>;
+```
+
+<!-- TODO -->
+
+<!-- XXX: maybe extract? from [std::unordered_map::extract](https://en.cppreference.com/w/cpp/container/unordered_map/extract) -->
+#### Función `tasy::engine::erase_expect<Resource>`
+
+```c++
+template <typename Resource>
+void tasy::engine::erase_expect(const tasy::resource resource);
+```
+
+<!-- TODO -->
+
+#### Función `tasy::engine::erase<Resource>`
+
+```c++
+template <typename Resource>
+bool tasy::engine::erase(const tasy::resource resource);
+```
+
+<!-- TODO -->
+
+### Funciones de escena
+
+<!-- #### Función `tasy::engine::push_lua_scene` -->
+<!-- #### Función `tasy::engine::load_lua_scene` -->
+<!-- #### Función `tasy::engine::load_scene` -->
+#### Función `tasy::engine::push_scene`
+
+```c++
+tasy::scene tasy::engine::push_scene(const tasy::string_view scene);
+```
+
+#### Función `tasy::engine::pop_scene`
+
+```c++
+void tasy::engine::pop_scene(const tasy::scene scene);
+```
+
+### Funciones de renderizado
+
+#### Función `tasy::engine::create_node`
+
+<!--
+```c++
+tasy::node tasy::engine::create_node(const tasy::string_view name);
+```
+ -->
+
+```c++
+tasy::node tasy::engine::create_node();
+```
+
+<!-- TODO: véase componente [`tasy::node`](#componente-tasynode) -->
+<!-- TODO: emphasis on the need to [tasy::engine::insert<Component>](#función-tasyengineinsertcomponent) after obtaining a node -->
+
+#### Función `tasy::engine::create_mesh`
+
+```c++
+tasy::mesh tasy::engine::create_mesh(const tasy::string_view name);
+```
+
+<!-- TODO: véase componente [`tasy::mesh`](#componente-tasymesh) -->
+<!-- TODO: emphasis on the need to [tasy::engine::insert<Component>](#función-tasyengineinsertcomponent) after obtaining a mesh -->
