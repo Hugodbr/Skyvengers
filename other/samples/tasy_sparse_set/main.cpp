@@ -12,5 +12,5 @@ int main(){
         output += std::to_string(P) + ", ";
     }
     set.clear<int>();
-    
+    std::cout << output << std::endl;
 }
