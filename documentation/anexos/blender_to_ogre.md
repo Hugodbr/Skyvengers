@@ -19,3 +19,8 @@
 ## Proceso
 * Por último, seleccionamos el objeto a seleccionar, y lo exportamos con Ogre.
 * Hay opción para exportar: La malla, el material, la escena, animacion/es...
+## Enlaces
+Más información en la wiki de Ogre:
+- https://wiki.ogre3d.org/Blender+to+Ogre
+- https://wiki.ogre3d.org/Complete+Guide:+Exporting+Blender+To+Ogre
+- https://wiki.ogre3d.org/Tools%3A+Blender
