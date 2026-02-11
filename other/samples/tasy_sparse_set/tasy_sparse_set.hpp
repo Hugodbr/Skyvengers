@@ -63,36 +63,26 @@ public:
 
     //ITERATORS---------------------------------------------------------------
     template <class T>
-    struct view{
-        sparse_set* s;
+    struct view {
+        using sparse_set_ref = std::conditional_t<
+            std::is_const_v<T>,
+            const sparse_set&,
+            sparse_set&
+        >;
+        sparse_set_ref set;
         using iterator = T *;
         using const_iterator = const T *;
-        iterator begin() { 
-            return iterator{
-                (s->data.iter<T>()).begin()
-            }; 
-        }
-        iterator end() {
-            return iterator{ 
-                (s->data.iter<T>()).end()
-            }; 
-        }
+        
+        iterator begin();
+        iterator end();
 
-        const_iterator begin() const { 
-            return const_iterator{
-                (s->data.iter<T>()).begin()
-            }; 
-        }
-        const_iterator end() const {
-            return const_iterator{ 
-                (s->data.iter<T>()).end()
-            }; 
-        }
+        const_iterator begin() const;
+        const_iterator end() const;
     };
     template<class T>
-    view<T> iter(){ 
-        return view<T>{this};
-    }
+    view<T> iter();
+    template<class T>
+    view<const T> iter() const;
     /*Para ITERAR SOBRE UN SPARSE SET set se hace así:
         sparse_set s;
         for(auto& cmp : s.as<transformComponent>())
@@ -210,7 +200,34 @@ public:
     bool contains(const key_t key);
 };
 
-//METHOD DECLARATION-----------------------------------------------------------------
+template <typename T>
+sparse_set::view<T>::iterator sparse_set::view<T>::begin() {
+    return set.data.iter<T>().begin();
+}
+template <typename T>
+sparse_set::view<T>::iterator sparse_set::view<T>::end() {
+    return set.data.iter<T>().end();
+}
+
+template <typename T>
+sparse_set::view<T>::const_iterator sparse_set::view<T>::begin() const {
+    return set.data.iter<T>().begin();
+}
+template <typename T>
+sparse_set::view<T>::const_iterator sparse_set::view<T>::end() const {
+    return set.data.iter<T>().end();
+}
+
+template <class T>
+inline sparse_set::view<T> sparse_set::iter() {
+    return view<T>{*this};
+}
+template <class T>
+inline sparse_set::view<const T> sparse_set::iter() const {
+    return view<const T>{*this};
+}
+
+// METHOD DECLARATION-----------------------------------------------------------------
 template <typename T>
 void sparse_set::clear(){
     data.clear<T>();
