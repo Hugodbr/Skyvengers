@@ -81,7 +81,7 @@ for (const auto &[entity, alive, healthy] : healthy_view) {
 }
 ```
 
-<!-- TODO: stability -->
+<!-- TODO: stability  entidades son estables, punteros no lo son etc-->
 
 ### Inicialización y deinicialización
 
@@ -266,6 +266,7 @@ Esta función es similar a [`tasy::engine::iter<Components...>`](#función-tasye
 
 Concretamente, se garantiza que el acceso a sucesivos componentes del tipo `LeaderComponent` durante la iteración sobre la vista devuelta por esta función es acceso secuencial a memoria.
 
+
 #### Función `tasy::engine::get<Component>`
 
 ```c++
@@ -285,9 +286,21 @@ template <typename Component>
 bool tasy::engine::has(const tasy::entity entity) const;
 ```
 
-<!-- TODO -->
+Esta función se puede usar para comprobar si una entidad concreta tiene un componente del tipo especificado en la plantilla. 
+En caso de que contenga dicho componente devolverá true y false en caso contrario.
 
-#### Función `tasy::engine::insert_expect<Component>`
+Se recomienda usar esta función en caso de querer usar la función [tasy::entity::get](funcion-tasy-engine-has-component) pero no conocer si la entidad posee ese componente.
+Esta recomendación solo se sostiene si la query de este tipo de componentes es muy poco común con la entidad o grupo de entidades en los que se esté realizando la operación. En cualquier otro caso se recomienda encarecidamente usar[tasy::view<Components...>](tipo-tasy-view-components) para obtener un mejor rendimiento.
+
+##### Contrato `tasy::engine::has<Component>`
+
+Es ilegal preguntar por componentes que no han sido registrados previamente con [`tasy::engine::register_component<Component>`](#función-tasyengineregister_componentcomponent).
+
+Es ilegal preguntar por una entidad que no ha sido registrada previamente o que ya ha sido deregistrada.
+
+Una violación a estas condición del contrato aborta la aplicación con motivo de error.
+
+#### Función `tasy::engine::insert<Component>`
 
 ```c++
 template <typename Component, typename C = std::remove_cvref_t<Component>>
@@ -297,9 +310,17 @@ template <typename Component>
 void tasy::engine::insert_expect(const tasy::entity entity, const Component &component);
 ```
 
-<!-- TODO -->
+Inserta el componente proporcionado en la entidad.
 
-#### Función `tasy::engine::insert<Component>`
+##### Contrato `tasy::engine::insert<Component>`
+
+Es ilegal añadir un componente a una entidad que no ha sido registrada o que ya ha sido deregistrada
+
+Es ilegal insertar un elemento de un tipo que no ha sido registrado previamente.
+
+Una violación a esta condición del contrato aborta la aplicación con motivo de error.
+
+#### Función `tasy::engine::insert_ok<Component>`
 
 ```c++
 template <typename Component, typename C = std::remove_cvref_t<Component>>
@@ -309,7 +330,9 @@ template <typename Component>
 bool tasy::engine::insert(const tasy::entity entity, const Component &component);
 ```
 
-<!-- TODO -->
+Intenta insertar el componente proporcionado en la entidad. Si el proceso es exitoso devuelve true, en cualquier otro caso false.
+
+Los motivos que llevarían a que esta función devuelva false son los mismos que incumplen el contrato de su versión no sufijada con `_ok`
 
 #### Función `tasy::engine::get_or_insert<Component>`
 
@@ -318,7 +341,13 @@ template <typename Component>
 auto tasy::engine::get_or_insert(const tasy::entity entity) -> std::pair<Component *, bool>;
 ```
 
-<!-- TODO -->
+Si la entidad no tiene un componente del tipo declarado en la plantilla creará un componente con los valores por defecto.
+En cualquier caso que no incumpla el contrato está función devuelve un puntero a dicho componente de la entidad, así como true si y solo si la inserción tuvo lugar. 
+
+##### Contrato `tasy::engine::get_or-insert<Component>`
+Es ilegal usar como argumento un tipo de componente o una entidad que no haya sido preregistrado previamente
+
+Una violación a la anterior regla aborta la aplicación con motivo de error.
 
 #### Función `tasy::engine::remove_expect<Component>`
 
