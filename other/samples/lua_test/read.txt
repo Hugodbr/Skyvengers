@@ -1,0 +1,23 @@
+COMO EJECUTAR EL TESTEO
+
+REQUISITOS PREVIOS:
+1. Obivamente hay que instalar Cmake y Git en vuestro pc.
+2. IMPORTANTE: Durante la instalación de ambos, aseguraos de marcar la casilla 
+   "Add to PATH environment variable". Si no hacéis esto, no funcionará nada.
+
+PASOS:
+
+1. Abre la terminal en la carpeta: other/samples/lua_test
+   (Click derecho en la carpeta -> Open in Integrated Terminal)
+
+2. Configurar y descargar dependencias:
+   Escribe: cmake -B build
+   (Esto descargará Lua y Sol3 automáticamente, tardará un poco la primera vez).
+
+3. Compilar el ejecutable:
+   Escribe: cmake --build build
+
+4. Ejecutar:
+   Escribe: .\build\Debug\lua_test.exe
+
+Si veis árboles y cosas generadas por consola es que funciona
