@@ -31,7 +31,7 @@ Como ejemplo, si se tiene una vista [`tasy::view<position&, const velocity>`](#t
 Ejemplo de iteración sobre una vista:
 
 ```c++
-auto view = engine.iter<position&, const velocity>();
+auto view = engine.iter<position&, const velocity>(position_id, velocity_id);
 for (const auto &it : view) {
     position &pos = it.get<position>();
     const velocity vel = it.get<velocity>();
@@ -43,7 +43,7 @@ for (const auto &it : view) {
 El iterador devuelto por la vista se puede deconstruir para acceder a cada uno de los componentes de la entidad siendo iterada y a su identificador de entidad:
 
 ```c++
-auto view = engine.iter<position&, const velocity>();
+auto view = engine.iter<position&, const velocity>(position_id, velocity_id);
 for (const auto &[entity, pos, vel] : view) {
     (void)entity;
     pos += vel * delta_time;
@@ -57,10 +57,10 @@ Debe considerarse bien el diseño de una *query* para obtener una vista del moto
 Una mejora en el diseño de *queries* sería, por ejemplo cambiar este diseño:
 
 ```c++
-auto shared_view = engine.iter<const alive>();
+auto shared_view = engine.iter<const alive>(alive_id);
 for (const auto &[entity, alive] : shared_view) {
     // Half of our alive entities are wounded, half are not. This logic makes it harder for the cpu branch predictor to reliably predic which code-path will be taken. This hurts performance.
-    if (engine.has<wounded>(entity)) {
+    if (engine.has<wounded>(entity, wounded_id)) {
         // ...
     } else {
         // ...
@@ -71,11 +71,11 @@ for (const auto &[entity, alive] : shared_view) {
 Por este diseño:
 
 ```c++
-auto wounded_view = engine.iter<const alive, const wounded>();
+auto wounded_view = engine.iter<const alive, const wounded>(alive_id, wounded_id);
 for (const auto &[entity, alive, wounded] : wounded_view) {
     // ...
 }
-auto healthy_view = engine.iter<const alive, const healthy>();
+auto healthy_view = engine.iter<const alive, const healthy>(alive_id, healthy_id);
 for (const auto &[entity, alive, healthy] : healthy_view) {
     // ...
 }
@@ -266,7 +266,6 @@ Esta función es similar a [`tasy::engine::iter<Components...>`](#función-tasye
 
 Concretamente, se garantiza que el acceso a sucesivos componentes del tipo `LeaderComponent` durante la iteración sobre la vista devuelta por esta función es acceso secuencial a memoria.
 
-
 #### Función `tasy::engine::get<Component>`
 
 ```c++
@@ -286,7 +285,7 @@ template <typename Component>
 bool tasy::engine::has(const tasy::entity entity) const;
 ```
 
-Esta función se puede usar para comprobar si una entidad concreta tiene un componente del tipo especificado en la plantilla. 
+Esta función se puede usar para comprobar si una entidad concreta tiene un componente del tipo especificado en la plantilla.
 En caso de que contenga dicho componente devolverá true y false en caso contrario.
 
 Se recomienda usar esta función en caso de querer usar la función [tasy::entity::get](funcion-tasy-engine-has-component) pero no conocer si la entidad posee ese componente.
@@ -342,9 +341,10 @@ auto tasy::engine::get_or_insert(const tasy::entity entity) -> std::pair<Compone
 ```
 
 Si la entidad no tiene un componente del tipo declarado en la plantilla creará un componente con los valores por defecto.
-En cualquier caso que no incumpla el contrato está función devuelve un puntero a dicho componente de la entidad, así como true si y solo si la inserción tuvo lugar. 
+En cualquier caso que no incumpla el contrato está función devuelve un puntero a dicho componente de la entidad, así como true si y solo si la inserción tuvo lugar.
 
-##### Contrato `tasy::engine::get_or-insert<Component>`
+##### Contrato `tasy::engine::get_or_insert<Component>`
+
 Es ilegal usar como argumento un tipo de componente o una entidad que no haya sido preregistrado previamente
 
 Una violación a la anterior regla aborta la aplicación con motivo de error.
@@ -379,7 +379,7 @@ auto tasy::engine::find_expect(const tasy::resource resource) const -> const Res
 
 <!-- TODO -->
 
-<!-- XXX: needs ``tasy::engine::allocate_resource`, `tasy::engine::free_resource`, `tasy::engine::register_resource`, `tasy::engine::deregister_resource` -->
+<!-- XXX: needs `tasy::engine::allocate_resource`, `tasy::engine::free_resource`, `tasy::engine::register_resource`, `tasy::engine::deregister_resource` -->
 #### Función `tasy::engine::find<Resource>`
 
 ```c++
