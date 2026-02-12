@@ -322,7 +322,7 @@ Una violación a esta condición del contrato aborta la aplicación con motivo d
 
 Es ilegal añadir un segundo componente del mismo tipo a una entidad.
 
-No es posible verificar el cumplimiento de esta condición del contrato sin incurrir en una perdida de rendimiento en memoria para almacenar *RTTI* (Run-Time Type Information). Una violación a esta condición del contrato conlleva comportamiento no definido como reinterpretar el tipo de componente sobre el que se está iterando.
+No es posible verificar el cumplimiento de esta condición del contrato sin incurrir en una perdida de rendimiento en memoria para almacenar *RTTI* (Run-Time Type Information). Una violación a esta condición del contrato conlleva comportamiento no definido como sobrescribir dicho componente de la entidad.
 
 #### Función `tasy::engine::insert_ok<Component>`
 
@@ -347,7 +347,7 @@ auto tasy::engine::get_or_insert(const tasy::entity entity) -> std::pair<Compone
 ```
 
 Si la entidad no tiene un componente del tipo declarado en la plantilla creará un componente con los valores por defecto.
-En cualquier caso que no incumpla el contrato está función devuelve un puntero a dicho componente de la entidad, así como true si y solo si la inserción tuvo lugar. 
+En cualquier caso que no incumpla el contrato está función devuelve un puntero a dicho componente de la entidad, así como true junto con un puntero valido si y solo si la inserción tuvo lugar.
 
 ##### Contrato `tasy::engine::get_or-insert<Component>`
 Es ilegal preguntar por un tipo de componente o una entidad que no haya sido preregistrado previamente
@@ -394,7 +394,7 @@ auto tasy::engine::find(const tasy::resource resource) const -> const Resource&;
 Esta función devuelve el recurso pedido. 
 Para poder obtener un recurso con esta función primero se han debido dar los pasos especificados en el apartado [recursos](#recursos) que incluyen el uso de:
 1. `tasy_engine::register_resource`
-2. `tasy_engine::allocate_resource`
+2. `tasy_engine::insert_resource`
 
 <!-- XXX: needs ``tasy::engine::allocate_resource`, `tasy::engine::free_resource`, `tasy::engine::register_resource`, `tasy::engine::deregister_resource` -->
 ##### Contrato `tasy::engine::find<Resources>`
@@ -403,7 +403,7 @@ Es ilegal pedir un recurso que no ha sido registrado o que haya sido deregistrad
 
 Un incumplimiento de la anterior restricción abortará el programa con motivo de error.
 
-El ilegal pedir un recurso del que no se ha reservado memoria previamente con `tasy::engine::find<Resources>`.
+El ilegal pedir un recurso con una key que no contiene ningún recurso.
 
 No es posible verificar el cumplimiento de esta condición del contrato sin incurrir en una perdida de rendimiento en memoria para almacenar *RTTI* (Run-Time Type Information). Una violación a esta condición del contrato conlleva comportamiento no definido como obtener dicho recurso a partir de memoria sin inicializar.
 
@@ -417,11 +417,11 @@ template <typename Resource>
 auto tasy::engine::find_ok(const tasy::resource resource) const -> std::optional<std::reference_wrapper<const Resource>>;
 ```
 
-Esta función tratará de devolver el recurso pedido. Si obtiene un recurso valido y es capaz lo devolverá. En caso contrario devolvera std::nullopt. Que indica que std::optional no contiene un valor.
+Esta función tratará de devolver el recurso con la clave dada en tasy::resource. Si obtiene un recurso valido y es capaz lo devolverá. En caso contrario devolvera std::nullopt. Que indica que std::optional no contiene un valor.
 
 Los casos en los que no es capaz de devolver el recurso son aquellos en los que se incumple una condición de la versión de esta función sin el sufijo "_ok".
 
-#### Función `tasy::engine::insert_expect<Resource>`
+#### Función `tasy::engine::insert<Resource>`
 
 ```c++
 template <typename Resource, typename R = std::remove_cvref_t<Resource>>
@@ -431,9 +431,19 @@ template <typename Resource>
 void tasy::engine::insert(const tasy::resource resource, const Resource &res);
 ```
 
-<!-- TODO -->
+Inserta un recurso en la clave propocionada como argumento de tipo tasy::resource
 
-#### Función `tasy::engine::insert<Resource>`
+##### Contrato `tasy::engine::insert<Resource>`
+
+Es ilegal añadir un recurso que no ha sido registrado o que ya ha sido deregistrado
+
+Una violación a esta condición del contrato aborta la aplicación con motivo de error.
+
+Es ilegal añadir un segundo recurso con la misma clave.
+
+No es posible verificar el cumplimiento de esta condición del contrato sin incurrir en una perdida de rendimiento en memoria para almacenar *RTTI* (Run-Time Type Information). Una violación a esta condición del contrato conlleva comportamiento no definido como sobrescribir dicho recurso.
+
+#### Función `tasy::engine::insert_ok<Resource>`
 
 ```c++
 template <typename Resource, typename R = std::remove_cvref_t<Resource>>
@@ -443,7 +453,11 @@ template <typename Resource>
 auto tasy::engine::insert_ok(const tasy::resource resource, const Resource &res) -> std::pair<Resource *, bool>;
 ```
 
-<!-- TODO -->
+Intenta insertar el recurso proporcionado. Si el proceso es exitoso devuelve true, en cualquier otro caso false.
+Comprueba si ya tiene un componente de ese tipo antes de volver a incluirlo.
+
+Los motivos que llevarían a que esta función devuelva false son los mismos que incumplen el contrato de su versión no sufijada con `_ok`.
+
 
 #### Función `tasy::engine::emplace<Resource, Args...>`
 
@@ -452,26 +466,51 @@ template <typename Resource, typename... Args>
 auto tasy::engine::emplace(const tasy::resource resource, Args&&... args) -> std::pair<Resource *, bool>;
 ```
 
-<!-- TODO -->
+Esta functión construye inserta un recurso identificado por la clave rasy::resource. Y lo construye con los argumentos adiccionales proporcionados a este método.
+Devolvera una pareja con un puntero válido al recurso y un bool verdadero si se pudo construir sin problemas, y un puntero a nullptr y falso en cualquier otro caso
+
+##### Contrato `tasy::engine::emplace<Resource, Args...>`
+
+Es ilegal intentar acceder a un recurso que no ha sido prerregistrado o que ha sido deregistrado previamente.
+
+Es ilegal que los parametros proporcionados en args no permitan acceder construir a partir de ellos un Resource válido
+
+El incumplimiento de las anteriores condiciones abortará la aplicación con motivo de error.
+
+Es ilegal contruir un segundo recurso con la misma clave.
+
+El incumplimiento de la anterior condición resultará en comportamiento indeterminado, como sobrescribir el anterior resource.
 
 <!-- XXX: maybe extract? from [std::unordered_map::extract](https://en.cppreference.com/w/cpp/container/unordered_map/extract) -->
-#### Función `tasy::engine::erase_expect<Resource>`
-
-```c++
-template <typename Resource>
-void tasy::engine::erase_expect(const tasy::resource resource);
-```
-
-<!-- TODO -->
-
 #### Función `tasy::engine::erase<Resource>`
 
 ```c++
 template <typename Resource>
-bool tasy::engine::erase(const tasy::resource resource);
+void tasy::engine::erase(const tasy::resource resource);
 ```
 
-<!-- TODO -->
+Esta función eliminará un recurso con la clave dada en tasy::resource.
+
+##### Contrato `tasy::engine::erase<Resource>`
+Es ilegal intentar acceder a un recurso que no ha sido prerregistrado o que ha sido deregistrado previamente.
+
+El incumplimiento de la anterior condicion abortará la aplicación con motivo de error.
+
+Es ilegal eliminar un recurso que no ha sido creado todavía con, por ejemplo, insert o emplace.
+
+El incumplimiento de la anterior condición resultará en comportamiento indeterminado, como eliminar zonas de memoria indebida.
+
+
+#### Función `tasy::engine::erase_ok<Resource>`
+
+```c++
+template <typename Resource>
+bool tasy::engine::erase_ok(const tasy::resource resource);
+```
+
+Tratará de eliminar el recurso correspondiente devolviendo `true` si esto fue posible, y `false` en cualquier otro caso.
+
+Que no sea posible eliminar el recurso puede ser dado por incumplimiento de cualquiera de las condiciones del contrato de está función sin el sufijo `_ok`
 
 ### Funciones de escena
 
