@@ -1,9 +1,9 @@
-#include <tasy_sparse_set.hpp>
+#include <tasy_any_sparse_set.hpp>
 #include <iostream>
 #include <string>
 
 int main(){
-    tasy::sparse_set set;
+    tasy::any_sparse_set set;
     set.insert<int>(2, 10);
     set.insert<int>(10, 3);
     set.emplace<int>(0,2);
@@ -13,7 +13,7 @@ int main(){
     for (int& P : set.iter<int>()) {
         output += std::to_string(P) + ", ";
     }
-    tasy::sparse_set::view<int>::iterator ss = set.find<int>(5);
+    tasy::any_sparse_set::view<int>::iterator ss = set.find<int>(5);
     output += std::to_string(set.getKey<int>(ss)) + ", ";
     set.clear<int>();
 }

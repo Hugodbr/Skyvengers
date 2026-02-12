@@ -7,7 +7,7 @@ project(tasy_utility)
         ${PROJECT_NAME}
         PRIVATE
             src/tasy_any_vector.cpp
-            src/tasy_sparse_set.cpp
+            src/tasy_any_sparse_set.cpp
         
         PUBLIC
             FILE_SET ${PROJECT_NAME}_headers
@@ -15,5 +15,5 @@ project(tasy_utility)
             BASE_DIRS src
             FILES
                 src/tasy_any_vector.hpp
-                src/tasy_sparse_set.hpp
+                src/tasy_any_sparse_set.hpp
     )
