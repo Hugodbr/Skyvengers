@@ -6,6 +6,15 @@ set(CMAKE_CXX_STANDARD_REQUIRED YES)
 
 project(sparse_set)
     include(compile_options.cmake)
-    add_executable(${PROJECT_NAME} main.cpp tasy_sparse_set.cpp ../tasy_any_vector/tasy_any_vector.cpp)
+    set(TASY_SOURCE_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/../../..)
+    set(TASY_SPARSE_SET_SOURCE_DIRECTORY ${TASY_SOURCE_DIRECTORY}/deps/tasy_utility)
+    add_subdirectory(${TASY_SPARSE_SET_SOURCE_DIRECTORY} ${CMAKE_BINARY_DIR}/tasy_utility)
+    
+    add_executable(${PROJECT_NAME})
+    target_link_libraries(${PROJECT_NAME} PRIVATE tasy_utility)
 
-
+    target_sources(
+        ${PROJECT_NAME}
+        PRIVATE
+            main.cpp
+    )
