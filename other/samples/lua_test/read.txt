@@ -1,23 +1,27 @@
-COMO EJECUTAR EL TESTEO
+HOW TO RUN THE LUA TEST
 
-REQUISITOS PREVIOS:
-1. Obivamente hay que instalar Cmake y Git en vuestro pc.
-2. IMPORTANTE: Durante la instalación de ambos, aseguraos de marcar la casilla 
-   "Add to PATH environment variable". Si no hacéis esto, no funcionará nada.
+PREREQUISITES:
+1. Ensure both CMake and Git are installed on your pc.
+2. IMPORTANT: During installation, you MUST select the option: 
+   "Add CMake/Git to the system PATH". 
+   If this is skipped, the commands below will not be recognized by the terminal.
 
-PASOS:
+STEPS:
 
-1. Abre la terminal en la carpeta: other/samples/lua_test
-   (Click derecho en la carpeta -> Open in Integrated Terminal)
+1. Open the terminal in the following directory: 
+   other/samples/lua_test
+   (Right-click the folder in VS Code -> "Open in Integrated Terminal")
 
-2. Configurar y descargar dependencias:
-   Escribe: cmake -B build
-   (Esto descargará Lua y Sol3 automáticamente, tardará un poco la primera vez).
+2. Configure the project and download dependencies:
+   Run: cmake -B build
+   (This will automatically fetch Lua and Sol3 via FetchContent. 
+   The first run may take a few minutes).
 
-3. Compilar el ejecutable:
-   Escribe: cmake --build build
+3. Compile the executable:
+   Run: cmake --build build
 
-4. Ejecutar:
-   Escribe: .\build\Debug\lua_test.exe
+4. Run the test:
+   Run: .\build\Debug\lua_test.exe
 
-Si veis árboles y cosas generadas por consola es que funciona
+If the console displays "Player" and several "Tree" entities with random 
+coordinates, the integration is successful.
