@@ -76,8 +76,9 @@ else()
         check_linker_flag(C "-fsanitize=undefined" HAS_UBSAN_LINK)
 
         # check_linker_flag(C "-static-libsan" HAS_STATIC_LIBSAN)
-        if (HAS_ASAN_LINK AND HAS_UBSAN_FLAG AND HAS_UBSAN_LINK AND OFF)
-            # TODO! Configure appropiately: `-fms-runtime-lib=<arg>`
+        if (HAS_ASAN_LINK AND HAS_UBSAN_FLAG AND HAS_UBSAN_LINK)
+            cmake_policy(SET CMP0091 NEW)
+            set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded")
             add_compile_options(
                 -fsanitize=address,undefined
             )
