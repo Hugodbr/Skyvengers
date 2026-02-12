@@ -320,6 +320,10 @@ Es ilegal insertar un elemento de un tipo que no ha sido registrado previamente.
 
 Una violación a esta condición del contrato aborta la aplicación con motivo de error.
 
+Es ilegal añadir un segundo componente del mismo tipo a una entidad.
+
+No es posible verificar el cumplimiento de esta condición del contrato sin incurrir en una perdida de rendimiento en memoria para almacenar *RTTI* (Run-Time Type Information). Una violación a esta condición del contrato conlleva comportamiento no definido como reinterpretar el tipo de componente sobre el que se está iterando.
+
 #### Función `tasy::engine::insert_ok<Component>`
 
 ```c++
@@ -331,8 +335,9 @@ bool tasy::engine::insert(const tasy::entity entity, const Component &component)
 ```
 
 Intenta insertar el componente proporcionado en la entidad. Si el proceso es exitoso devuelve true, en cualquier otro caso false.
+Comprueba si ya tiene un componente de ese tipo antes de volver a incluirlo.
 
-Los motivos que llevarían a que esta función devuelva false son los mismos que incumplen el contrato de su versión no sufijada con `_ok`
+Los motivos que llevarían a que esta función devuelva false son los mismos que incumplen el contrato de su versión no sufijada con `_ok`.
 
 #### Función `tasy::engine::get_or_insert<Component>`
 
@@ -345,29 +350,41 @@ Si la entidad no tiene un componente del tipo declarado en la plantilla creará 
 En cualquier caso que no incumpla el contrato está función devuelve un puntero a dicho componente de la entidad, así como true si y solo si la inserción tuvo lugar. 
 
 ##### Contrato `tasy::engine::get_or-insert<Component>`
-Es ilegal usar como argumento un tipo de componente o una entidad que no haya sido preregistrado previamente
+Es ilegal preguntar por un tipo de componente o una entidad que no haya sido preregistrado previamente
 
 Una violación a la anterior regla aborta la aplicación con motivo de error.
 
-#### Función `tasy::engine::remove_expect<Component>`
+#### Función `tasy::engine::remove<Component>`
 
 ```c++
 template <typename Component>
 void tasy::engine::remove_expect(const tasy::entity entity);
 ```
 
-<!-- TODO -->
+Se eliminará de la entidad el componente del tipo pedido.
 
-#### Función `tasy::engine::remove<Component>`
+##### Contrato `tasy::engine::remove<Component>`
+Es ilegal usar en la llamada a esta función un componente o entidad que no haya sido preregistrado previamente.
+
+Una violación de la anteriore restricción abortará la aplicación con motivo de error.
+
+Es ilegal tratar de eliminar un componente de una entidad que no posee dicho tipo de componente.
+
+No es posible verificar el cumplimiento de esta condición del contrato sin incurrir en una perdida de rendimiento en memoria para almacenar *RTTI* (Run-Time Type Information). Una violación a esta condición del contrato conlleva comportamiento no definido como reinterpretar el tipo de componente sobre el que se está iterando.
+
+
+
+#### Función `tasy::engine::remove_ok<Component>`
 
 ```c++
 template <typename Component>
 bool tasy::engine::remove(const tasy::entity entity);
 ```
+Se intentará eliminar el componente pedido de la entidad si es posible. En caso afirmativo se devolverá el valor true, y false en cualquier otro caso.
 
-<!-- TODO -->
+Los motivos que llevarían a que esta función devuelva false son los mismos que incumplen el contrato de su versión no sufijada con `_ok`.
 
-#### Función `tasy::engine::find_expect<Resource>`
+#### Función `tasy::engine::find<Resource>`
 
 ```c++
 template <typename Resource>
@@ -376,11 +393,14 @@ auto tasy::engine::find_expect(const tasy::resource resource) -> Resource&;
 template <typename Resource>
 auto tasy::engine::find_expect(const tasy::resource resource) const -> const Resource&;
 ```
-
+Esta función devuelve el recurso pedido. 
+Para poder obtener un recurso con esta función primero se han debido dar los pasos especificados en el apartado [recursos](recursos) que incluyen el uso de:
+1. tasy_engine::register_resource
+2. tasy_engine::allocate_resource
 <!-- TODO -->
 
 <!-- XXX: needs ``tasy::engine::allocate_resource`, `tasy::engine::free_resource`, `tasy::engine::register_resource`, `tasy::engine::deregister_resource` -->
-#### Función `tasy::engine::find<Resource>`
+#### Función `tasy::engine::find_ok<Resource>`
 
 ```c++
 template <typename Resource>
