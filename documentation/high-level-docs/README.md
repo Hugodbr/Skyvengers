@@ -18,6 +18,14 @@ Se garantiza que el tipo [`tasy::entity`](#tipo-tasyentity) es un tipo de datos 
 using entity = std::uint64_t;
 ```
 
+#### Tipo `tasy::component`
+
+<!-- TODO: see entity -->
+
+#### Tipo `tasy::resource`
+
+<!-- TODO: see entity -->
+
 #### Tipo `tasy::view<Components...>`
 
 Es una vista de entidades que tienen los componentes especificados en `Components...`. Se puede iterar sobre esta vista para obtener cada una de las entidades que cumplen la condición.
@@ -81,7 +89,32 @@ for (const auto &[entity, alive, healthy] : healthy_view) {
 }
 ```
 
-<!-- TODO: stability  entidades son estables, punteros no lo son etc-->
+### Tipos *handle* y estabilidad
+
+El motor reconoce una serie de *handles* a recursos de la aplicación.
+
+Se puede pensar en un *handle* como una "llave" o "clave" que te permite acceder a su recurso asociado. Por ejemplo, una entidad [`tasy::entity`](#tipo-tasyentity) es un *handle* que te permite acceder a la entidad guardada en el motor y a todos los componentes que le pertenezcan.
+
+Un *handle* es estable si y solo si se garantiza que **su valor**, en dos ejecuciones distintas para dos máquinas potencialmente distintas, **identifica el mismo recurso en todos los casos de manera unívoca**.
+
+Así, los *handles* pueden existir estables e inestables.
+
+Un ejemplo de handle inestable es un puntero. En un dado momento un objeto se puede referenciar a través de un puntero a él. Pero si se lanza otra vez la aplicación y ese objeto vuelve a existir, no hay garantías de que el puntero que lo referenciaba en la ejecución anterior te permita acceder al recurso de nuevo.
+
+#### Tipos *handle* estables
+
+- [`tasy::entity`](#tipo-tasyentity)
+- [`tasy::component`](#tipo-tasycomponent)
+- [`tasy::resource`](#tipo-tasyresource)
+<!-- - [`tasy::mesh::name`](#componente-tasymesh) -->
+
+#### Tipos *handle* inestables
+
+- `T *`
+- [`tasy::node::index`](#componente-tasynode)
+- [`tasy::mesh::index`](#componente-tasymesh)
+
+<!-- TODO: Hablar un poco más de que son estos tipos y sus "consecuencias" -->
 
 ### Inicialización y deinicialización
 
