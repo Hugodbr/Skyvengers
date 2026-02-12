@@ -3,7 +3,7 @@ include(FetchContent)
 
 set(
     OGRE_PATCH_FILE
-    "cmake/patch/0001-ogre-instantiation-const-uninit-cpp17.patch"
+    "${CMAKE_SOURCE_DIR}/cmake/patch/0001-ogre-instantiation-const-uninit-cpp17.patch"
     CACHE
     FILEPATH
     "Optional patch file to apply to Ogre source before configure"
@@ -20,10 +20,10 @@ function(lanretxe_fetch_ogre)
     )
     
     if(NOT ARG_FETCH_OGRE_PATCH_OFF)
-        message(STATUS "OGRE patching is enabled. Patch file: ${_ogre_patch_file}")
-
         set(_ogre_patch_args)
         set(_ogre_patch_file "${OGRE_PATCH_FILE}")
+        message(STATUS "OGRE patching is enabled. Patch file: ${_ogre_patch_file}")
+    
         if(ARG_FETCH_OGRE_PATCH_FILE)
             message(STATUS "Using custom OGRE patch file: ${_ogre_patch_file}")
             set(_ogre_patch_file "${ARG_FETCH_OGRE_PATCH_FILE}")
