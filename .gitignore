@@ -4,7 +4,7 @@
 **/bin/*
 **/lib/*
 
-.vscode/*
-.vs/*
+**/.vscode/*
+**/.vs/*
 
 **/CMakeUserPresets.json
