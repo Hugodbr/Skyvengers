@@ -20,11 +20,23 @@ using entity = std::uint64_t;
 
 #### Tipo `tasy::component`
 
-<!-- TODO: see entity -->
+[`tasy::component`](#tipo-tasycomponent) es el identificador de un grupo de componentes almacenados con el mismo tipo en el motor.
+
+Se garantiza que el tipo [`tasy::component`](#tipo-tasycomponent) es un tipo de datos trivial. Se puede copiar, mover, comparar sin ningún "overhead". Se puede pensar en el tipo como un número entero. Su implementación podría ser:
+
+```c++
+using component = std::uint64_t;
+```
 
 #### Tipo `tasy::resource`
 
-<!-- TODO: see entity -->
+[`tasy::resource`](#tipo-tasyresource) es el identificador de un recurso que es posible almacenar en el motor en el motor.
+
+Se garantiza que el tipo [`tasy::resource`](#tipo-tasyresource) es un tipo de datos trivial. Se puede copiar, mover, comparar sin ningún "overhead". Se puede pensar en el tipo como un número entero. Su implementación podría ser:
+
+```c++
+using resource = std::uint64_t;
+```
 
 #### Tipo `tasy::view<Components...>`
 
