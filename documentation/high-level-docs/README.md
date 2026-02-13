@@ -30,7 +30,7 @@ using component = std::uint64_t;
 
 #### Tipo `tasy::resource`
 
-[`tasy::resource`](#tipo-tasyresource) es el identificador de un recurso que es posible almacenar en el motor en el motor.
+[`tasy::resource`](#tipo-tasyresource) es el identificador de un recurso que es posible almacenar en el motor.
 
 Se garantiza que el tipo [`tasy::resource`](#tipo-tasyresource) es un tipo de datos trivial. Se puede copiar, mover, comparar sin ningún "overhead". Se puede pensar en el tipo como un número entero. Su implementación podría ser:
 
@@ -103,7 +103,7 @@ for (const auto &[entity, alive, healthy] : healthy_view) {
 
 ### Tipos *handle* y estabilidad
 
-El motor reconoce una serie de *handles* a recursos de la aplicación.
+El motor reconoce una serie de *handles* o recursos de la aplicación.
 
 Se puede pensar en un *handle* como una "llave" o "clave" que te permite acceder a su recurso asociado. Por ejemplo, una entidad [`tasy::entity`](#tipo-tasyentity) es un *handle* que te permite acceder a la entidad guardada en el motor y a todos los componentes que le pertenezcan.
 
@@ -128,7 +128,7 @@ Un ejemplo de handle inestable es un puntero. En un dado momento un objeto se pu
 
 <!-- TODO: Hablar un poco más de que son estos tipos y sus "consecuencias" -->
 
-### Inicialización y deinicialización
+### Inicialización y destrucción
 
 <!-- TODO -->
 
@@ -184,7 +184,7 @@ Reserva una nueva entidad en el motor y devuelve su identificador.
 
 Tras obtener la entidad garantiza que ninguna llamada sucesiva a [`tasy::engine::allocate_entity`](#función-tasyengineallocate_entity) devolverá el mismo identificador de entidad, a menos que se haya liberado explícitamente la entidad previamente reservada con [`tasy::engine::free_entity`](#función-tasyenginefree_entity).
 
-Solo se aloca el identificador de entidad. No se reserva ningún tipo de memoria adicional para componentes que esta pueda tener. Por lo que esta llamada tiene un coste amortizado `O(1*)`.
+Solo se aloca (asigna) el identificador de entidad. No se reserva ningún tipo de memoria adicional para componentes que este pueda tener. Por lo que esta llamada tiene un coste amortizado `O(1*)`.
 
 Nótese que la entidad solo ha sido reservada para que no pueda ser obtenida por otra llamada a [`tasy::engine::allocate_entity`](#función-tasyengineallocate_entity). El identificador devuleto todavía no es válido en el motor para trabajar con componentes o referirse a este. Debe llamarse a [`tasy::engine::register_entity`](#función-tasyengineregister_entity) con el identificador obtenido para que la entidad pase a estar "viva" en el motor y pueda ser referenciada para trabajar con componentes.
 
@@ -250,9 +250,9 @@ Reserva un nuevo component en el motor y devuelve su identificador.
 
 Tras obtener el componente garantiza que ninguna llamada sucesiva a [`tasy::engine::allocate_component`](#función-tasyengineallocate_component) devolverá el mismo identificador de component, a menos que se haya liberado explícitamente la entidad previamente reservada con [`tasy::engine::free_component`](#función-tasyenginefree_component).
 
-Solo se aloca el identificador de component. No se reserva ningún tipo de memoria adicional para almacenar estos componentes. Por lo que esta llamada tiene un coste amortizado `O(1*)`.
+Solo se aloca (asigna) el identificador de component. No se reserva ningún tipo de memoria adicional para almacenar estos componentes. Por lo que esta llamada tiene un coste amortizado `O(1*)`.
 
-Nótese que la entidad solo ha sido reservada para que no pueda ser obtenida por otra llamada a [`tasy::engine::allocate_component`](#función-tasyengineallocate_component). El identificador devuleto todavía no es válido en el motor para trabajar con componentes o referirse a este. Debe llamarse a [`tasy::engine::register_component`](#función-tasyengineregister_component) con el identificador obtenido para que la entidad pase a estar "viva" en el motor y pueda ser referenciada para trabajar con componentes.
+Nótese que la entidad solo ha sido reservada para que no pueda ser obtenida por otra llamada a [`tasy::engine::allocate_component`](#función-tasyengineallocate_component). El identificador devuelto todavía no es válido en el motor para trabajar con componentes o referirse a este. Debe llamarse a [`tasy::engine::register_component`](#función-tasyengineregister_component) con el identificador obtenido para que la entidad pase a estar "viva" en el motor y pueda ser referenciada para trabajar con componentes.
 
 #### Función `tasy::engine::free_component`
 
@@ -374,7 +374,7 @@ Esta recomendación solo se sostiene si la query de este tipo de componentes es 
 
 Es ilegal preguntar por componentes que no han sido registrados previamente con [`tasy::engine::register_component<Component>`](#función-tasyengineregister_componentcomponent).
 
-Es ilegal preguntar por una entidad que no ha sido registrada previamente o que ya ha sido deregistrada.
+Es ilegal preguntar por una entidad que no ha sido registrada previamente o que ya ha sido de-registrada.
 
 Una violación a estas condición del contrato aborta la aplicación con motivo de error.
 
@@ -447,7 +447,7 @@ Se eliminará de la entidad el componente del tipo pedido.
 
 Es ilegal usar en la llamada a esta función un componente o entidad que no haya sido preregistrado previamente.
 
-Una violación de la anteriore restricción abortará la aplicación con motivo de error.
+Una violación de la anterior restricción abortará la aplicación con motivo de error.
 
 Es ilegal tratar de eliminar un componente de una entidad que no posee dicho tipo de componente.
 
@@ -551,8 +551,8 @@ template <typename Resource, typename... Args>
 auto tasy::engine::emplace(const tasy::resource resource, Args&&... args) -> std::pair<Resource *, bool>;
 ```
 
-Esta functión construye inserta un recurso identificado por la clave rasy::resource. Y lo construye con los argumentos adiccionales proporcionados a este método.
-Devolvera una pareja con un puntero válido al recurso y un bool verdadero si se pudo construir sin problemas, y un puntero a nullptr y falso en cualquier otro caso
+Esta función construye inserta un recurso identificado por la clave rasy::resource. Y lo construye con los argumentos adiccionales proporcionados a este método.
+Devolvera una pareja con un puntero válido al recurso y un bool verdadero si se pudo construir sin problemas, y un puntero a nullptr y falso en cualquier otro caso.
 
 ##### Contrato `tasy::engine::emplace<Resource, Args...>`
 
