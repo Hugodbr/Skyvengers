@@ -355,7 +355,15 @@ template <typename Component>
 auto tasy::engine::get(const tasy::entity entity) const -> const Component&;
 ```
 
-<!-- TODO -->
+Esta función devuelve una referencia al componente del tipo correspondiente a partir de un identificador de entidad tasy_entity.
+
+##### Contrato `tasy::engine::get<Component>`
+
+Es ilegal preguntar por componentes que no han sido registrados previamente con [`tasy::engine::register_component<Component>`](#función-tasyengineregister_componentcomponent).
+
+Es ilegal preguntar por una entidad que no ha sido registrada previamente o que ya ha sido deregistrada.
+
+Una violación a estas condición del contrato aborta la aplicación con motivo de error.
 
 #### Función `tasy::engine::has<Component>`
 

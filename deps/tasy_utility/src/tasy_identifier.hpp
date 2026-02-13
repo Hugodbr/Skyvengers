@@ -110,6 +110,9 @@ namespace tasy {
         }
         return result;
     }
+
+    using entity = identifier<uint64_t>;
+    
 }
 
 #endif
