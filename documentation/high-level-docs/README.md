@@ -246,20 +246,20 @@ Una violación del contrato aborta la aplicación con motivo de error.
 ```c++
 tasy::component tasy::engine::allocate_component(void);
 ```
+
 Reserva un nuevo component en el motor y devuelve su identificador.
 
 Tras obtener el componente garantiza que ninguna llamada sucesiva a [`tasy::engine::allocate_component`](#función-tasyengineallocate_component) devolverá el mismo identificador de component, a menos que se haya liberado explícitamente la entidad previamente reservada con [`tasy::engine::free_component`](#función-tasyenginefree_component).
 
 Solo se aloca el identificador de component. No se reserva ningún tipo de memoria adicional para almacenar estos componentes. Por lo que esta llamada tiene un coste amortizado `O(1*)`.
 
-Nótese que la entidad solo ha sido reservada para que no pueda ser obtenida por otra llamada a [`tasy::engine::allocate_component`](#función-tasyengineallocate_component). El identificador devuleto todavía no es válido en el motor para trabajar con componentes o referirse a este. Debe llamarse a [`tasy::engine::register_component`](#función-tasyengineregister_component) con el identificador obtenido para que la entidad pase a estar "viva" en el motor y pueda ser referenciada para trabajar con componentes.
+Nótese que la entidad solo ha sido reservada para que no pueda ser obtenida por otra llamada a [`tasy::engine::allocate_component`](#función-tasyengineallocate_component). El identificador devuleto todavía no es válido en el motor para trabajar con componentes o referirse a este. Debe llamarse a [`tasy::engine::register_component`](#función-tasyengineregister_componentcomponent) con el identificador obtenido para que la entidad pase a estar "viva" en el motor y pueda ser referenciada para trabajar con componentes.
 
 #### Función `tasy::engine::free_component`
 
 ```c++
 void tasy::engine::free_component(const tasy::component component);
 ```
-
 
 Libera un componente previamente reservado con [`tasy::engine::allocate_component`](#función-tasyengineallocate_component).
 
@@ -269,7 +269,7 @@ Implica que tras liberar el componente el mismo identificador de component podr�
 
 Es ilegal liberar un componente que no ha sido previamente reservado con [`tasy::engine::allocate_component`](#función-tasyengineallocate_component). Es ilegal liberar un componente que ya ha sido liberado previamente.
 
-Es ilegal liberar un componente que no ha sido de-registrado con [`tasy::engine::deregister_component`](#función-tasyenginederegister_component).
+Es ilegal liberar un componente que no ha sido de-registrado con [`tasy::engine::deregister_component`](#función-tasyenginederegister_componentcomponent).
 
 Una violación del contrato aborta la aplicación con motivo de error.
 
@@ -282,7 +282,7 @@ tasy::component tasy::engine::register_component(const tasy::component component
 
 Registra un componente previamente reservado con [`tasy::engine::allocate_entity`](#función-tasyengineallocate_entity) para que esta pase a estar "vivo" en el motor y pueda ser referenciada para trabajar con componentes.
 
-Si se intenta llamar a cualquier función del motor que pida un [`tasy::entity`](#tipo-tasyentity) con un identificador de entidad que no ha sido registrado previamente con [`tasy::engine::register_component`](#función-tasyengineregister_component) la aplicación abortará con motivo de error.
+Si se intenta llamar a cualquier función del motor que pida un [`tasy::entity`](#tipo-tasyentity) con un identificador de entidad que no ha sido registrado previamente con [`tasy::engine::register_component`](#función-tasyengineregister_componentcomponent) la aplicación abortará con motivo de error.
 
 Se puede llamar con un identificador de componente **no obtenido mediante [`tasy::engine::allocate_component`](#función-tasyengineallocate_component)** de forma segura. Este es el mecanismo que habilita *random-registration* para **registrar por ejemplo componentes obtenidas de fuentes externas al motor** (ej: un fichero de escena).
 
@@ -295,17 +295,17 @@ template <typename Component>
 void tasy::engine::deregister_component(const tasy::component component);
 ```
 
-De-registra un componente previamente registrado con [`tasy::engine::register_component`](#función-tasyengineregister_component) para que este deje de estar "vivo" en el motor y no pueda ser referenciado.
+De-registra un componente previamente registrado con [`tasy::engine::register_component`](#función-tasyengineregister_componentcomponent) para que este deje de estar "vivo" en el motor y no pueda ser referenciado.
 
 Efectivamente, "mata" a el componente y "elimina" todos las instancias que tuviera.
 
 Es similar a un "destroy". Por ejemplo, se llamaría a esta función para quitar un componente de estado como veneno. Y finalmente al salir de un nivel se destruirían con esta llamada a todas los componentes que dejan de tener sentido fuera de ese nivel.
 
-Nótese que el identificador de componente sigue estando reservado hasta que se llame a [`tasy::engine::free_component`](#función-tasyenginefree_componente) con el mismo identificador. Es importante si se quiere desprender del componente permanentemente, liberar el identificador de componente posteriormente para que pueda ser reutilizado por otros componentes futuros. **No hacerlo podría provocar una fuga de memoria a largo plazo**. No obstante, este mecanismo podría ser usado para **implementar una *pool* de objetos**, donde se reservan un número fijo de componentes de este tipo al inicio y, aunque desaparezcan dichos estados, o cuando aquellas entidades que los usan "mueran" se van reusando a lo largo de la ejecución del programa sin necesidad de liberar el identificador de componente.
+Nótese que el identificador de componente sigue estando reservado hasta que se llame a [`tasy::engine::free_component`](#función-tasyenginefree_component) con el mismo identificador. Es importante si se quiere desprender del componente permanentemente, liberar el identificador de componente posteriormente para que pueda ser reutilizado por otros componentes futuros. **No hacerlo podría provocar una fuga de memoria a largo plazo**. No obstante, este mecanismo podría ser usado para **implementar una *pool* de objetos**, donde se reservan un número fijo de componentes de este tipo al inicio y, aunque desaparezcan dichos estados, o cuando aquellas entidades que los usan "mueran" se van reusando a lo largo de la ejecución del programa sin necesidad de liberar el identificador de componente.
 
 ##### Contrato `tasy::engine::deregister_component`
 
-Es ilegal de-registrar un componente que no ha sido previamente registrado con [`tasy::engine::register_component`](#función-tasyengineregister_component). Es ilegal de-registrar un componente que ya ha sido de-registrado previamente.
+Es ilegal de-registrar un componente que no ha sido previamente registrado con [`tasy::engine::register_component`](#función-tasyengineregister_componentcomponent). Es ilegal de-registrar un componente que ya ha sido de-registrado previamente.
 
 Una violación del contrato aborta la aplicación con motivo de error.
 
@@ -543,7 +543,6 @@ Comprueba si ya tiene un componente de ese tipo antes de volver a incluirlo.
 
 Los motivos que llevarían a que esta función devuelva false son los mismos que incumplen el contrato de su versión no sufijada con `_ok`.
 
-
 #### Función `tasy::engine::emplace<Resource, Args...>`
 
 ```c++
@@ -577,6 +576,7 @@ void tasy::engine::erase(const tasy::resource resource);
 Esta función eliminará un recurso con la clave dada en tasy::resource.
 
 ##### Contrato `tasy::engine::erase<Resource>`
+
 Es ilegal intentar acceder a un recurso que no ha sido prerregistrado o que ha sido deregistrado previamente.
 
 El incumplimiento de la anterior condicion abortará la aplicación con motivo de error.
@@ -584,7 +584,6 @@ El incumplimiento de la anterior condicion abortará la aplicación con motivo d
 Es ilegal eliminar un recurso que no ha sido creado todavía con, por ejemplo, insert o emplace.
 
 El incumplimiento de la anterior condición resultará en comportamiento indeterminado, como eliminar zonas de memoria indebida.
-
 
 #### Función `tasy::engine::erase_ok<Resource>`
 
