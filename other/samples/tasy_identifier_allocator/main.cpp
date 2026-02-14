@@ -4,6 +4,7 @@
 #include <cstddef>
 #include <vector>
 #include <iostream>
+#include <algorithm>
 
 using entity_id = tasy::identifier<std::size_t>;
 using entity = entity_id::value_type;
@@ -21,13 +22,34 @@ int main(void) {
     }
     const entity last = entity_allocator.allocate().raw();
 
-    std::cout << "Entity (Single): " << single << "\n";
+    std::cout << "Entity (Single): " << single << '\n';
     for (const entity &e : batch) {
-        std::cout << "Entity (Batch): " << e << "\n";
+        std::cout << "Entity (Batch): " << e << '\n';
     }
-    std::cout << "Entity (Last): " << last << "\n";
+    std::cout << "Entity (Last): " << last << '\n';
     
     
+    std::cout << "Freeing Entity (Single): " << single << '\n';
+    entity_allocator.free(tasy::make_identifier_from_valid(single));
+    const auto next_free = std::partition(batch.begin(), batch.end(), [](const entity &e) {
+        return ((e & 1ull) == 0ull);
+    });
+    for (auto it{next_free}; it < batch.end(); ++it) {
+        std::cout << "Freeing Entity (Batch): " << *it << '\n';
+        entity_allocator.free(tasy::make_identifier_from_valid(*it));
+    }
+    for (auto it{next_free}; it < batch.end(); ++it) {
+        *it = entity_allocator.allocate().raw();
+        std::cout << "Entity (Batch): " << *it << '\n';
+    }
 
+    const entity first = entity_allocator.allocate().raw();
+
+    std::cout << "Entity (First): " << first << '\n';
+    for (const entity &e : batch) {
+        std::cout << "Entity (Batch): " << e << '\n';
+    }
+    std::cout << "Entity (Last): " << last << '\n';
+    
     return 0;
 }

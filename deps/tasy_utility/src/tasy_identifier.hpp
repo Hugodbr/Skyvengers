@@ -47,7 +47,7 @@ namespace tasy {
         constexpr void unset_invalid();
         constexpr void toggle_invalid();
 
-        constexpr bool is_max() const;
+        // constexpr bool is_max() const;
     };
 
     template <typename I>
@@ -88,10 +88,10 @@ namespace tasy {
         value ^= (1ull << (value_type_bits::value - 1ull));
     }
 
-    template <typename I>
-    inline constexpr bool identifier<I>::is_max() const {
-        return (value & mask_index_type::value) == mask_index_type::value;
-    }
+    // template <typename I>
+    // inline constexpr bool identifier<I>::is_max() const {
+    //     return (value & mask_index_type::value) == mask_index_type::value;
+    // }
 
     
     template <typename I>

@@ -56,10 +56,8 @@ namespace tasy {
             std::exit(EXIT_FAILURE);
         }
 
-        if (free_count > 0) {
-            first.write_index(free_next);
-            first.set_invalid();
-        }
+        first.write_index(free_next);
+        first.set_invalid();
         free_next = std::size_t{index};
         ++free_count;
     }
