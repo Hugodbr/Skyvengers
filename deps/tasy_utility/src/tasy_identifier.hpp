@@ -9,35 +9,38 @@
 namespace tasy {
     template <typename I>
     struct identifier {
-        using type = I;
-        using type_size = std::integral_constant<std::size_t, sizeof(type)>;
-        using type_bits = std::integral_constant<std::size_t, type_size::value << 3ull>;
+        using value_type = I;
+        using value_type_size = std::integral_constant<std::size_t, sizeof(value_type)>;
+        using value_type_bits = std::integral_constant<std::size_t, value_type_size::value << 3ull>;
         
-        using offset_index_type = std::integral_constant<type, 0ull>;
+        using offset_index_type = std::integral_constant<value_type, 0ull>;
         using bits_index_type = std::integral_constant<
-            type,
-            type_bits::value - (type_bits::value >> 2ull)
+            value_type,
+            value_type_bits::value - (value_type_bits::value >> 2ull)
         >;
         using mask_index_type = std::integral_constant<
-            type,
+            value_type,
             ((1ull << bits_index_type::value) - 1ull) << offset_index_type::value
         >;
 
         using offset_meta_type = std::integral_constant<
-            type,
+            value_type,
             offset_index_type::value + bits_index_type::value
         >;
-        using bits_meta_type = std::integral_constant<type, type_bits::value - offset_meta_type::value>;
+        using bits_meta_type = std::integral_constant<value_type, value_type_bits::value - offset_meta_type::value>;
         using mask_meta_type = std::integral_constant<
-            type,
+            value_type,
             ((1ull << bits_meta_type::value) - 1ull) << offset_meta_type::value
         >;
 
 
-        type value{};
+        value_type value{};
 
-        constexpr type read_index() const;
-        constexpr void write_index(const type index);
+        constexpr value_type raw() const;
+        constexpr value_type &raw();
+
+        constexpr value_type read_index() const;
+        constexpr void write_index(const value_type index);
 
         constexpr bool is_invalid() const;
         constexpr void set_invalid();
@@ -46,13 +49,23 @@ namespace tasy {
 
         constexpr bool is_max() const;
     };
-    
+
     template <typename I>
-    inline constexpr identifier<I>::type identifier<I>::read_index() const {
+    inline constexpr identifier<I>::value_type identifier<I>::raw() const {
+        return value;
+    }
+    template <typename I>
+    inline constexpr identifier<I>::value_type &identifier<I>::raw() {
+        return value;
+    }
+
+    template <typename I>
+    inline constexpr identifier<I>::value_type identifier<I>::read_index() const
+    {
         return (value & mask_index_type::value) >> offset_index_type::value;
     }
     template <typename I>
-    inline constexpr void identifier<I>::write_index(const type index) {
+    inline constexpr void identifier<I>::write_index(const value_type index) {
         value =
             (value & ~mask_index_type::value)
             | ((index << offset_index_type::value) & mask_index_type::value);
@@ -60,19 +73,19 @@ namespace tasy {
 
     template <typename I>
     inline constexpr bool identifier<I>::is_invalid() const {
-        return (value & (1ull << (type_bits::value - 1ull))) != identifier<I>::type{0ull};
+        return (value & (1ull << (value_type_bits::value - 1ull))) != identifier<I>::value_type{0ull};
     }
     template <typename I>
     inline constexpr void identifier<I>::set_invalid() {
-        value |= (1ull << (type_bits::value - 1ull));
+        value |= (1ull << (value_type_bits::value - 1ull));
     }
     template <typename I>
     inline constexpr void identifier<I>::unset_invalid() {
-        value &= ~(1ull << (type_bits::value - 1ull));
+        value &= ~(1ull << (value_type_bits::value - 1ull));
     }
     template <typename I>
     inline constexpr void identifier<I>::toggle_invalid() {
-        value ^= (1ull << (type_bits::value - 1ull));
+        value ^= (1ull << (value_type_bits::value - 1ull));
     }
 
     template <typename I>

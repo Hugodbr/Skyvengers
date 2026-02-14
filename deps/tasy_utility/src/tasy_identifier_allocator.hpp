@@ -2,17 +2,65 @@
 #define TASY_IDENTIFIER_ALLOCATOR_HPP
 
 #include <vector>
+#include <limits>
+#include <cassert>
+#include <cstdlib>
 
 namespace tasy {
     template <typename Identifier>
     struct identifier_allocator {
         using identifier_type = Identifier;
         std::vector<identifier_type> identifiers{};
-        std::size_t free_count{};
-        std::size_t free_next{};
+        std::size_t free_count{0ull};
+        std::size_t free_next{(std::numeric_limits<std::size_t>::max)()};
         
-        // TODO: [...]
+        identifier_type allocate();
+        void free(const identifier_type id);
     };
-} 
+    
+    template <typename Identifier>
+    inline identifier_allocator<Identifier>::identifier_type identifier_allocator<Identifier>::allocate() {
+        if (free_count == 0) {
+            identifiers.push_back(identifier_type{identifiers.size()});
+        } else {
+            identifier_type &first = identifiers.at(free_next);
+            if (first.is_invalid()) {
+                const identifier_type::value_type next_index = first.read_index();
+                first.write_index(free_next)
+                first.unset_invalid();
+                
+                free_next = next_index;
+                --free_count;
+                return identifier_type{first};
+            } else {
+                assert(
+                    false
+                    &&  "fatal error: free identifier pointed by `free_next`, in call to allocate<Identifier>(), "
+                        "is a valid identifier instead of a freed one."
+                );
+                std::exit(EXIT_FAILURE);
+            }
+        }
+    }
+    template <typename Identifier>
+    inline void identifier_allocator<Identifier>::free(const identifier_type id) {
+        const identifier_type::value_type index = id.read_index();
+        identifier_type &first = identifiers.at(index);
+        if (first.is_invalid()) {
+            assert(false && "error: called free<Indentifier>() on a identifier that has already been freed.");
+            std::exit(EXIT_FAILURE);
+        } else if (first.raw() != id.raw()) {
+            assert( false && "error: mismatch, in call to free<Identifier>(), on the argument `id` with the stored value.");
+            std::exit(EXIT_FAILURE);
+        }
+
+        if (free_count > 0) {
+            first.write_index(free_next);
+            first.set_invalid();
+        }
+        free_next = std::size_t{index};
+        ++free_count;
+    }
+}
 
 #endif
