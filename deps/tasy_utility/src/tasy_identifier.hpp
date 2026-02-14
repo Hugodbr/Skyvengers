@@ -14,29 +14,33 @@ namespace tasy {
         using value_type_size = std::integral_constant<std::size_t, sizeof(value_type)>;
         using value_type_bits = std::integral_constant<std::size_t, value_type_size::value << 3ull>;
         
+        template <typename Offset, typename Bits>
+        using make_mask = std::integral_constant<
+            value_type,
+            ((1ull << Bits::value) - 1ull) << Offset::value
+        >;
+
         using offset_index_type = std::integral_constant<value_type, 0ull>;
         using bits_index_type = std::integral_constant<
             value_type,
             value_type_bits::value - (value_type_bits::value >> 2ull)
         >;
-        using mask_index_type = std::integral_constant<
-            value_type,
-            ((1ull << bits_index_type::value) - 1ull) << offset_index_type::value
-        >;
+        using mask_index_type = make_mask<offset_index_type, bits_index_type>;
+
+        using offset_invalid_type = std::integral_constant<value_type, value_type_bits::value - 1ull>;
+        using bits_invalid_type = std::integral_constant<value_type, 1ull>;
+        using mask_invalid_type = make_mask<offset_invalid_type, bits_invalid_type>;
 
         using offset_meta_type = std::integral_constant<
             value_type,
             offset_index_type::value + bits_index_type::value
         >;
         using bits_meta_type = std::conditional_t<
-            value_type_bits::value - offset_meta_type::value >= 1ull,
-            std::integral_constant<value_type, value_type_bits::value - offset_meta_type::value - 1ull>,
+            offset_invalid_type::value >= offset_meta_type::value,
+            std::integral_constant<value_type, offset_invalid_type::value - offset_meta_type::value>,
             std::integral_constant<value_type, 0ull>
         >;
-        using mask_meta_type = std::integral_constant<
-            value_type,
-            ((1ull << bits_meta_type::value) - 1ull) << offset_meta_type::value
-        >;
+        using mask_meta_type = make_mask<offset_meta_type, bits_meta_type>;
     };
 
     template <typename I>
@@ -83,19 +87,19 @@ namespace tasy {
 
     template <typename I>
     inline constexpr bool identifier<I>::is_invalid() const {
-        return (value & (1ull << (traits::value_type_bits::value - 1ull))) != identifier<I>::value_type{0ull};
+        return (value & traits::mask_invalid_type::value) != identifier<I>::value_type{0ull};
     }
     template <typename I>
     inline constexpr void identifier<I>::set_invalid() {
-        value |= (1ull << (traits::value_type_bits::value - 1ull));
+        value |= (traits::mask_invalid_type::value);
     }
     template <typename I>
     inline constexpr void identifier<I>::unset_invalid() {
-        value &= ~(1ull << (traits::value_type_bits::value - 1ull));
+        value &= ~(traits::mask_invalid_type::value);
     }
     template <typename I>
     inline constexpr void identifier<I>::toggle_invalid() {
-        value ^= (1ull << (traits::value_type_bits::value - 1ull));
+        value ^= (traits::mask_invalid_type::value);
     }
 
     // template <typename I>
