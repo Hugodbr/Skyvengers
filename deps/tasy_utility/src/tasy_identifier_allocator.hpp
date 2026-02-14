@@ -21,12 +21,14 @@ namespace tasy {
     template <typename Identifier>
     inline identifier_allocator<Identifier>::identifier_type identifier_allocator<Identifier>::allocate() {
         if (free_count == 0) {
-            identifiers.push_back(identifier_type{identifiers.size()});
+            const identifier_type first{identifiers.size()};
+            identifiers.push_back(first);
+            return first;
         } else {
             identifier_type &first = identifiers.at(free_next);
             if (first.is_invalid()) {
-                const identifier_type::value_type next_index = first.read_index();
-                first.write_index(free_next)
+                const typename identifier_type::value_type next_index = first.read_index();
+                first.write_index(free_next);
                 first.unset_invalid();
                 
                 free_next = next_index;
@@ -44,7 +46,7 @@ namespace tasy {
     }
     template <typename Identifier>
     inline void identifier_allocator<Identifier>::free(const identifier_type id) {
-        const identifier_type::value_type index = id.read_index();
+        const typename identifier_type::value_type index = id.read_index();
         identifier_type &first = identifiers.at(index);
         if (first.is_invalid()) {
             assert(false && "error: called free<Indentifier>() on a identifier that has already been freed.");
