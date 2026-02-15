@@ -87,7 +87,7 @@ namespace tasy {
 
     template <typename I>
     inline constexpr bool identifier<I>::is_invalid() const {
-        return (value & traits::mask_invalid_type::value) != identifier<I>::value_type{0ull};
+        return (value & traits::mask_invalid_type::value) == traits::mask_invalid_type::value;
     }
     template <typename I>
     inline constexpr void identifier<I>::set_invalid() {

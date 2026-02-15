@@ -1,10 +1,12 @@
 #include <tasy_identifier_allocator.hpp>
 #include <tasy_identifier.hpp>
+// #include <tasy_registrable_identifier.hpp>
 
 #include <cstddef>
 #include <vector>
 #include <iostream>
 #include <algorithm>
+// #include <bitset>
 
 using entity_id = tasy::identifier<std::size_t>;
 using entity = entity_id::value_type;
@@ -51,5 +53,12 @@ int main(void) {
     }
     std::cout << "Entity (Last): " << last << '\n';
     
+    // std::cout << "Id meta bits: " << entity_id::traits::bits_meta_type::value << '\n';
+    // std::cout << "Reg meta bits: " << tasy::registrable_identifier_traits<entity>::bits_meta_type::value << '\n';
+
+    // tasy::registrable_identifier<std::size_t> id{};
+    // id.set_invalid();
+    // id.set_unregistered();
+    // std::cout << std::bitset<decltype(id)::traits::value_type_bits::value>{id.raw()};
     return 0;
 }
