@@ -1,10 +1,13 @@
 #include <Ogre.h>
 #include <OgreRoot.h>
+#include <OgreResource.h>
 #include <iostream>
 #include <memory>
 #include <thread>
 #include <chrono>
 #include <windows.h>
+
+// #include <OgreRTShaderExports.h>
 
 // XXX: source -> https://wiki.ogre3d.org/Ogre+Wiki+Tutorial+Framework#TinyOgre
 
@@ -24,10 +27,10 @@ LRESULT CALLBACK window_procedure(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lpa
 }
 
 int main(void) {
+    // OgreBites::ApplicationContext app_context;
     auto root = Ogre::Root("plugins.cfg");
     std::cout << "Ogre Root: " << static_cast<const void*>(&root) << std::endl;
-
-
+    
     // set up resources
     // Load resource paths from config file
     Ogre::ConfigFile configuration_file{};
@@ -38,14 +41,22 @@ int main(void) {
 
     for (const auto &settings : grouped_settings) {
         const Ogre::String &section_name = settings.first;
+        // std::cout << "[RESOURCE]: Section - " << section_name << '\n';
         for (const auto it : settings.second) {
             const Ogre::String &type_name = it.first;
             const Ogre::String &architecture_name = it.second;
+            // std::cout << "\tLocation Type - " << type_name << '\n';
+            // std::cout << "\tArchitecture Name - " << architecture_name << '\n';
+            
             Ogre::ResourceGroupManager::getSingleton().addResourceLocation(
                 architecture_name, type_name, section_name
             );
         }
+        // std::cout << '\n';
     }
+    // for (const auto &res : Ogre::MaterialManager::getSingleton().getResourceIterator()) {
+    //     std::cout << "[MATERIAL]: " << res.second->getName() << '\n';
+    // }
 
 
     // if (!root.restoreConfig()) {
@@ -54,7 +65,13 @@ int main(void) {
     //         return 1;
     //     }
     // }
-    root.setRenderSystem(root.getAvailableRenderers().front());
+    const auto& renderers = root.getAvailableRenderers();
+    for (const auto &rs : renderers) {
+        std::cout << "[RENDER SYSTEM]: " << rs->getName() << '\n';
+    }
+    root.setRenderSystem(*std::find_if(renderers.begin(), renderers.end(), [](const auto &renderer){
+        return renderer->getName() == "OpenGL Rendering Subsystem";
+    }));
     static constexpr auto window_deleter = [](Ogre::RenderWindow* win) {
         win->destroy();
     };
@@ -85,20 +102,21 @@ int main(void) {
     );
 
 
-    static constexpr Ogre::Vector3 node_position{0.0, 0.0, 500.0};
+    static constexpr Ogre::Vector3 node_position{0.0, 0.0, -500.0};
     auto camera_node = scene_manager->getRootSceneNode()->createChildSceneNode();
     auto camera = scene_manager->createCamera("main_camera");
     camera_node->attachObject(camera);
-    camera_node->setPosition(Ogre::Vector3{500.0, -500.0, -500.0});
+    camera_node->setPosition(Ogre::Vector3{-300.0, 300.0, 300.0});
     camera_node->lookAt(node_position, Ogre::Node::TransformSpace::TS_WORLD);
 
     auto viewport = window->addViewport(camera);
+    Ogre::ResourceGroupManager::getSingleton().initialiseAllResourceGroups();
 
     // auto ogre_scene_node_deleter = [&scene_manager](Ogre::SceneNode *node) {
     //     scene_manager->destroySceneNode(node);
     // };
     auto mesh_node = scene_manager->getRootSceneNode()->createChildSceneNode();
-    auto mesh = scene_manager->createEntity("cube.mesh");
+    auto mesh = scene_manager->createEntity("ogrehead.mesh");
     mesh_node->attachObject(mesh);
     mesh_node->translate(node_position);
 
@@ -139,5 +157,4 @@ int main(void) {
         std::cout << "Exiting cleanly" << std::endl;
         return 0;
     }
-    // OgreBites::ApplicationContext app_context;
 }
