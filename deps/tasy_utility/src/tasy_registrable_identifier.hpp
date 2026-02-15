@@ -21,6 +21,9 @@ namespace tasy {
         >;
     };
 
+    // XXX: the mechanism of extending the identifier bit flags and semantics
+    // could be better done more extensible by providing the traits as variadic template arguments to a single indetifier struct.
+    // But for the moment this solution suits us.
     template <typename I>
     struct registrable_identifier : public identifier<I> {
         using base = identifier<I>;
