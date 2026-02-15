@@ -5,7 +5,10 @@ project(lanretxe)
     lanretxe_fetch_ogre()
 
     add_executable(${PROJECT_NAME})
+    add_subdirectory(deps/ogre/shader_generator)
+    
     target_link_libraries(${PROJECT_NAME} PRIVATE OgreMain)
+    target_link_libraries(${PROJECT_NAME} PRIVATE OgreRTShaderSystem)
 
     target_sources(
         ${PROJECT_NAME}

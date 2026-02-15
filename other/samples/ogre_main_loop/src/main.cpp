@@ -1,6 +1,11 @@
 #include <Ogre.h>
 #include <OgreRoot.h>
 #include <OgreResource.h>
+#include <OgreFileSystemLayer.h>
+#include <OgreConfigPaths.h>
+#include <OgreRTShaderSystem.h>
+#include <OgreSGTechniqueResolverListener.hpp>
+
 #include <iostream>
 #include <memory>
 #include <thread>
@@ -54,23 +59,23 @@ int main(void) {
         }
         // std::cout << '\n';
     }
-    // for (const auto &res : Ogre::MaterialManager::getSingleton().getResourceIterator()) {
-    //     std::cout << "[MATERIAL]: " << res.second->getName() << '\n';
-    // }
 
 
-    // if (!root.restoreConfig()) {
-    //     if (!root.showConfigDialog(Ogre::ConfigDialog{})) {
-    //         std::println(stderr, "User canceled config dialog. Exiting.");
-    //         return 1;
-    //     }
-    // }
+    const auto& mediaDir = Ogre::FileSystemLayer::resolveBundlePath(OGRE_MEDIA_DIR);
+    auto &resource_group_manager = Ogre::ResourceGroupManager::getSingleton();
+    resource_group_manager.addResourceLocation(mediaDir + "/Main", "FileSystem", Ogre::RGN_INTERNAL);
+#ifdef OGRE_BUILD_COMPONENT_RTSHADERSYSTEM
+    resource_group_manager.addResourceLocation(mediaDir + "/RTShaderLib/GLSL", "FileSystem", Ogre::RGN_INTERNAL);
+    resource_group_manager.addResourceLocation(mediaDir + "/RTShaderLib/HLSL_Cg", "FileSystem", Ogre::RGN_INTERNAL);
+#endif
+
+
     const auto& renderers = root.getAvailableRenderers();
-    for (const auto &rs : renderers) {
-        std::cout << "[RENDER SYSTEM]: " << rs->getName() << '\n';
-    }
+    // for (const auto &rs : renderers) {
+    //     std::cout << "[RENDER SYSTEM]: " << rs->getName() << '\n';
+    // }
     root.setRenderSystem(*std::find_if(renderers.begin(), renderers.end(), [](const auto &renderer){
-        return renderer->getName() == "OpenGL Rendering Subsystem";
+        return renderer->getName() == "OpenGL 3+ Rendering Subsystem";
     }));
     static constexpr auto window_deleter = [](Ogre::RenderWindow* win) {
         win->destroy();
@@ -80,6 +85,19 @@ int main(void) {
         window_deleter
     );
     std::cout << "Ogre Render Window: " << static_cast<const void*>(window.get()) << std::endl;
+    
+    
+    OgreSetib::SGTechniqueResolverListener shader_technique_solver{nullptr};
+#ifdef OGRE_BUILD_COMPONENT_RTSHADERSYSTEM
+    if (Ogre::RTShader::ShaderGenerator::initialize()) {
+        auto &shader_generator = Ogre::RTShader::ShaderGenerator::getSingleton();
+        shader_technique_solver = OgreSetib::SGTechniqueResolverListener{&shader_generator};
+        Ogre::MaterialManager::getSingleton().addListener(&shader_technique_solver);
+    } else {
+        std::cerr << "Fatal error: Could not initialize Runtime Shader Generator.";
+        return EXIT_FAILURE;
+    }
+#endif
 
 
     HWND window_handle = nullptr;
@@ -90,6 +108,7 @@ int main(void) {
     };
     SetWindowLongPtr(window_handle, GWLP_USERDATA, reinterpret_cast<LONG_PTR>(&data));
     SetWindowLongPtr(window_handle, GWLP_WNDPROC, reinterpret_cast<LONG_PTR>(window_procedure));
+    Ogre::ResourceGroupManager::getSingleton().initialiseAllResourceGroups();
 
 
     auto scene_manager_deleter = [&root](Ogre::SceneManager* manager) {
@@ -100,6 +119,7 @@ int main(void) {
         root.createSceneManager(),
         scene_manager_deleter
     );
+    Ogre::RTShader::ShaderGenerator::getSingleton().addSceneManager(scene_manager.get());
 
 
     static constexpr Ogre::Vector3 node_position{0.0, 0.0, -500.0};
@@ -110,7 +130,7 @@ int main(void) {
     camera_node->lookAt(node_position, Ogre::Node::TransformSpace::TS_WORLD);
 
     auto viewport = window->addViewport(camera);
-    Ogre::ResourceGroupManager::getSingleton().initialiseAllResourceGroups();
+    viewport->setMaterialScheme(Ogre::RTShader::ShaderGenerator::DEFAULT_SCHEME_NAME);
 
     // auto ogre_scene_node_deleter = [&scene_manager](Ogre::SceneNode *node) {
     //     scene_manager->destroySceneNode(node);
