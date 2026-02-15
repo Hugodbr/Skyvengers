@@ -6,6 +6,8 @@
 #include <chrono>
 #include <windows.h>
 
+// XXX: source -> https://wiki.ogre3d.org/Ogre+Wiki+Tutorial+Framework#TinyOgre
+
 struct window_procedure_userdata {
     WNDPROC previous_procedure{nullptr};
     bool close_requested{false};
@@ -81,11 +83,30 @@ int main(void) {
         root.createSceneManager(),
         scene_manager_deleter
     );
-    
-    // XXX: this line breaks if Ogre "models?" not "loaded?" correctly
-    // scene_manager->getRootSceneNode()->createChildSceneNode()->attachObject(
-    //     scene_manager->createEntity("ogrehead.mesh")
-    // );
+
+
+    static constexpr Ogre::Vector3 node_position{0.0, 0.0, 500.0};
+    auto camera_node = scene_manager->getRootSceneNode()->createChildSceneNode();
+    auto camera = scene_manager->createCamera("main_camera");
+    camera_node->attachObject(camera);
+    camera_node->setPosition(Ogre::Vector3{500.0, -500.0, -500.0});
+    camera_node->lookAt(node_position, Ogre::Node::TransformSpace::TS_WORLD);
+
+    auto viewport = window->addViewport(camera);
+
+    // auto ogre_scene_node_deleter = [&scene_manager](Ogre::SceneNode *node) {
+    //     scene_manager->destroySceneNode(node);
+    // };
+    auto mesh_node = scene_manager->getRootSceneNode()->createChildSceneNode();
+    auto mesh = scene_manager->createEntity("cube.mesh");
+    mesh_node->attachObject(mesh);
+    mesh_node->translate(node_position);
+
+    auto light_node = scene_manager->getRootSceneNode()->createChildSceneNode();
+    auto light = scene_manager->createLight(Ogre::Light::LightTypes::LT_DIRECTIONAL);
+    light_node->attachObject(light);
+
+    scene_manager->setAmbientLight(Ogre::ColourValue{0.35f, 0.35f, 0.55f});
 
 
     MSG queue_message;

@@ -55,6 +55,7 @@ function(lanretxe_fetch_ogre)
         SYSTEM
         ${_ogre_patch_args}
     )
+    set(OGRE_BUILD_SAMPLES ON CACHE INTERNAL "Build Ogre SAMPLES")
 
     FetchContent_MakeAvailable(ogre)
 endfunction()
