@@ -3,7 +3,7 @@ include(FetchContent)
 
 set(
     OGRE_PATCH_FILE
-    "${CMAKE_SOURCE_DIR}/cmake/patch/0001-ogre-instantiation-const-uninit-cpp17.patch"
+    "${CMAKE_CURRENT_SOURCE_DIR}/cmake/patch/0001-ogre-instantiation-const-uninit-cpp17.patch"
     CACHE
     FILEPATH
     "Optional patch file to apply to Ogre source before configure"
@@ -32,7 +32,7 @@ function(lanretxe_fetch_ogre)
         endif()
 
 
-        get_filename_component(_ogre_patch_file_abs "${_ogre_patch_file}" ABSOLUTE BASE_DIR "${CMAKE_SOURCE_DIR}")
+        get_filename_component(_ogre_patch_file_abs "${_ogre_patch_file}" ABSOLUTE BASE_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
         if(NOT EXISTS "${_ogre_patch_file_abs}")
             message(FATAL_ERROR "OGRE patch file not found: ${_ogre_patch_file_abs}")
         endif()
