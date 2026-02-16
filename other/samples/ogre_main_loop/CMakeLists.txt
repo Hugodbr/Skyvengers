@@ -1,6 +1,11 @@
 cmake_minimum_required(VERSION 3.30)
 
 project(lanretxe)
+    set(OGRE_BIN_DIRECTORY ${CMAKE_RUNTIME_OUTPUT_DIRECTORY} CACHE PATH "Directory where Ogre DLLs will be copied to")
+    set(OGRE_LIB_DIRECTORY ${CMAKE_LIBRARY_OUTPUT_DIRECTORY} CACHE PATH "Directory where Ogre libraries will be copied to")
+    set(CMAKE_INSTALL_PREFIX "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/.." CACHE PATH "Directory where the final executable and its dependencies will be installed to" FORCE)
+    # set(OGRE_MEDIA_PATH "Media" CACHE PATH "Directory where Ogre media will be copied to")
+
     include(cmake/fetch_ogre.cmake)
     lanretxe_fetch_ogre()
 
@@ -22,4 +27,15 @@ project(lanretxe)
             BASE_DIRS src
             FILES
                 src/main.hpp
+    )
+
+    install(
+        DIRECTORY ${OGRE_MEDIA_DIR}
+        DESTINATION "Media"
+        # PATTERN ".git" EXCLUDE
+    )
+    add_custom_target(
+        lanretxe_install_all ALL DEPENDS ${PROJECT_NAME}
+        COMMAND ${CMAKE_COMMAND} --install "${CMAKE_BINARY_DIR}" --config $<CONFIG>
+        USES_TERMINAL
     )

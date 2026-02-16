@@ -61,13 +61,13 @@ int main(void) {
     }
 
 
-    const auto& mediaDir = Ogre::FileSystemLayer::resolveBundlePath(OGRE_MEDIA_DIR);
-    auto &resource_group_manager = Ogre::ResourceGroupManager::getSingleton();
-    resource_group_manager.addResourceLocation(mediaDir + "/Main", "FileSystem", Ogre::RGN_INTERNAL);
-#ifdef OGRE_BUILD_COMPONENT_RTSHADERSYSTEM
-    resource_group_manager.addResourceLocation(mediaDir + "/RTShaderLib/GLSL", "FileSystem", Ogre::RGN_INTERNAL);
-    resource_group_manager.addResourceLocation(mediaDir + "/RTShaderLib/HLSL_Cg", "FileSystem", Ogre::RGN_INTERNAL);
-#endif
+//     const auto& mediaDir = Ogre::FileSystemLayer::resolveBundlePath(OGRE_MEDIA_DIR);
+//     auto &resource_group_manager = Ogre::ResourceGroupManager::getSingleton();
+//     resource_group_manager.addResourceLocation(mediaDir + "/Main", "FileSystem", Ogre::RGN_INTERNAL);
+// #ifdef OGRE_BUILD_COMPONENT_RTSHADERSYSTEM
+//     resource_group_manager.addResourceLocation(mediaDir + "/RTShaderLib/GLSL", "FileSystem", Ogre::RGN_INTERNAL);
+//     resource_group_manager.addResourceLocation(mediaDir + "/RTShaderLib/HLSL_Cg", "FileSystem", Ogre::RGN_INTERNAL);
+// #endif
 
 
     const auto& renderers = root.getAvailableRenderers();
