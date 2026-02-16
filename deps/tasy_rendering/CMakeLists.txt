@@ -8,6 +8,7 @@ project(tasy_rendering)
     target_link_libraries(${PROJECT_NAME} PRIVATE tasy_rendering_ogre)
 
     target_sources(
+        ${PROJECT_NAME}
         PRIVATE
             src/tasy_rendering_frontend.cpp
 
