@@ -646,3 +646,188 @@ tasy::mesh tasy::engine::create_mesh(const tasy::string_view name);
 
 <!-- TODO: véase componente [`tasy::mesh`](#componente-tasymesh) -->
 <!-- TODO: emphasis on the need to [tasy::engine::insert<Component>](#función-tasyengineinsertcomponent) after obtaining a mesh -->
+
+
+
+<!-- TODO: No sé si esto debería ir aquí, pero por si acaso, lo dejo aquí para que lo revisen los expertos -->
+### Tipos de input
+
+El motor proporciona un conjunto de funciones para consultar el estado del teclado y del ratón. Estas funciones permiten conocer el estado actual de las entradas del usuario.
+
+El juego nunca interactúa directamente con la librería externa, SDL. El motor traduce internamente los eventos de entrada al formato propio definido en esta API.
+
+#### Tipo `tasy::key`
+
+[`tasy::key`](#tipo-tasykey) es el identificador de las teclas del teclado más comunes.
+
+Se garantiza que el tipo [`tasy::key`](#tipo-tasykey) es un tipo de datos trivial. Se puede copiar, mover, comparar sin ningún "overhead". Se puede pensar en el tipo como un número entero. Su implementación podría ser:
+
+```c++
+using key = std::uint16_t;
+
+enum class tasy::key : std::uint16_t {
+    unknown = 0,
+
+    a, b, c, d, e, f, g,
+    h, i, j, k, l, m, n,
+    o, p, q, r, s, t, u,
+    v, w, x, y, z,
+
+    num0, num1, num2, num3, num4,
+    num5, num6, num7, num8, num9,
+
+    escape,
+    enter,
+    space,
+
+    left,
+    right,
+    up,
+    down,
+};
+```
+
+#### Tipo `tasy::mouse_button`
+
+[`tasy::mouse_button`](#tipo-tasymousebutton) es el identificador de las teclas del ratón.
+
+Se garantiza que el tipo [`tasy::mouse_button`](#tipo-tasymousebutton) es un tipo de datos trivial. Se puede copiar, mover, comparar sin ningún "overhead". Se puede pensar en el tipo como un número entero. Su implementación podría ser:
+
+```c++
+using mouse_button = std::uint8_t;
+
+enum class tasy::mouse_button : std::uint8_t {
+    left,
+    right,
+    middle,
+};
+```
+#### Tipo `tasy::mouse_position`
+
+[`tasy::mouse_position`](#tipo-tasymouseposition) es el identificador de la posición del ratón en coordenadas de pantalla. Se puede pensar en el tipo como un número entero. Su implementación podría ser:
+
+```c++
+using mouse_position = std::uint32_t;
+
+struct tasy::mouse_position {
+    std::int32_t x;
+    std::int32_t y;
+};
+```
+
+### Funciones de declado
+
+#### Función `tasy::engine::get_key`
+
+```c++
+bool tasy::engine::get_key(const tasy::key key) const;
+```
+Devuelve `true` mientras la tecla especificada está presionada en el frame actual y `false` en cualquier otro caso.
+
+##### Contrato `tasy::engine::get_key(const tasy::key key) const` 
+
+Es ilegal usar un valor de [`tasy::key`](#tipo-tasykey) que no pertenezca al dominio definido por el motor.
+
+El incumplimiento de esta condición resulta en comportamiento indefinido.
+
+#### Función `tasy::engine::get_key_down`
+
+```c++
+bool tasy::engine::get_key_down(const tasy::key key) const;
+```
+Devuelve `true` si la tecla especificada ha sido presionada durante el frame actual, una única vez por frame, y `false` en cualquier otro caso.
+
+##### Contrato `tasy::engine::get_key_down(const tasy::key key) const` 
+
+Es ilegal usar un valor de [`tasy::key`](#tipo-tasykey) que no pertenezca al dominio definido por el motor.
+
+El incumplimiento de esta condición resulta en comportamiento indefinido.
+
+#### Función `tasy::engine::get_key_up`
+
+```c++
+bool tasy::engine::get_key_up(const tasy::key key) const;
+```
+Devuelve `true` si la tecla especificada ha sido liberada durante el frame actual, una única vez por frame, y `false` en cualquier otro caso.
+
+##### Contrato `tasy::engine::get_key_up(const tasy::key key) const` 
+
+Es ilegal usar un valor de [`tasy::key`](#tipo-tasykey) que no pertenezca al dominio definido por el motor.
+
+El incumplimiento de esta condición resulta en comportamiento indefinido.
+
+#### Función `tasy::engine::transform_key_to_sdl`
+
+```c++
+SDL_Scancode tasy::engine::transform_key_to_sdl(const tasy::key key) const;
+```
+Transforma la tecla pulsada por el usuario a código sdl.
+
+<!-- TODO: ¿Queda muy cutre hacer algo así? -->
+```c++
+SDL_Scancode tasy::engine::transform_key_to_sdl(const tasy::key key) const
+{
+    switch(key)
+    {
+        case tasy::key::W: return SDL_SCANCODE_W;
+        case tasy::key::A: return SDL_SCANCODE_A;
+        case tasy::key::S: return SDL_SCANCODE_S;
+        case tasy::key::D: return SDL_SCANCODE_D;
+
+        case tasy::key::SPACE: return SDL_SCANCODE_SPACE;
+        case tasy::key::ESCAPE: return SDL_SCANCODE_ESCAPE;
+
+        ... y lo que haga falta
+
+        default: return SDL_SCANCODE_UNKNOWN;
+    }
+}
+```
+
+### Funciones de ratón
+
+#### Función `tasy::engine::get_mouse`
+
+```c++
+bool tasy::engine::get_mouse(const tasy::mouse_button button) const;
+```
+Devuelve `true` mientras la tecla especificada está presionada en el frame actual y `false` en cualquier otro caso.
+
+##### Contrato `tasy::engine::get_mouse(const tasy::mouse_button button) const` 
+
+Es ilegal usar un valor de [`tasy::mouse_button`](#tipo-tasymousebutton) que no pertenezca al dominio definido por el motor.
+
+El incumplimiento de esta condición resulta en comportamiento indefinido.
+
+#### Función `tasy::engine::get_mouse_down`
+
+```c++
+bool tasy::engine::get_mouse_down(const tasy::mouse_button button) const;
+```
+Devuelve `true` si la tecla especificada ha sido presionada durante el frame actual, una única vez por frame, y `false` en cualquier otro caso.
+
+##### Contrato `tasy::engine::get_mouse_down(const tasy::mouse_button button) const` 
+
+Es ilegal usar un valor de [`tasy::mouse_button`](#tipo-tasymousebutton) que no pertenezca al dominio definido por el motor.
+
+El incumplimiento de esta condición resulta en comportamiento indefinido.
+
+#### Función `tasy::engine::get_mouse_up`
+
+```c++
+bool tasy::engine::get_mouse_up(const tasy::mouse_button button) const;
+```
+Devuelve `true` si la tecla especificada ha sido presionada durante el frame actual, una única vez por frame, y `false` en cualquier otro caso.
+
+##### Contrato `tasy::engine::get_mouse_up(const tasy::mouse_button button) const` 
+
+Es ilegal usar un valor de [`tasy::mouse_button`](#tipo-tasymousebutton) que no pertenezca al dominio definido por el motor.
+
+El incumplimiento de esta condición resulta en comportamiento indefinido.
+
+#### Función `tasy::engine::get_mouse_position`
+
+```c++
+Vector2 tasy::engine::get_mouse_position() const;
+```
+Devuelve la posición actual del cursor del ratón. La posición está expresada en coordenadas de ventana, en un Vector2.
