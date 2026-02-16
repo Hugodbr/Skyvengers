@@ -16,7 +16,7 @@ project(tasy_rendering_ogre)
     
     target_link_libraries(${PROJECT_NAME} PRIVATE OgreMain)
     target_link_libraries(${PROJECT_NAME} PUBLIC OgreRTShaderSystem)
-    target_link_libraries(${PROJECT_NAME} PRIVATE tasy_utility)
+    target_link_libraries(${PROJECT_NAME} PUBLIC tasy_utility)
 
     set(OGRE_SHADER_GENERATOR_TARGET ${PROJECT_NAME})
     add_subdirectory(deps/ogre_shader_generator)
@@ -24,6 +24,7 @@ project(tasy_rendering_ogre)
         ${PROJECT_NAME}
         PRIVATE
             src/tasy_rendering_backend_ogre.cpp
+            src/tasy_node_storage.cpp
 
         PUBLIC
             FILE_SET ${PROJECT_NAME}_headers
@@ -31,6 +32,8 @@ project(tasy_rendering_ogre)
             BASE_DIRS src
             FILES
                 src/tasy_rendering_backend_ogre.hpp
+                src/tasy_node_storage.hpp
+                src/tasy_rendering_types.hpp
     )
 
     install(

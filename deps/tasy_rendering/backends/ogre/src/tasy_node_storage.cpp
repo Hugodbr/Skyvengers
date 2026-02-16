@@ -18,12 +18,14 @@ namespace tasy{
         }
     }
     node_id_t node_storage::insert_scene_node(Ogre::SceneNode* s, const scene_id_t scene_id){
-        std::vector<Ogre::SceneNode*>& v = scene_nodes_per_scene.at(scene_id);
-        node_id_t position_for_new_scene_node = id_allocator_per_scene.at(scene_id).allocate();
-        if(position_for_new_scene_node==v.size())
+        const auto scene_index = scene_id.read_index();
+        std::vector<Ogre::SceneNode*>& v = scene_nodes_per_scene.at(scene_index);
+        node_id_t position_for_new_scene_node = id_allocator_per_scene.at(scene_index).allocate();
+        const auto position_index = position_for_new_scene_node.read_index();
+        if(position_index == v.size())
             v.push_back(s);
         else{
-            Ogre::SceneNode*& ogre_node = v.at(position_for_new_scene_node);
+            Ogre::SceneNode*& ogre_node = v.at(position_index);
             if(ogre_node!=nullptr){
                 assert(false && "Error: inserting Ogre::SceneNode* at non nullptr location in call to tasy::insert_scene_node in tasy_ogre_node_storage line 40");
                 exit(EXIT_FAILURE);
@@ -33,17 +35,18 @@ namespace tasy{
         return position_for_new_scene_node;
     }
     void node_storage::erase_scene_node(const node_id_t scene_node_id, const scene_id_t scene_id){
-        std::vector<Ogre::SceneNode*>& v = scene_nodes_per_scene.at(scene_id);
-        Ogre::SceneNode*& ogre_node = v.at(scene_node_id);
+        const auto scene_index = scene_id.read_index();
+        std::vector<Ogre::SceneNode*>& v = scene_nodes_per_scene.at(scene_index);
+        Ogre::SceneNode*& ogre_node = v.at(scene_node_id.read_index());
         if(ogre_node==nullptr){
             assert(false && "Error: erasing non existing scene node at scene_node_id location in call to tasy::erase_scene_node in tasy_ogre_node_storage line 50");
             exit(EXIT_FAILURE);
         }
-        id_allocator_per_scene.at(scene_id).free(scene_node_id);
+        id_allocator_per_scene.at(scene_index).free(scene_node_id);
         ogre_node = nullptr;
     }
     Ogre::SceneNode* node_storage::get_ogre_node(const node_id_t node_id, const scene_id_t scene_id){
-        Ogre::SceneNode* ogre_node = scene_nodes_per_scene.at(scene_id).at(node_id);
+        Ogre::SceneNode* ogre_node = scene_nodes_per_scene.at(scene_id.read_index()).at(node_id.read_index());
         if(ogre_node==nullptr){
             assert(false && "The node node_storage::get_ogre_node is searching for has previously been destroyed");
             exit(EXIT_FAILURE);

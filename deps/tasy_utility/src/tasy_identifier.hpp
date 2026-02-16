@@ -74,8 +74,7 @@ namespace tasy {
     }
 
     template <typename I>
-    inline constexpr identifier<I>::value_type identifier<I>::read_index() const
-    {
+    inline constexpr identifier<I>::value_type identifier<I>::read_index() const {
         return (value & traits::mask_index_type::value) >> traits::offset_index_type::value;
     }
     template <typename I>
