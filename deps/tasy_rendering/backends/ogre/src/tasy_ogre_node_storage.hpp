@@ -6,7 +6,7 @@
 
 namespace tasy{
 struct ogre_node_storage{
-    using allocator_id_type = int;
+    typedef int allocator_id_type;
     std::vector<std::vector<Ogre::SceneNode*>> scene_nodes_per_scene{};
     std::vector<identifier_allocator<allocator_id_type>> id_allocator_per_scene{};
     void pop_back_scene(){
