@@ -146,6 +146,9 @@ int main(void) {
 
     scene_manager->setAmbientLight(Ogre::ColourValue{0.35f, 0.35f, 0.55f});
 
+    
+    // TODO: @Eric11195 Here add sample logic to allocate a couple of render objects back in `tasy_rendering` storage
+    
 
     MSG queue_message;
     int queue_message_status;
@@ -155,6 +158,8 @@ int main(void) {
         root.renderOneFrame();
         std::this_thread::sleep_for(std::chrono::milliseconds(16));
         
+        // TODO: @Eric11195 Here add sample logic to test with objects returned by `tasy_rendering`
+
         // extern void game_update(Ogre::Root& root);
         // game_update(root);
 

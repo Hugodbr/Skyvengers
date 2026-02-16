@@ -7,6 +7,7 @@ project(lanretxe)
     add_executable(${PROJECT_NAME})
     add_subdirectory(deps/ogre/shader_generator)
     
+    # TODO: @Eric11195 Remove linking and fetching ogre directly. And instead link with tasy_rendering after adding it as a subdirectory
     target_link_libraries(${PROJECT_NAME} PRIVATE OgreMain)
     target_link_libraries(${PROJECT_NAME} PRIVATE OgreRTShaderSystem)
 
