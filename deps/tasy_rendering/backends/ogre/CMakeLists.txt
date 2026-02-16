@@ -15,7 +15,7 @@ project(tasy_rendering_ogre)
     add_subdirectory(${TASY_UTILITY_SOURCE_DIRECTORY} "${CMAKE_BINARY_DIR}/tasy_utility")
     
     target_link_libraries(${PROJECT_NAME} PRIVATE OgreMain)
-    target_link_libraries(${PROJECT_NAME} PRIVATE OgreRTShaderSystem)
+    target_link_libraries(${PROJECT_NAME} PUBLIC OgreRTShaderSystem)
     target_link_libraries(${PROJECT_NAME} PRIVATE tasy_utility)
 
     set(OGRE_SHADER_GENERATOR_TARGET ${PROJECT_NAME})

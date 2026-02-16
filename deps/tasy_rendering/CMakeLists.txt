@@ -5,7 +5,7 @@ project(tasy_rendering)
 
     # XXX: if we had more rendering backends here we would choose which
     add_subdirectory(backends/ogre)
-    target_link_libraries(${PROJECT_NAME} PRIVATE tasy_rendering_ogre)
+    target_link_libraries(${PROJECT_NAME} PUBLIC tasy_rendering_ogre)
 
     target_sources(
         ${PROJECT_NAME}
