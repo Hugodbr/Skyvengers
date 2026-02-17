@@ -8,6 +8,7 @@ project(tasy_utility)
         PRIVATE
             src/tasy_any_vector.cpp
             src/tasy_any_sparse_set.cpp
+            src/tasy_error.cpp
         
         PUBLIC
             FILE_SET ${PROJECT_NAME}_headers

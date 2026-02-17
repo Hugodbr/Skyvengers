@@ -1,8 +1,177 @@
 #ifndef TASY_ERROR_HPP
 #define TASY_ERROR_HPP
 
+// reference: https://github.com/ChichoRD/cecs/blob/dev-x/cecs_core/cecs_core/cecs_error.c
+
+#ifndef TASY_ERROR_PRINTS_STDERR
+#define TASY_ERROR_PRINTS_STDERR_DEFAULT true
+#define TASY_ERROR_PRINTS_STDERR TASY_ERROR_PRINTS_STDERR_DEFAULT
+
+#endif
+
+#include <cassert>
+#include <cstdlib>
+#include <cstdbool>
+#include <string_view>
+
+#if !NDEBUG || TASY_ERROR_PRINTS_STDERR
+#include <iostream>
+#endif
 namespace tasy {
-    // TODO: reference -> https://github.com/ChichoRD/cecs/blob/dev-x/cecs_core/cecs_core/cecs_error.c
+
+#define TASY_COMPILER_NONE 0
+#define TASY_COMPILER_CLANG 1
+#define TASY_COMPILER_GCC 2
+#define TASY_COMPILER_MSVC 3
+
+
+#ifdef __clang__
+#define TASY_COMPILER TASY_COMPILER_CLANG
+
+#elif defined(__GNUC__) || defined(__GNUG__)
+#define TASY_COMPILER TASY_COMPILER_GCC
+
+#elif defined(_MSC_VER)
+#define TASY_COMPILER TASY_COMPILER_MSVC
+
+#else
+#define TASY_COMPILER TASY_COMPILER_NONE
+
+#endif
+
+
+#if TASY_COMPILER == TASY_COMPILER_NONE
+#error "unsupported compiler"
+#endif
+
+
+#if __cplusplus  >= 201103L
+#define tasy_noreturn [[noreturn]]
+#else
+#define tasy_noreturn _Noreturn
+#endif
+
+
+#if __cplusplus >= 202002L
+#define tasy_likely [[likely]]
+#define tasy_unlikely [[unlikely]]
+#else
+#define tasy_likely
+#define tasy_unlikely
+#endif
+
+
+inline void unreachable(void) {
+#if TASY_COMPILER == TASY_COMPILER_CLANG
+    __builtin_unreachable();
+#elif TASY_COMPILER == TASY_COMPILER_GCC
+    __builtin_unreachable();
+#elif TASY_COMPILER == TASY_COMPILER_MSVC
+    __assume(0);
+#endif
+}
+
+inline void debugbreak_unreachable(const std::string_view message) {
+#if !NDEBUG || TASY_ERROR_PRINTS_STDERR
+    std::cerr << "\x1B[31m""TASY ERROR!""\x1B[0m" " " << message << '\n';
+#endif
+
+    (void)message;
+    assert(false && "fatal error: unreachable code reached");
+    unreachable();
+}
+
+
+inline bool expect(const bool condition) {
+#if TASY_COMPILER == TASY_COMPILER_CLANG
+    return __builtin_expect((condition), 1);
+#elif TASY_COMPILER == TASY_COMPILER_GCC
+    return __builtin_expect((condition), 1);
+#elif TASY_COMPILER == TASY_COMPILER_MSVC
+    if (condition) {
+        [[msvc::likely]]
+        return true;
+    } else {
+        return false;
+    }
+#endif
+}
+inline bool expect_not(const bool condition) {
+#if TASY_COMPILER == TASY_COMPILER_CLANG
+    return __builtin_expect((condition), 0);
+#elif TASY_COMPILER == TASY_COMPILER_GCC
+    return __builtin_expect((condition), 0);
+#elif TASY_COMPILER == TASY_COMPILER_MSVC
+    if (condition) {
+        [[msvc::unlikely]]
+        return true;
+    } else {
+        return false;
+    }
+#endif
+}
+
+inline bool expect_never(const bool condition) {
+    if (condition) {
+        unreachable();
+    }
+    return false;
+}
+inline bool expect_always(const bool condition) {
+    if (!condition) {
+        unreachable();
+    }
+    return true;
+}
+
+
+tasy_noreturn inline void exit_success(void) {
+    std::exit(EXIT_SUCCESS);
+}
+tasy_noreturn inline void exit_failure(void) {
+    std::exit(EXIT_FAILURE);
+}
+tasy_noreturn inline void debugbreak_fail(void) {
+    assert(false && "fatal error: fail and exit called");
+    exit_failure();
+}
+
+tasy_noreturn inline void debugbreak_fail_message(const std::string_view message) {
+#if !NDEBUG || TASY_ERROR_PRINTS_STDERR
+    std::cerr << "\x1B[31m""TASY ERROR!""\x1B[0m" " " << message << '\n';
+#endif
+
+    (void)message;
+    debugbreak_fail();
+}
+
+inline void debugbreak_fail_if(const bool condition) {
+    if (expect_not(condition)) tasy_unlikely {
+        debugbreak_fail();
+    }
+    expect_never(condition);
+}
+inline void debugbreak_fail_unless(const bool condition, const std::string_view message) {
+    if (expect_not(!condition)) tasy_unlikely {
+        debugbreak_fail_message(message);
+    }
+    expect_always(condition);
+}
+
+tasy_noreturn inline void unimplemented_fail(const std::string_view message) {
+#if !NDEBUG || TASY_ERROR_PRINTS_STDERR
+    std::cerr << "\x1B[33m""TASY UNIMPLEMENTED!""\x1B[0m" " " << message << '\n';
+#endif
+
+    (void)message;
+    debugbreak_fail();
+}
+
+#undef TASY_COMPILER_NONE
+#undef TASY_COMPILER_CLANG
+#undef TASY_COMPILER_GCC
+#undef TASY_COMPILER_MSVC
+#undef TASY_COMPILER
 }
 
 #endif
