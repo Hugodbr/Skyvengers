@@ -348,7 +348,7 @@ A diferencia del ratón, el teclado **no se sondeará por snapshot**, sino que *
 
 #### Teclado
 Para gestionar el teclado usaremos `std::bitset`, una estructura optimizada que consume 1 bit por tecla. Usaremos `SDL_Scancode` (posición física) para indexar este set.
-Hemos limitado el tamaño del buffer a **256**, asumiendo que todos los inputs relevantes para videojuegos (WASD, flechas, espacio, números, teclas F1-F12) caen dentro de este rango inicial, lo que reduce drásticamente el consumo de memoria respecto al array completo de 512.
+Hemos limitado el tamaño del buffer a **256**, asumiendo que todos los inputs relevantes para videojuegos (WASD, flechas, espacio, escape, números, teclas F1-F12) caen dentro de este rango inicial, lo que reduce drásticamente el consumo de memoria respecto al array completo de 512.
 
 **Justificación: Scancode vs Keycode**
 Se elige `SDL_Scancode` frente a `SDL_Keycode` por dos motivos principales:
@@ -357,7 +357,7 @@ Se elige `SDL_Scancode` frente a `SDL_Keycode` por dos motivos principales:
 
 #### Ratón
 Para el ratón gestionaremos dos tipos de datos:
-1.  **Botones:** Un array de 5 booleanos/enteros (Izquierdo, Central, Derecho, X1, X2).
+1.  **Botones:** Un array de 5 enteros/booleanos (Izquierdo, Central, Derecho, X1, X2).
 2.  **Posición:** Un par de coordenadas (X, Y) para saber dónde está el cursor y cuánto se ha movido (Delta).
 
 ### Estructura de Datos y Lógica

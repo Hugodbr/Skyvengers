@@ -700,6 +700,7 @@ enum class tasy::mouse_button : std::uint8_t {
     middle,
 };
 ```
+
 #### Tipo `tasy::mouse_position`
 
 [`tasy::mouse_position`](#tipo-tasymouseposition) es el identificador de la posición del ratón en coordenadas de pantalla. Se puede pensar en el tipo como un número entero. Su implementación podría ser:
@@ -712,8 +713,33 @@ struct tasy::mouse_position {
     std::int32_t y;
 };
 ```
+#### Tipo `tasy::keyboard_state`
 
-### Funciones de declado
+[`tasy::keyboard_state`](#tipo-tasykeyboardstate) es el identificador de los estados del teclado, actuales y previos.
+
+```c++
+using keyboard_state = tasy::key;
+
+enum class tasy::keyboard_state : tasy::key {
+    tasy::key currentKey;
+    tasy::key previousKey;
+};
+```
+
+#### Tipo `tasy::mouse_state`
+
+[`tasy::mouse_state`](#tipo-tasymousestate) es el identificador de los estados del ratón, actuales y previos.
+
+```c++
+using mouse_state = tasy::mousebutton;
+
+enum class tasy::mouse_state : tasy::mousebutton {
+    tasy::mousebutton currentMouseButton;
+    tasy::mousebutton previousMouseButton;
+};
+```
+
+### Funciones de teclado
 
 #### Función `tasy::engine::get_key`
 
@@ -753,34 +779,6 @@ Devuelve `true` si la tecla especificada ha sido liberada durante el frame actua
 Es ilegal usar un valor de [`tasy::key`](#tipo-tasykey) que no pertenezca al dominio definido por el motor.
 
 El incumplimiento de esta condición resulta en comportamiento indefinido.
-
-#### Función `tasy::engine::transform_key_to_sdl`
-
-```c++
-SDL_Scancode tasy::engine::transform_key_to_sdl(const tasy::key key) const;
-```
-Transforma la tecla pulsada por el usuario a código sdl.
-
-<!-- TODO: ¿Queda muy cutre hacer algo así? -->
-```c++
-SDL_Scancode tasy::engine::transform_key_to_sdl(const tasy::key key) const
-{
-    switch(key)
-    {
-        case tasy::key::W: return SDL_SCANCODE_W;
-        case tasy::key::A: return SDL_SCANCODE_A;
-        case tasy::key::S: return SDL_SCANCODE_S;
-        case tasy::key::D: return SDL_SCANCODE_D;
-
-        case tasy::key::SPACE: return SDL_SCANCODE_SPACE;
-        case tasy::key::ESCAPE: return SDL_SCANCODE_ESCAPE;
-
-        ... y lo que haga falta
-
-        default: return SDL_SCANCODE_UNKNOWN;
-    }
-}
-```
 
 ### Funciones de ratón
 
