@@ -1,4 +1,4 @@
-# cmake_minimum_required(VERSION 3.30...3.13)
+# cmake_minimum_required(VERSION 3.30...3.10)
 
 # project(lanretxe)
 #     set(OGRE_BIN_DIRECTORY ${CMAKE_RUNTIME_OUTPUT_DIRECTORY} CACHE PATH "Directory where Ogre DLLs will be copied to")
