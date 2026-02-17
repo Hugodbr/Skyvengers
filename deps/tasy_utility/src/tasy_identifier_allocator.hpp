@@ -41,6 +41,7 @@ namespace tasy {
                     "fatal error: free identifier pointed by `free_next`, in call to allocate<Identifier>(), "
                     "is a valid identifier instead of a freed one."
                 );
+                return identifier_type{};
             }
         }
     }
