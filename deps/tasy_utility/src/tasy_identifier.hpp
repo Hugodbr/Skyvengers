@@ -6,6 +6,8 @@
 #include <cassert>
 #include <cstdlib>
 
+#include "tasy_type_list.hpp"
+
 namespace tasy {
 
     template <typename I>
@@ -43,11 +45,22 @@ namespace tasy {
         using mask_meta_type = make_mask<offset_meta_type, bits_meta_type>;
     };
 
-    template <typename I>
+    template <typename ...Traits>
     struct identifier {
-        using traits = identifier_traits<I>;
-        using value_type = traits::value_type;
-        
+        using traits_list = type_list<Traits...>;
+        static_assert(!type_list_empty_v<traits_list>, "error: identifier must have at least one trait");
+        using trait_main = type_list_front_t<traits_list>;
+
+        static_assert(
+            std::conjunction_v<std::is_same<typename trait_main::value_type, typename Traits::value_type>...>,
+            "error: all traits must be of type identifier_traits<T>"
+        );
+        static_assert(
+            std::conjunction_v<std::is_same<typename trait_main::mask_index_type, typename Traits::mask_index_type>...>,
+            "error: all traits must have the same mask_index_type"
+        );
+
+        using value_type = trait_main::value_type;
         value_type value{};
 
         constexpr value_type raw() const;
@@ -55,51 +68,117 @@ namespace tasy {
 
         constexpr value_type read_index() const;
         constexpr void write_index(const value_type index);
-
+        
         constexpr bool is_invalid() const;
         constexpr void set_invalid();
         constexpr void unset_invalid();
         constexpr void toggle_invalid();
 
+        template <typename Trait>
+        constexpr bool is_invalid() const;
+        template <typename Trait>
+        constexpr void set_invalid();
+        template <typename Trait>
+        constexpr void unset_invalid();
+        template <typename Trait>
+        constexpr void toggle_invalid();
+
+        template <std::size_t TraitIndex>
+        constexpr bool is_invalid() const;
+        template <std::size_t TraitIndex>
+        constexpr void set_invalid();
+        template <std::size_t TraitIndex>
+        constexpr void unset_invalid();
+        template <std::size_t TraitIndex>
+        constexpr void toggle_invalid();
+        
         // constexpr bool is_max() const;
     };
 
-    template <typename I>
-    inline constexpr identifier<I>::value_type identifier<I>::raw() const {
+    template <typename ...Traits>
+    inline constexpr identifier<Traits...>::value_type identifier<Traits...>::raw() const {
         return value;
     }
-    template <typename I>
-    inline constexpr identifier<I>::value_type &identifier<I>::raw() {
+    template <typename ...Traits>
+    inline constexpr identifier<Traits...>::value_type &identifier<Traits...>::raw() {
         return value;
     }
 
-    template <typename I>
-    inline constexpr identifier<I>::value_type identifier<I>::read_index() const {
-        return (value & traits::mask_index_type::value) >> traits::offset_index_type::value;
+    template <typename ...Traits>
+    inline constexpr identifier<Traits...>::value_type identifier<Traits...>::read_index() const {
+        return (value & trait_main::mask_index_type::value) >> trait_main::offset_index_type::value;
     }
-    template <typename I>
-    inline constexpr void identifier<I>::write_index(const value_type index) {
+    template <typename ...Traits>
+    inline constexpr void identifier<Traits...>::write_index(const value_type index) {
         value =
-            (value & ~traits::mask_index_type::value)
-            | ((index << traits::offset_index_type::value) & traits::mask_index_type::value);
+            (value & ~trait_main::mask_index_type::value)
+            | ((index << trait_main::offset_index_type::value) & trait_main::mask_index_type::value);
     }
 
-    template <typename I>
-    inline constexpr bool identifier<I>::is_invalid() const {
-        return (value & traits::mask_invalid_type::value) == traits::mask_invalid_type::value;
+    template <typename ...Traits>
+    template <typename Trait>
+    inline constexpr bool identifier<Traits...>::is_invalid() const {
+        static_assert(type_list_contains_v<traits_list, Trait>, "error: trait is not part of the identifier's traits");
+        return (value & Trait::mask_invalid_type::value) == Trait::mask_invalid_type::value;
     }
-    template <typename I>
-    inline constexpr void identifier<I>::set_invalid() {
-        value |= (traits::mask_invalid_type::value);
+    template <typename ...Traits>
+    template <typename Trait>
+    inline constexpr void identifier<Traits...>::set_invalid() {
+        static_assert(type_list_contains_v<traits_list, Trait>, "error: trait is not part of the identifier's traits");
+        value |= (Trait::mask_invalid_type::value);
     }
-    template <typename I>
-    inline constexpr void identifier<I>::unset_invalid() {
-        value &= ~(traits::mask_invalid_type::value);
+    template <typename ...Traits>
+    template <typename Trait>
+    inline constexpr void identifier<Traits...>::unset_invalid() {
+        static_assert(type_list_contains_v<traits_list, Trait>, "error: trait is not part of the identifier's traits");
+        value &= ~(Trait::mask_invalid_type::value);
     }
-    template <typename I>
-    inline constexpr void identifier<I>::toggle_invalid() {
-        value ^= (traits::mask_invalid_type::value);
+    template <typename ...Traits>
+    template <typename Trait>
+    inline constexpr void identifier<Traits...>::toggle_invalid() {
+        static_assert(type_list_contains_v<traits_list, Trait>, "error: trait is not part of the identifier's traits");
+        value ^= (Trait::mask_invalid_type::value);
     }
+
+    template <typename ...Traits>
+    template <std::size_t TraitIndex>
+    inline constexpr bool identifier<Traits...>::is_invalid() const {
+        return is_invalid<type_list_at_t<traits_list, TraitIndex>>();
+    }
+    template <typename ...Traits>
+    template <std::size_t TraitIndex>
+    inline constexpr void identifier<Traits...>::set_invalid() {
+        set_invalid<type_list_at_t<traits_list, TraitIndex>>();
+    }
+    template <typename ...Traits>
+    template <std::size_t TraitIndex>
+    inline constexpr void identifier<Traits...>::unset_invalid() {
+        unset_invalid<type_list_at_t<traits_list, TraitIndex>>();
+    }
+    template <typename ...Traits>
+    template <std::size_t TraitIndex>
+    inline constexpr void identifier<Traits...>::toggle_invalid() {
+        toggle_invalid<type_list_at_t<traits_list, TraitIndex>>();
+    }
+
+    
+    template <typename ...Traits>
+    inline constexpr bool identifier<Traits...>::is_invalid() const {
+        return is_invalid<trait_main>();
+    }
+    template <typename ...Traits>
+    inline constexpr void identifier<Traits...>::set_invalid() {
+        set_invalid<trait_main>();
+    }
+    template <typename ...Traits>
+    inline constexpr void identifier<Traits...>::unset_invalid() {
+        unset_invalid<trait_main>();
+    }
+    template <typename ...Traits>
+    inline constexpr void identifier<Traits...>::toggle_invalid() {
+        toggle_invalid<trait_main>();
+    }
+
 
     // template <typename I>
     // inline constexpr bool identifier<I>::is_max() const {

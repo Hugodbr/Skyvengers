@@ -24,33 +24,33 @@ namespace tasy {
     // XXX: the mechanism of extending the identifier bit flags and semantics
     // could be better done more extensible by providing the traits as variadic template arguments to a single indetifier struct.
     // But for the moment this solution suits us.
-    template <typename I>
-    struct registrable_identifier : public identifier<I> {
-        using base = identifier<I>;
-        using traits = registrable_identifier_traits<typename base::value_type>;
+    // template <typename I>
+    // struct registrable_identifier : public identifier<I> {
+    //     using base = identifier<I>;
+    //     using traits = registrable_identifier_traits<typename base::value_type>;
 
-        constexpr bool is_unregistered() const;
-        constexpr void set_unregistered();
-        constexpr void unset_unregistered();
-        constexpr void toggle_unregistered();
-    };
+    //     constexpr bool is_unregistered() const;
+    //     constexpr void set_unregistered();
+    //     constexpr void unset_unregistered();
+    //     constexpr void toggle_unregistered();
+    // };
 
-    template <typename I>
-    inline constexpr bool registrable_identifier<I>::is_unregistered() const {
-        return (base::value & traits::mask_unregistered_type::value) == traits::mask_unregistered_type::value; 
-    }
-    template <typename I>
-    inline constexpr void registrable_identifier<I>::set_unregistered() {
-        base::value |= (traits::mask_unregistered_type::value);
-    }
-    template <typename I>
-    inline constexpr void registrable_identifier<I>::unset_unregistered() {
-        base::value &= ~(traits::mask_unregistered_type::value);
-    }
-    template <typename I>
-    inline constexpr void registrable_identifier<I>::toggle_unregistered() {
-        base::value ^= (traits::mask_unregistered_type::value);
-    }
+    // template <typename I>
+    // inline constexpr bool registrable_identifier<I>::is_unregistered() const {
+    //     return (base::value & traits::mask_unregistered_type::value) == traits::mask_unregistered_type::value; 
+    // }
+    // template <typename I>
+    // inline constexpr void registrable_identifier<I>::set_unregistered() {
+    //     base::value |= (traits::mask_unregistered_type::value);
+    // }
+    // template <typename I>
+    // inline constexpr void registrable_identifier<I>::unset_unregistered() {
+    //     base::value &= ~(traits::mask_unregistered_type::value);
+    // }
+    // template <typename I>
+    // inline constexpr void registrable_identifier<I>::toggle_unregistered() {
+    //     base::value ^= (traits::mask_unregistered_type::value);
+    // }
 }
 
 #endif

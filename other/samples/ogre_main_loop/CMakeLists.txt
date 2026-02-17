@@ -48,6 +48,15 @@ project(ogre_main_loop)
     
     add_subdirectory(${TASY_RENDERING_SOURCE_DIRECTORY} "${CMAKE_BINARY_DIR}/tasy_rendering")
     add_executable(${PROJECT_NAME})
+    # if (MSVC)
+    # else()
+    #     add_compile_options(
+    #         -Wall
+    #         -Werror
+    #         -Wextra
+    #         -Wpedantic
+    #     )
+    # endif()
     target_link_libraries(${PROJECT_NAME} PRIVATE tasy_rendering)
 
     target_sources(
