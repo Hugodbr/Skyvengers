@@ -48,7 +48,7 @@ namespace tasy {
 #if __cplusplus  >= 201103L
 #define tasy_noreturn [[noreturn]]
 #else
-#define tasy_noreturn _Noreturn
+#define tasy_noreturn
 #endif
 
 
