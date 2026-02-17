@@ -7,8 +7,7 @@
 #include <type_traits>
 #include <initializer_list>
 
-// TODO: migrate to `tasy::panic` and alike in `tasy_error.hpp`. Instead of just the default `assert` and `std::exit`.
-#include <cassert>
+#include "tasy_error.hpp"
 
 namespace tasy {
     struct any_vector {
@@ -218,9 +217,8 @@ namespace tasy {
 
     template <typename T>
     inline void any_vector::shrink_exact(const std::size_t new_capacity) {
-        if (new_capacity < used_size) {
-            assert(false && "error: new capacity less than current size in call to shrink_exact<T>()");
-            std::exit(EXIT_FAILURE);
+        if (new_capacity < used_size) tasy_unlikely {
+            tasy::debugbreak_fail_message("error: new capacity less than current size in call to shrink_exact<T>()");
         }
 
         if (new_capacity < allocation_size) {
@@ -277,9 +275,8 @@ namespace tasy {
    
     template <typename T>
     inline void any_vector::insert(const std::size_t index, const T &value) {
-        if (index > used_size) {
-            assert(false && "error: index out of range in call to insert<T>()");
-            std::exit(EXIT_FAILURE);
+        if (index > used_size) tasy_unlikely {
+            tasy::debugbreak_fail_message("error: index out of range in call to insert<T>()");
         }
         if (used_size >= allocation_size) {
             reserve<T>(1ull);
@@ -295,9 +292,8 @@ namespace tasy {
     }
     template <typename T, typename S>
     inline void any_vector::insert(const std::size_t index, S &&value) {
-        if (index > used_size) {
-            assert(false && "error: index out of range in call to insert<T>()");
-            std::exit(EXIT_FAILURE);
+        if (index > used_size) tasy_unlikely {
+            tasy::debugbreak_fail_message("error: index out of range in call to insert<T>()");
         }
         if (used_size >= allocation_size) {
             reserve<T>(1ull);
@@ -313,9 +309,8 @@ namespace tasy {
     }
     template <typename T, typename... Args>
     inline T &any_vector::emplace(const std::size_t index, Args &&...args) {
-        if (index > used_size) {
-            assert(false && "error: index out of range in call to emplace<T>()");
-            std::exit(EXIT_FAILURE);
+        if (index > used_size) tasy_unlikely {
+            tasy::debugbreak_fail_message("error: index out of range in call to emplace<T>()");
         }
         if (used_size >= allocation_size) {
             reserve<T>(1ull);
@@ -342,9 +337,8 @@ namespace tasy {
 
     template <typename T>
     inline void any_vector::pop() {
-        if (used_size == 0) {
-            assert(false && "error: pop from empty vector in call to pop<T>()");
-            std::exit(EXIT_FAILURE);
+        if (used_size == 0) tasy_unlikely {
+            tasy::debugbreak_fail_message("error: pop from empty vector in call to pop<T>()");
         }
         --used_size;
         T *const ptr = &this->operator[]<T>(used_size);
@@ -352,9 +346,8 @@ namespace tasy {
     }
     template <typename T>
     inline void any_vector::swap_last_pop(const std::size_t index)  {
-        if (index >= used_size) {
-            assert(false && "error: index out of range in call to swap_last_pop<T>()");
-            std::exit(EXIT_FAILURE);
+        if (index >= used_size) tasy_unlikely {
+            tasy::debugbreak_fail_message("error: index out of range in call to swap_last_pop<T>()");
         }
         T *const ptr = &this->operator[]<T>(index);
         T *const last_ptr = &this->operator[]<T>(used_size - 1);
@@ -368,9 +361,8 @@ namespace tasy {
     }
     template <typename T>
     inline void any_vector::truncate(const std::size_t new_size) {
-        if (new_size > used_size) {
-            assert(false && "error: new size greater than current size in call to truncate<T>()");
-            std::exit(EXIT_FAILURE);
+        if (new_size > used_size) tasy_unlikely {
+            tasy::debugbreak_fail_message("error: new size greater than current size in call to truncate<T>()");
         }
         for (std::size_t i = new_size; i < used_size; ++i) {
             T *const ptr = &this->operator[]<T>(i);
@@ -399,17 +391,15 @@ namespace tasy {
 
     template <typename T>
     inline T &any_vector::at(const std::size_t index) {
-        if (index >= used_size) {
-            assert(false && "error: index out of range accessing with at<T>()");
-            std::exit(EXIT_FAILURE);
+        if (index >= used_size) tasy_unlikely {
+            tasy::debugbreak_fail_message("error: index out of range accessing with at<T>()");
         }
         return static_cast<T*>(values)[index];
     }
     template <typename T>
     inline const T &any_vector::at(const std::size_t index) const {
-        if (index >= used_size) {
-            assert(false && "error: index out of range accessing with at<T>()");
-            std::exit(EXIT_FAILURE);
+        if (index >= used_size) tasy_unlikely {
+            tasy::debugbreak_fail_message("error: index out of range accessing with at<T>()");
         }
         return static_cast<T*>(values)[index];
     }

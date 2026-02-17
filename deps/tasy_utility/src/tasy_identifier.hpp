@@ -7,6 +7,7 @@
 #include <cstdlib>
 
 #include "tasy_type_list.hpp"
+#include "tasy_error.hpp"
 
 namespace tasy {
 
@@ -200,18 +201,16 @@ namespace tasy {
     template <typename I>
     constexpr identifier<I> make_identifier_from_valid(const I id) {
         const identifier<I> result{id};
-        if (result.is_invalid()) {
-            assert(false && "error: called make_identifier_from_valid<I>() with an invalid id");
-            std::exit(EXIT_FAILURE);
+        if (result.is_invalid()) tasy_unlikely {
+            tasy::debugbreak_fail_message("error: called make_identifier_from_valid<I>() with an invalid id");
         }
         return result;
     }
     template <typename I>
     constexpr identifier<I> make_identifier_from_invalid(const I id) {
         const identifier<I> result{id};
-        if (!result.is_invalid()) {
-            assert(false && "error: called make_identifier_from_invalid<I>() with a valid id");
-            std::exit(EXIT_FAILURE);
+        if (!result.is_invalid()) tasy_unlikely {
+            tasy::debugbreak_fail_message("error: called make_identifier_from_invalid<I>() with a valid id");
         }
         return result;
     }

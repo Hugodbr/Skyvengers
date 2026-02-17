@@ -6,6 +6,8 @@
 #include <cassert>
 #include <cstdlib>
 
+#include "tasy_error.hpp"
+
 namespace tasy {
     template <typename Identifier>
     struct identifier_allocator {
@@ -34,13 +36,11 @@ namespace tasy {
                 free_next = next_index;
                 --free_count;
                 return identifier_type{first};
-            } else {
-                assert(
-                    false
-                    &&  "fatal error: free identifier pointed by `free_next`, in call to allocate<Identifier>(), "
-                        "is a valid identifier instead of a freed one."
+            } else tasy_unlikely {
+                tasy::debugbreak_fail_message(
+                    "fatal error: free identifier pointed by `free_next`, in call to allocate<Identifier>(), "
+                    "is a valid identifier instead of a freed one."
                 );
-                std::exit(EXIT_FAILURE);
             }
         }
     }
@@ -48,12 +48,14 @@ namespace tasy {
     inline void identifier_allocator<Identifier>::free(const identifier_type id) {
         const typename identifier_type::value_type index = id.read_index();
         identifier_type &first = identifiers.at(index);
-        if (first.is_invalid()) {
-            assert(false && "error: called free<Indentifier>() on a identifier that has already been freed.");
-            std::exit(EXIT_FAILURE);
-        } else if (first.raw() != id.raw()) {
-            assert( false && "error: mismatch, in call to free<Identifier>(), on the argument `id` with the stored value.");
-            std::exit(EXIT_FAILURE);
+        if (first.is_invalid()) tasy_unlikely {
+            tasy::debugbreak_fail_message(
+                "error: called free<Identifier>() on a identifier that has already been freed."
+            );
+        } else if (first.raw() != id.raw()) tasy_unlikely {
+            tasy::debugbreak_fail_message(
+                "error: mismatch, in call to free<Identifier>(), on the argument `id` with the stored value."
+            );
         }
 
         first.write_index(free_next);
