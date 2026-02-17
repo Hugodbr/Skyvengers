@@ -61,111 +61,108 @@ namespace tasy {
 #endif
 
 
-inline void unreachable(void) {
+    inline void unreachable(void) {
 #if TASY_COMPILER == TASY_COMPILER_CLANG
-    __builtin_unreachable();
+        __builtin_unreachable();
 #elif TASY_COMPILER == TASY_COMPILER_GCC
-    __builtin_unreachable();
+        __builtin_unreachable();
 #elif TASY_COMPILER == TASY_COMPILER_MSVC
-    __assume(0);
+        __assume(0);
 #endif
-}
+    }
 
-inline void debugbreak_unreachable(const std::string_view message) {
+    inline void debugbreak_unreachable(const std::string_view message) {
 #if !NDEBUG || TASY_ERROR_PRINTS_STDERR
-    std::cerr << "\x1B[31m""TASY ERROR!""\x1B[0m" " " << message << '\n';
+        std::cerr << "\x1B[31m""TASY ERROR!""\x1B[0m" " " << message << '\n';
 #endif
-
-    (void)message;
-    assert(false && "fatal error: unreachable code reached");
-    unreachable();
-}
-
-
-inline bool expect(const bool condition) {
-#if TASY_COMPILER == TASY_COMPILER_CLANG
-    return __builtin_expect((condition), 1);
-#elif TASY_COMPILER == TASY_COMPILER_GCC
-    return __builtin_expect((condition), 1);
-#elif TASY_COMPILER == TASY_COMPILER_MSVC
-    if (condition) {
-        [[msvc::likely]]
-        return true;
-    } else {
-        return false;
-    }
-#endif
-}
-inline bool expect_not(const bool condition) {
-#if TASY_COMPILER == TASY_COMPILER_CLANG
-    return __builtin_expect((condition), 0);
-#elif TASY_COMPILER == TASY_COMPILER_GCC
-    return __builtin_expect((condition), 0);
-#elif TASY_COMPILER == TASY_COMPILER_MSVC
-    if (condition) {
-        [[msvc::unlikely]]
-        return true;
-    } else {
-        return false;
-    }
-#endif
-}
-
-inline bool expect_never(const bool condition) {
-    if (condition) {
+        (void)message;
+        assert(false && "fatal error: unreachable code reached");
         unreachable();
     }
-    return false;
-}
-inline bool expect_always(const bool condition) {
-    if (!condition) {
-        unreachable();
-    }
-    return true;
-}
 
 
-tasy_noreturn inline void exit_success(void) {
-    std::exit(EXIT_SUCCESS);
-}
-tasy_noreturn inline void exit_failure(void) {
-    std::exit(EXIT_FAILURE);
-}
-tasy_noreturn inline void debugbreak_fail(void) {
-    assert(false && "fatal error: fail and exit called");
-    exit_failure();
-}
-
-tasy_noreturn inline void debugbreak_fail_message(const std::string_view message) {
-#if !NDEBUG || TASY_ERROR_PRINTS_STDERR
-    std::cerr << "\x1B[31m""TASY ERROR!""\x1B[0m" " " << message << '\n';
+    inline bool expect(const bool condition) {
+#if TASY_COMPILER == TASY_COMPILER_CLANG
+        return __builtin_expect((condition), 1);
+#elif TASY_COMPILER == TASY_COMPILER_GCC
+        return __builtin_expect((condition), 1);
+#elif TASY_COMPILER == TASY_COMPILER_MSVC
+        if (condition) {
+            [[msvc::likely]]
+            return true;
+        } else {
+            return false;
+        }
 #endif
+    }
+    inline bool expect_not(const bool condition) {
+#if TASY_COMPILER == TASY_COMPILER_CLANG
+        return __builtin_expect((condition), 0);
+#elif TASY_COMPILER == TASY_COMPILER_GCC
+        return __builtin_expect((condition), 0);
+#elif TASY_COMPILER == TASY_COMPILER_MSVC
+        if (condition) {
+            [[msvc::unlikely]]
+            return true;
+        } else {
+            return false;
+        }
+#endif
+    }
 
-    (void)message;
-    debugbreak_fail();
-}
+    inline bool expect_never(const bool condition) {
+        if (condition) {
+            unreachable();
+        }
+        return false;
+    }
+    inline bool expect_always(const bool condition) {
+        if (!condition) {
+            unreachable();
+        }
+        return true;
+    }
 
-inline void debugbreak_fail_if(const bool condition) {
-    if (expect_not(condition)) tasy_unlikely {
+
+    tasy_noreturn inline void exit_success(void) {
+        std::exit(EXIT_SUCCESS);
+    }
+    tasy_noreturn inline void exit_failure(void) {
+        std::exit(EXIT_FAILURE);
+    }
+    tasy_noreturn inline void debugbreak_fail(void) {
+        assert(false && "fatal error: fail and exit called");
+        exit_failure();
+    }
+
+    tasy_noreturn inline void debugbreak_fail_message(const std::string_view message) {
+#if !NDEBUG || TASY_ERROR_PRINTS_STDERR
+        std::cerr << "\x1B[31m""TASY ERROR!""\x1B[0m" " " << message << '\n';
+#endif
+        (void)message;
         debugbreak_fail();
     }
-    expect_never(condition);
-}
-inline void debugbreak_fail_unless(const bool condition, const std::string_view message) {
-    if (expect_not(!condition)) tasy_unlikely {
-        debugbreak_fail_message(message);
+
+    inline void debugbreak_fail_if(const bool condition) {
+        if (expect_not(condition)) tasy_unlikely {
+            debugbreak_fail();
+        }
+        expect_never(condition);
     }
-    expect_always(condition);
-}
+    inline void debugbreak_fail_unless(const bool condition, const std::string_view message) {
+        if (expect_not(!condition)) tasy_unlikely {
+            debugbreak_fail_message(message);
+        }
+        expect_always(condition);
+    }
 
-tasy_noreturn inline void unimplemented_fail(const std::string_view message) {
+    tasy_noreturn inline void unimplemented_fail(const std::string_view message) {
 #if !NDEBUG || TASY_ERROR_PRINTS_STDERR
-    std::cerr << "\x1B[33m""TASY UNIMPLEMENTED!""\x1B[0m" " " << message << '\n';
+        std::cerr << "\x1B[33m""TASY UNIMPLEMENTED!""\x1B[0m" " " << message << '\n';
 #endif
-
-    (void)message;
-    debugbreak_fail();
-}
+        (void)message;
+        debugbreak_fail();
+    }
 
 #undef TASY_COMPILER_NONE
 #undef TASY_COMPILER_CLANG
