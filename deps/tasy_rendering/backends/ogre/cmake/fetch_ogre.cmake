@@ -47,7 +47,8 @@ function(tasy_fetch_ogre)
         message(STATUS "OGRE patching is disabled.")
     endif()
 
-    
+    set(OGRE_BUILD_RENDERSYSTEM_D3D9 OFF CACHE BOOL "Disable building D3D9 render system")
+    set(OGRE_BUILD_RENDERSYSTEM_D3D11 OFF CACHE BOOL "Disable building D3D11 render system")
     FetchContent_Declare(
         ogre
         GIT_REPOSITORY https://github.com/OGRECave/ogre.git
