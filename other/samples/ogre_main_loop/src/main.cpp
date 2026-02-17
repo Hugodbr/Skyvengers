@@ -150,9 +150,9 @@ int main(void) {
 
     
     // TODO: @Eric11195 Here add sample logic to allocate a couple of render objects back in `tasy_rendering` storage
-    tasy::rendering_backend_ogre rendering_backend{};
-    auto scene_id = rendering_backend.push_back_scene();
-    (void)scene_id;
+    // tasy::rendering_backend_ogre rendering_backend{};
+    // auto scene_id = rendering_backend.push_back_scene();
+    // (void)scene_id;
 
     MSG queue_message;
     int queue_message_status;

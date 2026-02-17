@@ -71,3 +71,4 @@ project(ogre_main_loop)
             FILES
                 src/main.hpp
     )
+    
