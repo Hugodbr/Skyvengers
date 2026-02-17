@@ -49,18 +49,18 @@ namespace tasy {
     struct identifier {
         using traits_list = type_list<Traits...>;
         static_assert(!type_list_empty_v<traits_list>, "error: identifier must have at least one trait");
-        using trait_main = type_list_front_t<traits_list>;
+        using traits_main = type_list_front_t<traits_list>;
 
         static_assert(
-            std::conjunction_v<std::is_same<typename trait_main::value_type, typename Traits::value_type>...>,
+            std::conjunction_v<std::is_same<typename traits_main::value_type, typename Traits::value_type>...>,
             "error: all traits must be of type identifier_traits<T>"
         );
         static_assert(
-            std::conjunction_v<std::is_same<typename trait_main::mask_index_type, typename Traits::mask_index_type>...>,
+            std::conjunction_v<std::is_same<typename traits_main::mask_index_type, typename Traits::mask_index_type>...>,
             "error: all traits must have the same mask_index_type"
         );
 
-        using value_type = trait_main::value_type;
+        using value_type = traits_main::value_type;
         value_type value{};
 
         constexpr value_type raw() const;
@@ -91,7 +91,7 @@ namespace tasy {
         constexpr void unset_invalid();
         template <std::size_t TraitIndex>
         constexpr void toggle_invalid();
-        
+
         // constexpr bool is_max() const;
     };
 
@@ -106,13 +106,13 @@ namespace tasy {
 
     template <typename ...Traits>
     inline constexpr identifier<Traits...>::value_type identifier<Traits...>::read_index() const {
-        return (value & trait_main::mask_index_type::value) >> trait_main::offset_index_type::value;
+        return (value & traits_main::mask_index_type::value) >> traits_main::offset_index_type::value;
     }
     template <typename ...Traits>
     inline constexpr void identifier<Traits...>::write_index(const value_type index) {
         value =
-            (value & ~trait_main::mask_index_type::value)
-            | ((index << trait_main::offset_index_type::value) & trait_main::mask_index_type::value);
+            (value & ~traits_main::mask_index_type::value)
+            | ((index << traits_main::offset_index_type::value) & traits_main::mask_index_type::value);
     }
 
     template <typename ...Traits>
@@ -164,19 +164,19 @@ namespace tasy {
     
     template <typename ...Traits>
     inline constexpr bool identifier<Traits...>::is_invalid() const {
-        return is_invalid<trait_main>();
+        return is_invalid<traits_main>();
     }
     template <typename ...Traits>
     inline constexpr void identifier<Traits...>::set_invalid() {
-        set_invalid<trait_main>();
+        set_invalid<traits_main>();
     }
     template <typename ...Traits>
     inline constexpr void identifier<Traits...>::unset_invalid() {
-        unset_invalid<trait_main>();
+        unset_invalid<traits_main>();
     }
     template <typename ...Traits>
     inline constexpr void identifier<Traits...>::toggle_invalid() {
-        toggle_invalid<trait_main>();
+        toggle_invalid<traits_main>();
     }
 
 

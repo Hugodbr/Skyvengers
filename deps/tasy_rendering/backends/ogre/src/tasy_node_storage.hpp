@@ -20,7 +20,7 @@ struct node_storage{
     /**
      * Uses pop_back_scene and push_back_scene until the number of scenes is equal to n
      */
-    void update_scene_count(int n);
+    void update_scene_count(std::size_t n);
     /**
      * Returns the position in which the ogre scene node was stored.
      * That position is relative to its scene

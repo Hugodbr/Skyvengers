@@ -12,6 +12,7 @@ namespace tasy{
         void rendering_backend_ogre::pop_back_scene(){
             //ERASE SCENE IN OGRE
             Ogre::SceneManager* ogre_scene = scene_storage.at(scene_storage.size()-1);
+            (void)ogre_scene;
             //TODO: ITERATE OVER ALL OBJECTS IN THIS SCENE detach from node, and then delete
             //ogre_scene->destroyAllParticleSystems();ogre_scene->destroyAllEntities();ogre_scene->destroyAllCameras();
             scene_storage.pop_back();

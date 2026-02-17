@@ -9,7 +9,7 @@ namespace tasy{
         scene_nodes_per_scene.emplace_back();
         id_allocator_per_scene.emplace_back();
     }
-    void node_storage::update_scene_count(int n){
+    void node_storage::update_scene_count(std::size_t n){
         while(n < scene_nodes_per_scene.size()){
             pop_back_scene();
         }

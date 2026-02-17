@@ -10,6 +10,9 @@ SGTechniqueResolverListener::SGTechniqueResolverListener(Ogre::RTShader::ShaderG
 }
 
 Ogre::Technique *SGTechniqueResolverListener::handleSchemeNotFound(unsigned short schemeIndex, const Ogre::String &schemeName, Ogre::Material *originalMaterial, unsigned short lodIndex, const Ogre::Renderable *rend) {
+    (void)schemeIndex;
+    (void)lodIndex;
+    (void)rend;
     if (!mShaderGenerator->hasRenderState(schemeName))
     {
         return NULL;

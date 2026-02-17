@@ -42,21 +42,21 @@
 
 cmake_minimum_required(VERSION 3.30)
 
-project(ogre_main_loop)
+project(ogre_main_loop)    
     set(TASY_SOURCE_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/../../..)
     set(TASY_RENDERING_SOURCE_DIRECTORY ${TASY_SOURCE_DIRECTORY}/deps/tasy_rendering)
     
     add_subdirectory(${TASY_RENDERING_SOURCE_DIRECTORY} "${CMAKE_BINARY_DIR}/tasy_rendering")
     add_executable(${PROJECT_NAME})
-    # if (MSVC)
-    # else()
-    #     add_compile_options(
-    #         -Wall
-    #         -Werror
-    #         -Wextra
-    #         -Wpedantic
-    #     )
-    # endif()
+    # TODO: see nice way to propagate compile options except to Ogre
+    # target_compile_options(
+    #     ${PROJECT_NAME}
+    #     PRIVATE
+    #     -Wall
+    #     -Werror
+    #     -Wextra
+    #     -Wpedantic
+    # )
     target_link_libraries(${PROJECT_NAME} PRIVATE tasy_rendering)
 
     target_sources(
