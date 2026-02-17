@@ -103,7 +103,7 @@ for (const auto &[entity, alive, healthy] : healthy_view) {
 
 ### Tipos *handle* y estabilidad
 
-El motor reconoce una serie de *handles* o recursos de la aplicación.
+El motor reconoce una serie de *handles* a recursos de la aplicación.
 
 Se puede pensar en un *handle* como una "llave" o "clave" que te permite acceder a su recurso asociado. Por ejemplo, una entidad [`tasy::entity`](#tipo-tasyentity) es un *handle* que te permite acceder a la entidad guardada en el motor y a todos los componentes que le pertenezcan.
 
@@ -184,7 +184,7 @@ Reserva una nueva entidad en el motor y devuelve su identificador.
 
 Tras obtener la entidad garantiza que ninguna llamada sucesiva a [`tasy::engine::allocate_entity`](#función-tasyengineallocate_entity) devolverá el mismo identificador de entidad, a menos que se haya liberado explícitamente la entidad previamente reservada con [`tasy::engine::free_entity`](#función-tasyenginefree_entity).
 
-Solo se aloca (asigna) el identificador de entidad. No se reserva ningún tipo de memoria adicional para componentes que este pueda tener. Por lo que esta llamada tiene un coste amortizado `O(1*)`.
+Solo se aloca (reserva) el identificador de entidad. No se reserva ningún tipo de memoria adicional para componentes que este pueda tener. Por lo que esta llamada tiene un coste amortizado `O(1*)`.
 
 Nótese que la entidad solo ha sido reservada para que no pueda ser obtenida por otra llamada a [`tasy::engine::allocate_entity`](#función-tasyengineallocate_entity). El identificador devuleto todavía no es válido en el motor para trabajar con componentes o referirse a este. Debe llamarse a [`tasy::engine::register_entity`](#función-tasyengineregister_entity) con el identificador obtenido para que la entidad pase a estar "viva" en el motor y pueda ser referenciada para trabajar con componentes.
 
@@ -251,7 +251,7 @@ Reserva un nuevo component en el motor y devuelve su identificador.
 
 Tras obtener el componente garantiza que ninguna llamada sucesiva a [`tasy::engine::allocate_component`](#función-tasyengineallocate_component) devolverá el mismo identificador de component, a menos que se haya liberado explícitamente la entidad previamente reservada con [`tasy::engine::free_component`](#función-tasyenginefree_component).
 
-Solo se aloca (asigna) el identificador de component. No se reserva ningún tipo de memoria adicional para almacenar estos componentes. Por lo que esta llamada tiene un coste amortizado `O(1*)`.
+Solo se aloca (reserva) el identificador de component. No se reserva ningún tipo de memoria adicional para almacenar estos componentes. Por lo que esta llamada tiene un coste amortizado `O(1*)`.
 
 Nótese que la entidad solo ha sido reservada para que no pueda ser obtenida por otra llamada a [`tasy::engine::allocate_component`](#función-tasyengineallocate_component). El identificador devuleto todavía no es válido en el motor para trabajar con componentes o referirse a este. Debe llamarse a [`tasy::engine::register_component`](#función-tasyengineregister_componentcomponent) con el identificador obtenido para que la entidad pase a estar "viva" en el motor y pueda ser referenciada para trabajar con componentes.
 
