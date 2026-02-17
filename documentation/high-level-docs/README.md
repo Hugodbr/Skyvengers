@@ -647,8 +647,6 @@ tasy::mesh tasy::engine::create_mesh(const tasy::string_view name);
 <!-- TODO: véase componente [`tasy::mesh`](#componente-tasymesh) -->
 <!-- TODO: emphasis on the need to [tasy::engine::insert<Component>](#función-tasyengineinsertcomponent) after obtaining a mesh -->
 
-
-
 <!-- TODO: No sé si esto debería ir aquí, pero por si acaso, lo dejo aquí para que lo revisen los expertos -->
 ### Tipos de input
 

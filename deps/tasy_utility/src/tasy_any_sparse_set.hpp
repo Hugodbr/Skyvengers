@@ -192,20 +192,20 @@ public:
 };
 
 template <typename T>
-any_sparse_set::view<T>::iterator any_sparse_set::view<T>::begin() {
+typename any_sparse_set::view<T>::iterator any_sparse_set::view<T>::begin() {
     return set.data.template iter<T>().begin();
 }
 template <typename T>
-any_sparse_set::view<T>::iterator any_sparse_set::view<T>::end() {
+typename any_sparse_set::view<T>::iterator any_sparse_set::view<T>::end() {
     return set.data.template iter<T>().end();
 }
 
 template <typename T>
-any_sparse_set::view<T>::const_iterator any_sparse_set::view<T>::begin() const {
+typename any_sparse_set::view<T>::const_iterator any_sparse_set::view<T>::begin() const {
     return set.data.template iter<T>().begin();
 }
 template <typename T>
-any_sparse_set::view<T>::const_iterator any_sparse_set::view<T>::end() const {
+typename any_sparse_set::view<T>::const_iterator any_sparse_set::view<T>::end() const {
     return set.data.template iter<T>().end();
 }
 
