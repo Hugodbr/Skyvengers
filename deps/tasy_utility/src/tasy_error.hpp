@@ -88,7 +88,8 @@ namespace tasy {
         return __builtin_expect((condition), 1);
 #elif TASY_COMPILER == TASY_COMPILER_MSVC
         if (condition) {
-            [[msvc::likely]]
+            // FIXME
+            // [[msvc::likely]]
             return true;
         } else {
             return false;
@@ -102,7 +103,8 @@ namespace tasy {
         return __builtin_expect((condition), 0);
 #elif TASY_COMPILER == TASY_COMPILER_MSVC
         if (condition) {
-            [[msvc::unlikely]]
+            // FIXME
+            // [[msvc::unlikely]]
             return true;
         } else {
             return false;
