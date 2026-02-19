@@ -45,14 +45,14 @@ namespace tasy {
 #endif
 
 
-#if __cplusplus  >= 201103L
+#if defined(__cplusplus) && (__cplusplus  >= 201103L)
 #define tasy_noreturn [[noreturn]]
 #else
 #define tasy_noreturn
 #endif
 
 
-#if __cplusplus >= 202002L
+#if defined(__cplusplus) && (__cplusplus >= 202002L)
 #define tasy_likely [[likely]]
 #define tasy_unlikely [[unlikely]]
 #else
@@ -87,13 +87,7 @@ namespace tasy {
 #elif TASY_COMPILER == TASY_COMPILER_GCC
         return __builtin_expect((condition), 1);
 #elif TASY_COMPILER == TASY_COMPILER_MSVC
-        if (condition) {
-            // FIXME
-            // [[msvc::likely]]
-            return true;
-        } else {
-            return false;
-        }
+        return condition;
 #endif
     }
     inline bool expect_not(const bool condition) {
@@ -102,13 +96,7 @@ namespace tasy {
 #elif TASY_COMPILER == TASY_COMPILER_GCC
         return __builtin_expect((condition), 0);
 #elif TASY_COMPILER == TASY_COMPILER_MSVC
-        if (condition) {
-            // FIXME
-            // [[msvc::unlikely]]
-            return true;
-        } else {
-            return false;
-        }
+        return condition;
 #endif
     }
 
