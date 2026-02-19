@@ -83,6 +83,7 @@ namespace tasy{
         SetWindowLongPtr(window_handle, GWLP_WNDPROC, reinterpret_cast<LONG_PTR>(window_procedure));
         Ogre::ResourceGroupManager::getSingleton().initialiseAllResourceGroups();
 
+        /*
         scene_manager = root.createSceneManager();
         Ogre::RTShader::ShaderGenerator::getSingleton().addSceneManager(scene_manager);
 
@@ -146,7 +147,7 @@ namespace tasy{
 
         // static_assert(std::is_move_constructible_v<Ogre::Root>);
         scene_manager->setAmbientLight(Ogre::ColourValue{0.35f, 0.35f, 0.55f});
-
+*/
         
         // TODO: @Eric11195 Here add sample logic to allocate a couple of render objects back in `tasy_rendering` storage
         // tasy::rendering_backend_ogre rendering_backend{};
@@ -193,14 +194,15 @@ namespace tasy{
         root.renderOneFrame();
         std::this_thread::sleep_for(std::chrono::milliseconds(16));
         
-        camera_node->setPosition(
-            Ogre::Vector3{
-                std::cos(0.016f) * camera_node->getPosition().x - std::sin(0.016f) * camera_node->getPosition().z,
-                camera_node->getPosition().y,
-                std::sin(0.016f) * camera_node->getPosition().x + std::cos(0.016f) * camera_node->getPosition().z
-            }
-        );
-        camera_node->lookAt(Ogre::Vector3{0.0, 0.0, -500.0}, Ogre::Node::TransformSpace::TS_WORLD);
+        // TODO: test swaying camera again when we have a valid one 
+        // camera_node->setPosition(
+        //     Ogre::Vector3{
+        //         std::cos(0.016f) * camera_node->getPosition().x - std::sin(0.016f) * camera_node->getPosition().z,
+        //         camera_node->getPosition().y,
+        //         std::sin(0.016f) * camera_node->getPosition().x + std::cos(0.016f) * camera_node->getPosition().z
+        //     }
+        // );
+        // camera_node->lookAt(Ogre::Vector3{0.0, 0.0, -500.0}, Ogre::Node::TransformSpace::TS_WORLD);
 
         // TODO: @Eric11195 Here add sample logic to test with objects returned by `tasy_rendering`
         // extern void game_update(Ogre::Root& root);
@@ -218,8 +220,9 @@ namespace tasy{
     void rendering_backend_ogre::end_ogre(){
         window->destroy();
 
-        scene_manager->clearScene();
-        root.destroySceneManager(scene_manager);
+        //scene_manager->clearScene();
+        //root.destroySceneManager(scene_manager);
+        while(!scene_storage.empty()) pop_back_scene();
         
         if (error) {
             std::cerr << "Error in message loop" << std::endl;
@@ -234,19 +237,32 @@ namespace tasy{
             //CREATE SCENE IN OGRE
             //push back scene to scene_storage
             //TODO: create scene and add it to scene_storage
+            scene_storage.push_back(root.createSceneManager());
+            auto new_scene = scene_storage.at(scene_storage.size()-1);
+            Ogre::RTShader::ShaderGenerator::getSingleton().addSceneManager(new_scene);
+
+            // TODO: 
+            // auto camera_node = new_scene->getRootSceneNode()->createChildSceneNode();
+            // auto camera = new_scene->createCamera(/*TODO*/);
+            // camera_node->attachObject(camera);
+
+            // auto viewport = window->addViewport(camera);
+            // viewport->setMaterialScheme(Ogre::RTShader::ShaderGenerator::DEFAULT_SCHEME_NAME);
+
             node_storage.push_back_scene();
 
-            tasy::unimplemented_fail("Error: unimplemented function rendering_backend_ogre::push_back_scene");
-            // return scene_id_t{};
+            // XXX: 何!?　なぜIDが分からない？　チェックしたほうがいいよ。
+            return make_identifier_from_unchecked<scene_id_t>(scene_storage.size()-1);
         }
         void rendering_backend_ogre::pop_back_scene(){
             //ERASE SCENE IN OGRE
             Ogre::SceneManager* ogre_scene = scene_storage.at(scene_storage.size()-1);
-            (void)ogre_scene;
-            //TODO: ITERATE OVER ALL OBJECTS IN THIS SCENE detach from node, and then delete
-            //ogre_scene->destroyAllParticleSystems();ogre_scene->destroyAllEntities();ogre_scene->destroyAllCameras();
+            //(void)ogre_scene;
             scene_storage.pop_back();
             node_storage.pop_back_scene();
+
+            ogre_scene->clearScene();
+            root.destroySceneManager(ogre_scene);
         }
         node_id_t rendering_backend_ogre::create_node(scene_id_t scene_id){
             //CREATE NODE IN OGRE SCENE
@@ -258,7 +274,7 @@ namespace tasy{
             Ogre::SceneNode* ogre_node = scene_storage.at(scene_index)->getRootSceneNode()->createChildSceneNode();
             return node_storage.insert_scene_node(ogre_node, scene_id);
         }
-        node_id_t rendering_backend_ogre::erase_node(node_id_t node_id, scene_id_t scene_id){
+        void rendering_backend_ogre::erase_node(node_id_t node_id, scene_id_t scene_id){
             const auto scene_index = scene_id.read_index();
             if(scene_index >= scene_storage.size()){
                 assert(false && "Error: Trying to erase a node in an scene with id greater than the number of actual scenes in call to rendering_backend_ogre::erase_node");
@@ -266,9 +282,6 @@ namespace tasy{
             }
             scene_storage.at(scene_index)->destroySceneNode(node_storage.get_ogre_node(node_id,scene_id));
             node_storage.erase_scene_node(node_id,scene_id);
-        
-            tasy::unimplemented_fail("Error: unimplemented function rendering_backend_ogre::erase_node");
-            // return node_id_t{};
         }
         void rendering_backend_ogre::createEntity(node_id_t node_id, scene_id_t scene_id, std::string mesh_name){
             Ogre::Entity* ogre_entity = scene_storage.at(scene_id.read_index())->createEntity(mesh_name);
@@ -276,5 +289,14 @@ namespace tasy{
         }
         void rendering_backend_ogre::destroyEntity(node_id_t node_id, scene_id_t scene_id){
             node_storage.get_ogre_node(node_id,scene_id)->destroyAllObjects();
+        }
+        void rendering_backend_ogre::create_camera(node_id_t node_id, scene_id_t scene_id){
+            Ogre::Camera* cam = scene_storage.at(scene_id.read_index())->createCamera(std::to_string(number_to_add_in_names_so_that_ogre_does_not_implode_cause_it_loves_stringtyping));
+            ++number_to_add_in_names_so_that_ogre_does_not_implode_cause_it_loves_stringtyping;
+            node_storage.get_ogre_node(node_id,scene_id)->attachObject(cam);
+        }
+        void rendering_backend_ogre::create_light(node_id_t node_id, scene_id_t scene_id){
+            Ogre::Light* light = scene_storage.at(scene_id.read_index())->createLight(Ogre::Light::LightTypes::LT_POINT);
+            node_storage.get_ogre_node(node_id,scene_id)->attachObject(light);
         }
 }
