@@ -7,9 +7,10 @@ int main(){
 
     auto scene1 = og.push_back_scene();
     auto cam_node = og.create_node(scene1);
-    og.create_camera(cam_node, scene1);
+    auto cam_id = og.create_camera(cam_node, scene1);
     auto light_node = og.create_node(scene1);
     og.create_light(light_node, scene1);
+    og.set_as_main_camera(cam_id, scene1);
 
     // TODO: enable again when viewport can be obtained
     // ssr_compositor compositor{};
