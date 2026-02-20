@@ -10,3 +10,8 @@
 **/CMakeUserPresets.json
 
 *.log
+
+*.obj
+*.lib
+*.dll
+*.exe
