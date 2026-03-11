@@ -1,9 +1,10 @@
 cmake_minimum_required(VERSION 3.30)
 
+# TODO: this project should invoke scr/Skyvengers/CMakeLists.txt
 project(
-    angry_balls
+    skyvengers
     VERSION 0.1.0
-    DESCRIPTION "Angry Balls"
+    DESCRIPTION "Skyvengers"
     LANGUAGES C CXX
 )
     include(FetchContent)
@@ -24,10 +25,10 @@ project(
     target_sources(
         game_plugin
         PRIVATE
-            src/AngryBallsGame/game_core.cpp
+            src/Skyvengers/game_core.cpp
         # PUBLIC
         #     FILE_SET game_plugin_headers
-        #     BASE_DIRS src/AngryBallsGame
+        #     BASE_DIRS src/Skyvengers
         #     TYPE HEADERS
         #     FILES
     )
