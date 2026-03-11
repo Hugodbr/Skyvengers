@@ -1,0 +1,9 @@
+<Solution>
+  <!-- XXX: DEPRECATED -->
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="dependencies/tasy_engine/projects/tasy_engine/tasy_engine.vcxproj" Id="ac19b20e-6dc8-44f6-9a60-51b5805fcc6a" />
+  <Project Path="project/AngryballsGame/AngryBalls.vcxproj" Id="71e5cf90-4f47-4903-a448-c34f8a4e8709" />
+</Solution>
