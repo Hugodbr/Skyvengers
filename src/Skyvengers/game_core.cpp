@@ -3,12 +3,12 @@
 //#include "game_helper.hpp"
 
 namespace game {
+	struct tag_player { };
 	extern "C" {
 		__declspec(dllexport) void init_game(tasy::engine* engine) {
 			tasy::log("Hello world!");
 			engine->create_and_push_scene();
 			
-			struct tag_player { };
 			const auto e1 = engine->create_entity();
 			const auto e2 = engine->create_entity();
 			const auto e3 = engine->create_entity();
