@@ -3,9 +3,9 @@ setlocal
 
 echo Skyvengers solution script
 echo Enter the target architecture: 
-echo   available: x[64],   x[86]   
+echo   available: x64,   x86  
 set /p architecture_input=":"
-set architecture=x%architecture_input%
+set architecture=%architecture_input%
 
 set SOURCE_DIRECTORY="%~dp0"
 cd %SOURCE_DIRECTORY%
