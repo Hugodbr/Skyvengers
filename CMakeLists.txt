@@ -9,21 +9,26 @@ project(
 )
     include(FetchContent)
     FetchContent_Declare(
-        tasy_engine
+        ecstasy
         # SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/dependencies/tasy_engine
         GIT_REPOSITORY https://github.com/Proyecto3-FDI-UCM/2526-Grupo04-ECStasy.git
         GIT_TAG cdev
         GIT_SHALLOW TRUE
         GIT_PROGRESS TRUE
     )
-    FetchContent_MakeAvailable(tasy_engine)
+    FetchContent_MakeAvailable(ecstasy)
 
-    add_library(game_plugin MODULE)
-    target_compile_definitions(game_plugin PRIVATE TASY_API_IMPORT=true)
-    target_link_libraries(game_plugin PRIVATE tasy_engine)
+    add_library(${PROJECT_NAME} MODULE)
+    set_target_properties(
+        ${PROJECT_NAME}
+        PROPERTIES
+            OUTPUT_NAME "game_plugin"
+    )
+    target_compile_definitions(${PROJECT_NAME} PRIVATE TASY_API_IMPORT=true)
+    target_link_libraries(${PROJECT_NAME} PRIVATE tasy_engine)
 
     target_sources(
-        game_plugin
+        ${PROJECT_NAME}
         PRIVATE
             src/Skyvengers/game_core.cpp
         # PUBLIC
@@ -35,33 +40,22 @@ project(
 
 
     install(
-        TARGETS game_plugin
+        TARGETS ${PROJECT_NAME}
         LIBRARY DESTINATION ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}
-        COMPONENT game_plugin_shared_lib
+        COMPONENT ${PROJECT_NAME}_shared_lib
     )
     install(
-        FILES $<TARGET_PDB_FILE:game_plugin> 
+        FILES $<TARGET_PDB_FILE:${PROJECT_NAME}> 
         DESTINATION ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}
         OPTIONAL
-        COMPONENT game_plugin_pdb
+        COMPONENT ${PROJECT_NAME}_pdb
     )
 
     add_custom_command(
-        TARGET game_plugin
+        TARGET ${PROJECT_NAME}
         POST_BUILD
-        COMMAND ${CMAKE_COMMAND} --install ${CMAKE_BINARY_DIR} --config $<CONFIG> --component game_plugin_shared_lib
-        COMMAND ${CMAKE_COMMAND} --install ${CMAKE_BINARY_DIR} --config $<CONFIG> --component game_plugin_pdb
-        COMMENT "Installing game_plugin dynamic library and PDB files"
+        COMMAND ${CMAKE_COMMAND} --install ${CMAKE_BINARY_DIR} --config $<CONFIG> --component ${PROJECT_NAME}_shared_lib
+        COMMAND ${CMAKE_COMMAND} --install ${CMAKE_BINARY_DIR} --config $<CONFIG> --component ${PROJECT_NAME}_pdb
+        COMMENT "Installing ${PROJECT_NAME} dynamic library and PDB files"
         USES_TERMINAL
     )
-
-    
-    # set(angry_balls_solution_link_dst "${CMAKE_SOURCE_DIR}/${PROJECT_NAME}.sln")
-    # set(angry_balls_solution_link_src "${CMAKE_BINARY_DIR}/${PROJECT_NAME}.sln")
-    # if (UNIX)
-    #     execute_process(COMMAND "${CMAKE_COMMAND}" -E create_symlink "${angry_balls_solution_link_src}" "${angry_balls_solution_link_dst}")
-    # else()
-    #     file(TO_NATIVE_PATH "${angry_balls_solution_link_dst}" _dstDir)
-    #     file(TO_NATIVE_PATH "${angry_balls_solution_link_src}" _srcDir)
-    #     execute_process(COMMAND runas.exe /user:Administrator "cmd.exe /c mklink "${_dstDir}" "${_srcDir}"")
-    # endif()
