@@ -24,8 +24,18 @@ namespace game {
 				std::cout << "\tPlayer entity: " << player << std::endl;
 				//std::cout << '\t' << static_cast<const void*>(&tag) << std::endl;
 			}
-			//std::cout << foo();
-			//engine->remove
+			
+
+			//UI
+			auto pan = engine->add_new_panel(true);
+			auto snopi = engine->create_entity();
+			engine->add_component<tasy::image2d>(snopi, pan, "assets/img/SNOPI.jpg", tasy::vec2_f32{ 0,0 }, tasy::vec2_f32{1.0f,1.0f}, true);
+			
+			auto light = engine->create_entity_with_transform();
+			engine->add_component<tasy::light>(light);// , tasy::light::types::LT_POINT, );
+			auto camera = engine->create_entity_with_transform();
+			engine->add_component<tasy::camera>(camera);
+			engine->set_as_main_camera(camera);
 		}
 		__declspec(dllexport) void update_game(tasy::engine* engine) {
 			(void)engine;
