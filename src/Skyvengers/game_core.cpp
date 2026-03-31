@@ -7,7 +7,7 @@ namespace game {
 	extern "C" {
 		__declspec(dllexport) void init_game(tasy::engine* engine) {
 			tasy::log("Hello world!");
-			engine->create_and_push_scene();
+			//engine->create_and_push_scene();
 			
 			const auto e1 = engine->create_entity();
 			const auto e2 = engine->create_entity();

@@ -8,6 +8,7 @@ project(
     LANGUAGES C CXX
 )
     include(FetchContent)
+    set(FETCHCONTENT_UPDATES_DISCONNECTED OFF)
     FetchContent_Declare(
         ecstasy
         # SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/dependencies/tasy_engine
@@ -15,8 +16,11 @@ project(
         GIT_TAG cdev
         GIT_SHALLOW TRUE
         GIT_PROGRESS TRUE
+        GIT_REMOTE_UPDATE_STRATEGY CHECKOUT
     )
     FetchContent_MakeAvailable(ecstasy)
+    FetchContent_GetProperties(ecstasy)
+    message(STATUS "ecstasy source dir: ${ecstasy_SOURCE_DIR}")
 
     add_library(${PROJECT_NAME} MODULE)
     set_target_properties(
@@ -57,5 +61,22 @@ project(
         COMMAND ${CMAKE_COMMAND} --install ${CMAKE_BINARY_DIR} --config $<CONFIG> --component ${PROJECT_NAME}_shared_lib
         COMMAND ${CMAKE_COMMAND} --install ${CMAKE_BINARY_DIR} --config $<CONFIG> --component ${PROJECT_NAME}_pdb
         COMMENT "Installing ${PROJECT_NAME} dynamic library and PDB files"
+        USES_TERMINAL
+    )
+
+
+    # ASSETS---------------------------------------------------------------------
+
+    install(
+        DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/assets
+        DESTINATION ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}
+        COMPONENT game_assets
+    )
+
+    add_custom_command(
+        TARGET ${PROJECT_NAME}
+        POST_BUILD
+        COMMAND ${CMAKE_COMMAND} --install ${CMAKE_BINARY_DIR} --config $<CONFIG> --component game_assets
+        COMMENT "Installing assets folder"
         USES_TERMINAL
     )
