@@ -22,6 +22,17 @@ project(
     FetchContent_GetProperties(ecstasy)
     message(STATUS "ecstasy source dir: ${ecstasy_SOURCE_DIR}")
 
+    execute_process(
+        COMMAND git switch cdev
+        WORKING_DIRECTORY ${ecstasy_SOURCE_DIR}
+        COMMAND_ERROR_IS_FATAL ANY
+    )
+    execute_process(
+        COMMAND git pull
+        WORKING_DIRECTORY ${ecstasy_SOURCE_DIR}
+        COMMAND_ERROR_IS_FATAL ANY
+    )
+
     add_library(${PROJECT_NAME} MODULE)
     set_target_properties(
         ${PROJECT_NAME}
