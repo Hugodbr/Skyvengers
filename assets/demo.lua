@@ -1,0 +1,64 @@
+local nivel = {}
+
+-- Configuración general
+nivel["Configuracion"] = {
+    
+    -- sky_dome = { 
+    --     textura = "assets/2D/towers.jpg", 
+    --     curvatura = 30.0, 
+    --     repeticion = 1.0 
+    -- }
+    --     
+    sky_plane = {
+        curvatura = 1.0,
+        textura = "assets/2D/towers.jpg",
+        repeticion = 1000,
+        segmentos_en_y = 100,
+        segmentos_en_x = 100,
+        dibujar_primero = true,
+        escala = 1000
+    }
+}
+
+-- Camara con su tag
+nivel["CamaraPrincipal"] = {
+    -- prefab = "assets/prefabs/camera.lua"
+    components = {
+        position = Position.new(Vec3(12.0, 12.0, 12.0)),
+        orientation = Orientation.make_orientation_default(),
+        scale = Scale.new(Vec3(1.0, 1.0, 1.0)),
+        camera = Camera.new(),
+        light = Light.new(0, Vec3(1,1,1), 10000.0)
+    }
+}
+
+-- jugador en la coordenada X=500
+nivel["Plane"] = {
+    components = {
+        -- posicion, usa el Vec3 que le enseñamos
+        position = Position.new(Vec3(0.0, 2.0, 0.0)),
+        orientation = Orientation.make_orientation_default(),
+        scale = Scale.new(Vec3(1.0, 1.0, 1.0)),
+        -- world_image = Image2d.new("assets/2D/stone_bricks.png"),
+        -- prueba de audio
+        -- speaker = Speaker.new("sound.wav")
+        rendering_entity = RenderingEntity.new("assets/3D/plane.mesh"),
+        rigidbody_kinematic = Rigidbody_kinematic.new(),
+
+        collider_box = Collider_box.new()
+    }
+}
+nivel["Plane"].components.rigidbody_kinematic.linear_damping_coef = 0.1
+nivel["Plane"].components.rigidbody_kinematic.angular_damping_coef = 0.1
+
+nivel["Floor"] = {
+    components = {
+        rendering_entity = RenderingEntity.new("cube.mesh");
+        position = Position.new(Vec3(0.0, -0.5, 0.0)),
+        orientation = Orientation.make_orientation_default(),
+        scale = Scale.new(Vec3(100.0, 1.0, 100.0)),
+        rigidbody_static = Rigidbody_static.new(),
+        collider_box = Collider_box.new()
+    }
+}
+return nivel

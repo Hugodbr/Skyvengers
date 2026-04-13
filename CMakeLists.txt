@@ -45,7 +45,8 @@ project(
     target_sources(
         ${PROJECT_NAME}
         PRIVATE
-            src/Skyvengers/game_core.cpp
+            src/game_core.cpp
+            src/skyvengers_sample.hpp
         # PUBLIC
         #     FILE_SET game_plugin_headers
         #     BASE_DIRS src/Skyvengers
