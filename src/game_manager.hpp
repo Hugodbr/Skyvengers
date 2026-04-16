@@ -45,6 +45,9 @@ public:
 	game_manager();
 	~game_manager();
 
+	void init();
+	void update();
+
 	/// <summary>
 	/// Queues a specific state to be set as the active state at the end of the current game loop.
 	/// </summary>
@@ -74,8 +77,6 @@ public:
 	/// </summary>
 	void swap_state();
 
-	void init();
-	void update();
 };
 
 #endif
