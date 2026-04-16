@@ -4,6 +4,7 @@
 #include "game_state/state_game_loop.hpp"
 #include "game_state/state_main_menu.hpp"
 #include "game_state/state_pause.hpp"
+#include <queue>
 
 enum state {
 	GAME,
@@ -14,8 +15,10 @@ enum state {
 };
 class game_manager {
 private:
+	std::queue<game_state*> states_to_exit = {};
+	std::queue<game_state*> states_to_init = {};
 
-	state queued_state = NONE;
+	game_state* queued_state = nullptr;
 
 	game_state* current_state = nullptr;
 	game_state* previous_state = nullptr;
@@ -29,30 +32,43 @@ private:
 	/// </summary>
 	void update_state();
 
+	/// <summary>
+	/// Initializes the previously queued states.
+	/// </summary>
+	void init_states();
 
+	/// <summary>
+	/// Exits the previously queued states.
+	/// </summary>
+	void exit_states();
 public:
 	game_manager();
 	~game_manager();
 
-	void init();
-
 	/// <summary>
-	/// Queues a specific state to be set at the end of the current game loop.
+	/// Queues a specific state to be set as the active state at the end of the current game loop.
 	/// </summary>
 	/// <param name="state">The state to be queued.</param>
 	void queue_state(state);
 
 	/// <summary>
-	/// Resets a specific state, calling its exit() and init() methods.
+	/// Queues a specific state to be initialized at the end of the current game loop.
 	/// </summary>
-	/// <param name="s">The state to reset.</param>
-	void restart_state(state);
+	/// <param name="state">The state to be queued.</param>
+	void queue_init_state(state);
 
-	void init_state(state);
-	void exit_state(state);
+	/// <summary>
+	/// Queues a specific state to be exited at the end of the current game loop.
+	/// </summary>
+	/// <param name="state">The state to be queued.</param>
+	void queue_exit_state(state);
 
-	game_state* get_state(state);
-	
+	/// <summary>
+	/// Queues a specific state to be exited and then initialized at the end of the current game loop.
+	/// </summary>
+	/// <param name="state">The state to be queued.</param>
+	void queue_restart_state(state);
+
 	/// <summary>
 	/// Queues the previous state to be set at the end of the current game loop.
 	/// </summary>

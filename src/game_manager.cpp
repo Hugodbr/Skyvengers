@@ -27,47 +27,80 @@ void game_manager::queue_state(state s)
 	} 
 }
 
-void game_manager::init_state(state s)
+void game_manager::queue_init_state(state s)
 {
 	switch (s) {
 	case GAME:
-		game_loop->init();
+		states_to_init.push(game_loop);
 		break;
 	case MENU:
-		main_menu->init();
+		states_to_init.push(main_menu);
 		break;
 	case PAUSE:
-		pause->init();
+		states_to_init.push(pause);
 		break;
 	case CURRENT_STATE:
-		current_state->init();
+		states_to_init.push(current_state);
 		break;
 	}
 }
 
-void game_manager::exit_state(state s)
+void game_manager::queue_exit_state(state s)
 {
 	switch (s) {
 	case GAME:
-		game_loop->exit();
+		states_to_exit.push(game_loop);
 		break;
 	case MENU:
-		main_menu->exit();
+		states_to_exit.push(main_menu);
 		break;
 	case PAUSE:
-		pause->exit();
+		states_to_exit.push(pause);
 		break;
 	case CURRENT_STATE:
-		current_state->exit();
+		states_to_exit.push(current_state);
 		break;
 	}
 }
 
-void game_manager::restart_state(state s)
+void game_manager::queue_restart_state(state s)
 {
-	exit_state(s);
-	init_state(s);
+	switch (s) {
+	case GAME:
+		states_to_init.push(game_loop);
+		states_to_exit.push(game_loop);
+		break;
+	case MENU:
+		states_to_init.push(main_menu);
+		states_to_exit.push(main_menu);
+		break;
+	case PAUSE:
+		states_to_init.push(pause);
+		states_to_exit.push(pause);
+		break;
+	case CURRENT_STATE:
+		states_to_init.push(current_state);
+		states_to_exit.push(current_state);
+		break;
+	}
 }
+
+void game_manager::init_states()
+{
+	while (!states_to_init.empty()) {
+		states_to_init.front()->init();
+		states_to_init.pop();
+	}
+}
+
+void game_manager::exit_states()
+{
+	while (!states_to_init.empty()) {
+		states_to_init.front()->exit();
+		states_to_init.pop();
+	}
+}
+
 
 game_manager::game_manager()
 {
@@ -96,7 +129,10 @@ void game_manager::init()
 void game_manager::update()
 {
 	current_state->update();
+
 	update_state();
+	exit_states();
+	init_states();
 }
 
 void game_manager::swap_state() {
