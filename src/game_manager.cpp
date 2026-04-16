@@ -22,7 +22,51 @@ void game_manager::queue_state(state s)
 	case PAUSE:
 		queued_state = pause;
 		break;
+	default:
+		break;
 	} 
+}
+
+void game_manager::init_state(state s)
+{
+	switch (s) {
+	case GAME:
+		game_loop->init();
+		break;
+	case MENU:
+		main_menu->init();
+		break;
+	case PAUSE:
+		pause->init();
+		break;
+	case CURRENT_STATE:
+		current_state->init();
+		break;
+	}
+}
+
+void game_manager::exit_state(state s)
+{
+	switch (s) {
+	case GAME:
+		game_loop->exit();
+		break;
+	case MENU:
+		main_menu->exit();
+		break;
+	case PAUSE:
+		pause->exit();
+		break;
+	case CURRENT_STATE:
+		current_state->exit();
+		break;
+	}
+}
+
+void game_manager::restart_state(state s)
+{
+	exit_state(s);
+	init_state(s);
 }
 
 game_manager::game_manager()
@@ -39,9 +83,20 @@ game_manager::~game_manager()
 	delete pause;
 }
 
+void game_manager::init()
+{
+	game_loop->init();
+	main_menu->init();
+	pause->init();
+	
+	queue_state(MENU);
+	update_state();
+}
+
 void game_manager::update()
 {
 	current_state->update();
+	update_state();
 }
 
 void game_manager::swap_state() {
