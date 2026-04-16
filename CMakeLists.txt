@@ -54,6 +54,8 @@ project(
             src/game_state/state_main_menu.hpp
             src/game_state/state_pause.hpp
 
+            src/game_manager.cpp
+
             src/game_state/state_game_loop.cpp
             src/game_state/state_main_menu.cpp
             src/game_state/state_pause.cpp

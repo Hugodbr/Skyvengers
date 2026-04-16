@@ -3,7 +3,6 @@
 
 class game_state {
 protected:
-	game_state* previous_state;
 public:
 	virtual void init() {};
 	virtual void enter() {};
