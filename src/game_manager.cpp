@@ -85,18 +85,18 @@ void game_manager::queue_restart_state(state s)
 	}
 }
 
-void game_manager::init_states()
+void game_manager::init_states(tasy::engine* engine)
 {
 	while (!states_to_init.empty()) {
-		states_to_init.front()->init();
+		states_to_init.front()->init(engine);
 		states_to_init.pop();
 	}
 }
 
-void game_manager::exit_states()
+void game_manager::exit_states(tasy::engine* engine)
 {
 	while (!states_to_init.empty()) {
-		states_to_init.front()->exit();
+		states_to_init.front()->exit(engine);
 		states_to_init.pop();
 	}
 }
@@ -116,23 +116,23 @@ game_manager::~game_manager()
 	delete pause;
 }
 
-void game_manager::init()
+void game_manager::init(tasy::engine* engine)
 {
-	game_loop->init();
-	main_menu->init();
-	pause->init();
+	game_loop->init(engine);
+	main_menu->init(engine);
+	pause->init(engine);
 	
 	queue_state(MENU);
 	update_state();
 }
 
-void game_manager::update()
+void game_manager::update(tasy::engine* engine)
 {
-	current_state->update();
+	current_state->update(engine);
 
+	exit_states(engine);
+	init_states(engine);
 	update_state();
-	exit_states();
-	init_states();
 }
 
 void game_manager::swap_state() {
