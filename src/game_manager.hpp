@@ -47,6 +47,9 @@ public:
 
 	void init(tasy::engine*);
 	void update(tasy::engine*);
+	void fixed_update(tasy::engine*);
+	void update_input(tasy::engine*);
+	void exit(tasy::engine*);
 
 	/// <summary>
 	/// Queues a specific state to be set as the active state at the end of the current game loop.

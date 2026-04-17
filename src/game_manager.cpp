@@ -135,6 +135,23 @@ void game_manager::update(tasy::engine* engine)
 	update_state();
 }
 
+void game_manager::fixed_update(tasy::engine* engine)
+{
+	current_state->fixed_update(engine);
+}
+
+void game_manager::update_input(tasy::engine* engine)
+{
+	current_state->update_input(engine);
+}
+
+void game_manager::exit(tasy::engine* engine)
+{
+	game_loop->exit(engine);
+	main_menu->exit(engine);
+	pause->exit(engine);
+}
+
 void game_manager::swap_state() {
 	queued_state = previous_state;
 }
