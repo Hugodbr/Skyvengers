@@ -35,21 +35,20 @@ private:
 	/// <summary>
 	/// Initializes the previously queued states.
 	/// </summary>
-	void init_states(tasy::engine*);
+	void init_states();
 
 	/// <summary>
 	/// Exits the previously queued states.
 	/// </summary>
-	void exit_states(tasy::engine*);
+	void exit_states();
 public:
 	game_manager();
 	~game_manager();
 
-	void init(tasy::engine*);
-	void update(tasy::engine*);
-	void fixed_update(tasy::engine*);
-	void update_input(tasy::engine*);
-	void exit(tasy::engine*);
+	void init();
+	void update();
+	void fixed_update();
+	void exit();
 
 	/// <summary>
 	/// Queues a specific state to be set as the active state at the end of the current game loop.

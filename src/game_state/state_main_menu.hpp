@@ -4,7 +4,11 @@
 #include "game_state.hpp"
 
 class state_main_menu : public game_state {
-
+public:
+	void init() override;
+	void update() override;
+	void fixed_update() override;
+	void exit() override;
 };
 
 #endif
