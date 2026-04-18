@@ -1,4 +1,5 @@
 #include <hamilton/tasy_spatial.hpp>
+#include <tasy_engine.hpp>
 
 namespace sky
 {
@@ -72,6 +73,24 @@ namespace sky
             // Set a position for the player
             auto& pos_player = engine.find_component<tasy::position>(tasy::ecs::POSITION_CMP_ID, player);
             pos_player.pos.y() = 2.0f;
+
+            //add a particle generator to player
+            tasy::particle_generator pgdata = { tasy::particle_generator::et_point, tasy::particle_generator::PT_STAR, true, 1000 };
+            pgdata.particles_per_second = 100;
+            pgdata.emision_direction = { 0,0,1 };
+            pgdata.active = true;
+            pgdata.angle = 20.0f;
+            pgdata.force_for_particles_per_second = {0,0,0};
+            pgdata.particle_size = {0.1f,0.1f};
+            pgdata.particle_max_initial_size = 3;
+            pgdata.particle_min_initial_size = 0.5f;
+            pgdata.particle_generates_with_random_rotation = true;
+            pgdata.start_spectrum_initial_color = {0.5f,0,0,1};
+            pgdata.end_spectrum_initial_color = {1.0f,0,0,1};
+            pgdata.time_to_live = 2;
+            pgdata.particles_initial_velocity = 10.0f;
+
+            engine.add_component<tasy::particle_generator>(player, pgdata);
 
 
             std::cout << "---END PLAYER---" << std::endl;
