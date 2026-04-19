@@ -59,6 +59,11 @@ project(
             src/game_state/state_pause.cpp
 
             src/game_core.cpp
+            src/main_entry.cpp
+            src/entity_component_ids.hpp
+            src/game_components.hpp
+
+            src/npcs.hpp
         # PUBLIC
         #     FILE_SET game_plugin_headers
         #     BASE_DIRS src/Skyvengers
