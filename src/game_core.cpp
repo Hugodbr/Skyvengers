@@ -83,9 +83,7 @@ namespace game {
 		}
 		__declspec(dllexport) void update_game() {
 			//manager.update();
-
-			sky::kinematic::acceleration::update_input();
-			update_third_person_camera();
+			
 			//tasy::log("Updating game...");
 		}
 		__declspec(dllexport) void end_game() {
@@ -97,7 +95,9 @@ namespace game {
 		__declspec(dllexport) void fixed_update_game() {
 			//manager.fixed_update();
 
+			sky::kinematic::acceleration::update_input();
 			sky::kinematic::fixed_update();
+			update_third_person_camera();
 			//tasy::log("Fixed updating game...");
 		}
 	}
