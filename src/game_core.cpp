@@ -31,7 +31,7 @@ namespace game {
 		tasy::vec3_f32 cam_pos =
 			player_pos                       //X
 			+ tasy::vec3_f32{ 0, height, 0 } //Y
-		- forward * distance;            //Z
+		+ forward * distance;            //Z
 
 		// Apply Camera Position
 		auto& cam_pos_cmp = engine.find_component<tasy::position>(tasy::ecs::POSITION_CMP_ID, THE_CAMERA);
@@ -56,6 +56,8 @@ namespace game {
 			//EXAMPLE============================================================================================================================================
 			sky::kinematic::init();
 			sky::kinematic::create_map();
+			sky::kinematic::create_waypoints();
+			sky::kinematic::create_finish_line();
 
 			/*
 			bool passed = false;
