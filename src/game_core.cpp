@@ -11,8 +11,6 @@ namespace game {
 
 	tasy::entity THE_CAMERA;
 
-	game_manager manager;
-
 	void update_third_person_camera()
 	{
 		// Posicion
