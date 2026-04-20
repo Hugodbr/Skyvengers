@@ -48,6 +48,7 @@ project(
             src/skyvengers_sample.hpp
 
             src/game_manager.hpp
+            src/visual/ui_manager.hpp
 
             src/game_state/game_state.hpp
             src/game_state/state_game_loop.hpp
@@ -55,6 +56,8 @@ project(
             src/game_state/state_pause.hpp
 
             src/game_manager.cpp
+            src/visual/ui_manager.cpp
+            
 
             src/game_state/state_game_loop.cpp
             src/game_state/state_main_menu.cpp

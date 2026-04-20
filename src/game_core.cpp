@@ -3,6 +3,10 @@
 #include "skyvengers_sample.hpp"
 #include "game_manager.hpp"
 
+//ERASE THIS
+#include "visual/ui_manager.hpp"
+//END ERASE THIS
+
 namespace game {
 
 	tasy::entity THE_CAMERA;
@@ -83,6 +87,13 @@ namespace game {
 			engine.add_component<tasy::light>(THE_CAMERA, tasy::light::LT_POINT, tasy::vec3_f32{ 1.0f,1.0f,1.0f }, 10000.0f);
 
 			engine.set_sky_plane("assets/2D/towers.jpg", 1000, 1.0f, 1000, 1.0f, true, 100, 100);
+
+			//ERASE THIS: MOVE THIS WHEREVER IT SHOULD BE SPAWNED. Everything on UI is erased with the ui_manager--------------------------------------------------------------------------------------------------
+			ui_manager my_ui = ui_manager();
+			my_ui.set_lap(1,3);
+			my_ui.set_ranking(1);
+			my_ui.set_time(0);
+			//END ERASE THIS-----------------------------------------------------------------------------------------------
 		}
 		__declspec(dllexport) void update_game() {
 			//manager.update();
