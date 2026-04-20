@@ -81,4 +81,6 @@ public:
 
 };
 
+extern game_manager manager;
+
 #endif

@@ -1,5 +1,6 @@
 #include "game_manager.hpp"
 
+game_manager manager = game_manager();
 void game_manager::update_state()
 {
 	if (queued_state != nullptr) {

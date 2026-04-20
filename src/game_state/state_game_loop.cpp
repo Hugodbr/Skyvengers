@@ -1,4 +1,5 @@
 #include "state_game_loop.hpp"
+#include "../game_manager.hpp"
 
 void state_game_loop::init()
 {

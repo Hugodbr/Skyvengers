@@ -1,4 +1,5 @@
 #include "state_main_menu.hpp"
+#include "../game_manager.hpp"
 
 void state_main_menu::init()
 {

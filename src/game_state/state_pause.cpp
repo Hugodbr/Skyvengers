@@ -1,4 +1,5 @@
 #include "state_pause.hpp"
+#include "../game_manager.hpp"
 
 void state_pause::init()
 {
