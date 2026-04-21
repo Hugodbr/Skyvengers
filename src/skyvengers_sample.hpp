@@ -22,6 +22,7 @@ namespace sky
 
         inline void init()
         {
+            tasy::engine& engine = tasy::engine::get_engine();
             /*
             engine.load_level("assets/demo.lua");
 
@@ -95,7 +96,9 @@ namespace sky
             std::cout << "---END PLAYER---" << std::endl;
         }
 
-        inline void fixed_update() {
+        inline void fixed_update() 
+        {
+            tasy::engine& engine = tasy::engine::get_engine();
 
             auto& ori = engine.find_component<tasy::orientation>(tasy::ecs::ORIENTATION_CMP_ID, player);
             //auto& vel = engine.find_component<tasy::velocity>(tasy::ecs::VELOCITY_CMP_ID, player);
@@ -109,6 +112,7 @@ namespace sky
 
         inline void create_map() 
         {
+            tasy::engine& engine = tasy::engine::get_engine();
         // STATIC FLOOR
             floor = engine.create_entity_with_transform();
             engine.add_component<tasy::rendering_entity>(floor, "cube.mesh");
@@ -221,6 +225,9 @@ namespace sky
 
         inline void create_waypoints() 
         {
+            tasy::engine& engine = tasy::engine::get_engine();
+
+
             std::vector<std::pair<tasy::entity, tasy::vec3_f32>> way_points{};
 
             int num_waypoints = 8;
@@ -254,6 +261,8 @@ namespace sky
 
         inline void create_finish_line() 
         {
+            tasy::engine& engine = tasy::engine::get_engine();
+
             // STATIC finish line
             tasy::entity finish_line = engine.create_entity_with_transform();
             engine.add_component<tasy::rigidbody_static>(finish_line);
@@ -275,6 +284,8 @@ namespace sky
         {
             inline void update_input()
             {
+                tasy::engine& engine = tasy::engine::get_engine();
+
                 auto& acc = engine.find_component<tasy::acceleration>(tasy::ecs::ACCELERATION_CMP_ID, player);
                 //auto& vel = engine.find_component<tasy::velocity>(tasy::ecs::VELOCITY_CMP_ID, player);
                 auto& ori = engine.find_component<tasy::orientation>(tasy::ecs::ORIENTATION_CMP_ID, player);

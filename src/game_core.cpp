@@ -13,6 +13,7 @@ namespace game {
 
 	void update_third_person_camera()
 	{
+		tasy::engine& engine = tasy::engine::get_engine();
 		// Posicion
 		tasy::position& player_pos_cmp = engine.find_component<tasy::position>(tasy::ecs::POSITION_CMP_ID, sky::player);
 
@@ -50,7 +51,9 @@ namespace game {
 
 	struct tag_player { };
 	extern "C" {
-		__declspec(dllexport) void init_game() {
+		__declspec(dllexport) void init_game() 
+		{
+			tasy::engine& engine = tasy::engine::get_engine();
 			// TODO: Port game structure to game_manager states.
 			//manager = game_manager();
 			//manager.init();
@@ -70,6 +73,7 @@ namespace game {
 			}*/
 
 			//CREATE CAMARA
+
 			engine.add_component<tasy::camera>(THE_CAMERA = engine.create_entity_with_transform());
 
 			auto& cam_d = engine.find_component<tasy::camera>(tasy::ecs::CAMERA_CMP_ID, THE_CAMERA);
@@ -94,17 +98,22 @@ namespace game {
 			//END ERASE THIS-----------------------------------------------------------------------------------------------
 		}
 		__declspec(dllexport) void update_game() {
+			tasy::engine& engine = tasy::engine::get_engine();
+			(void)engine;
 			//manager.update();
 			
 			//tasy::log("Updating game...");
 		}
 		__declspec(dllexport) void end_game() {
+			tasy::engine& engine = tasy::engine::get_engine();
+			(void)engine;
 			//manager.exit();
 
-			(void)engine;
 			tasy::log("Goodbye world!");
 		}
 		__declspec(dllexport) void fixed_update_game() {
+			tasy::engine& engine = tasy::engine::get_engine();
+			(void)engine;
 			//manager.fixed_update();
 
 			sky::kinematic::acceleration::update_input();
