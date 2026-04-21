@@ -78,6 +78,14 @@ public:
 	void queue_restart_state(state);
 
 	/// <summary>
+	/// Sets whether a specific state is updated during each iteration of the game loop.
+	/// NOTE: Inactive states are not updated by default. This should only be used if the current physics or render state must be maintained.
+	/// </summary>
+	/// <param name="state">The state to be set.</param>
+	/// <param name="enabled">Whether the state will be enabled.</param>
+	void set_state_enabled(state, bool);
+
+	/// <summary>
 	/// Queues the previous state to be set at the end of the current game loop.
 	/// </summary>
 	void swap_state();

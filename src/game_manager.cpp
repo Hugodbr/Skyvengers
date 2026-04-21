@@ -164,6 +164,27 @@ void game_manager::exit()
 	pause->exit();
 }
 
+void game_manager::set_state_enabled(state s, bool enabled)
+{
+	switch (s) {
+	case GAME:
+		game_loop->set_enabled(enabled);
+		break;
+	case MENU:
+		main_menu->set_enabled(enabled);
+		break;
+	case PAUSE:
+		pause->set_enabled(enabled);
+		break;
+	case RESULTS:
+		results->set_enabled(enabled);
+		break;
+	case CURRENT_STATE:
+		current_state->set_enabled(enabled);
+		break;
+	}
+}
+
 void game_manager::swap_state() {
 	queued_state = previous_state;
 }
