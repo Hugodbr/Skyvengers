@@ -16,3 +16,8 @@ void state_main_menu::fixed_update()
 void state_main_menu::exit()
 {
 }
+
+void state_main_menu::set_enabled(bool enabled)
+{
+	(void)enabled;
+}

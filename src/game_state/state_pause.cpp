@@ -16,3 +16,8 @@ void state_pause::fixed_update()
 void state_pause::exit()
 {
 }
+
+void state_pause::set_enabled(bool enabled)
+{
+	(void)enabled;
+}

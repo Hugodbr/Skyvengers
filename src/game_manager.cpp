@@ -23,6 +23,9 @@ void game_manager::queue_state(state s)
 	case PAUSE:
 		queued_state = pause;
 		break;
+	case RESULTS:
+		queued_state = results;
+		break;
 	default:
 		break;
 	} 
@@ -39,6 +42,9 @@ void game_manager::queue_init_state(state s)
 		break;
 	case PAUSE:
 		states_to_init.push(pause);
+		break;
+	case RESULTS:
+		states_to_init.push(results);
 		break;
 	case CURRENT_STATE:
 		states_to_init.push(current_state);
@@ -57,6 +63,9 @@ void game_manager::queue_exit_state(state s)
 		break;
 	case PAUSE:
 		states_to_exit.push(pause);
+		break;
+	case RESULTS:
+		states_to_exit.push(results);
 		break;
 	case CURRENT_STATE:
 		states_to_exit.push(current_state);
@@ -78,6 +87,10 @@ void game_manager::queue_restart_state(state s)
 	case PAUSE:
 		states_to_init.push(pause);
 		states_to_exit.push(pause);
+		break;
+	case RESULTS:
+		states_to_init.push(results);
+		states_to_exit.push(results);
 		break;
 	case CURRENT_STATE:
 		states_to_init.push(current_state);
@@ -108,6 +121,7 @@ game_manager::game_manager()
 	game_loop = new state_game_loop();
 	main_menu = new state_main_menu();
 	pause = new state_pause();
+	results = new state_results();
 }
 
 game_manager::~game_manager()
@@ -115,6 +129,7 @@ game_manager::~game_manager()
 	delete game_loop;
 	delete main_menu;
 	delete pause;
+	delete results;
 }
 
 void game_manager::init()
@@ -122,6 +137,7 @@ void game_manager::init()
 	game_loop->init();
 	main_menu->init();
 	pause->init();
+	results->init();
 	
 	queue_state(MENU);
 	update_state();

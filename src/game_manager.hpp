@@ -4,12 +4,14 @@
 #include "game_state/state_game_loop.hpp"
 #include "game_state/state_main_menu.hpp"
 #include "game_state/state_pause.hpp"
+#include "game_state/state_results.hpp"
 #include <queue>
 
 enum state {
 	GAME,
 	MENU,
 	PAUSE,
+	RESULTS,
 	CURRENT_STATE,
 	NONE
 };
@@ -26,6 +28,7 @@ private:
 	state_game_loop* game_loop = nullptr;
 	state_main_menu* main_menu = nullptr;
 	state_pause* pause = nullptr;
+	state_results* results = nullptr;
 
 	/// <summary>
 	/// Updates the game state to the queued state, if any.

@@ -54,6 +54,7 @@ project(
             src/game_state/state_game_loop.hpp
             src/game_state/state_main_menu.hpp
             src/game_state/state_pause.hpp
+            src/game_state/state_results.hpp
 
             src/game_manager.cpp
             src/visual/ui_manager.cpp
@@ -62,6 +63,7 @@ project(
             src/game_state/state_game_loop.cpp
             src/game_state/state_main_menu.cpp
             src/game_state/state_pause.cpp
+            src/game_state/state_results.cpp
 
             src/game_core.cpp
         # PUBLIC

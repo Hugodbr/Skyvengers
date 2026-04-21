@@ -9,6 +9,7 @@ public:
 	void update() override;
 	void fixed_update() override;
 	void exit() override;
+	void set_enabled(bool enabled) override;
 };
 
 #endif

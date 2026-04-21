@@ -16,3 +16,8 @@ void state_game_loop::fixed_update()
 void state_game_loop::exit()
 {
 }
+
+void state_game_loop::set_enabled(bool enabled)
+{
+	(void)enabled;
+}
