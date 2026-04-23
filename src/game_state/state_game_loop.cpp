@@ -4,16 +4,6 @@
 
 */
 
-//#include "state_game_loop.hpp"
-//
-//#include <tasy_engine.hpp>
-//#include <tasy_game_api.hpp>
-//
-//#include "game_manager.hpp"
-//
-//#include "player.hpp"
-//#include "npcs.hpp"
-//
 //namespace game {
 //	tasy::entity THE_CAMERA;
 //
@@ -102,3 +92,60 @@
 //		}
 //	}
 //}
+
+#include "state_game_loop.hpp"
+
+#include <tasy_engine.hpp>
+#include <tasy_game_api.hpp>
+
+#include "game_manager.hpp"
+
+#include "player.hpp"
+#include "npcs.hpp"
+#include "map.hpp"
+
+namespace game {
+
+	void state_game_loop::init()
+	{
+		try {
+			//ecstasy.load_level("assets/nivel_1.lua");
+		}
+		catch (const std::exception& e) {
+			tasy::log(std::string("ERROR FATAL DE LUA: ") + e.what());
+		}
+
+	}
+
+	void state_game_loop::enter()
+	{
+		//Cargar archivo de Lua con el estado de la escena
+		tasy::log("GAME_LOOP");
+
+		init();
+
+	}
+
+	void state_game_loop::update()
+	{
+		//Cosas
+
+		///Para hacer esto hay que hacerlo con un mensaje o algo por el estilo
+		if (ecstasy.get_key_down(tasy::input::Esc)) {
+			manager.queue_init_state(game::MENU);
+		}
+
+
+	}
+
+	void state_game_loop::fixed_update()
+	{
+
+	}
+
+	void state_game_loop::exit()
+	{
+		///Por ahora lo dejo asi
+		manager.queue_exit_state(game::CURRENT_STATE);
+	}
+}
