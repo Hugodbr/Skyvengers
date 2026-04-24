@@ -61,6 +61,8 @@ project(
             src/game_manager.cpp
             src/visual/ui_manager.cpp
             
+            src/entities/player.hpp
+            src/entities/enemy.hpp
 
             src/game_state/state_game_loop.cpp
             src/game_state/state_main_menu.cpp
@@ -68,6 +70,9 @@ project(
             src/game_state/state_results.cpp
 
             src/systems/collision_system.cpp
+
+            src/entities/player.cpp
+            src/entities/enemy.cpp
 
             src/game_core.cpp
         # PUBLIC
@@ -91,6 +96,9 @@ project(
             src/game_state/state_pause.hpp
             src/game_state/state_results.hpp
 
+            src/entities/player.hpp
+            src/entities/enemy.hpp
+
             src/systems/collision_system.hpp
 
             src/game_manager.cpp
@@ -103,6 +111,9 @@ project(
             src/game_state/state_results.cpp
 
             src/systems/collision_system.cpp
+
+            src/entities/player.cpp
+            src/entities/enemy.cpp
 
             src/game_core.cpp
     )
