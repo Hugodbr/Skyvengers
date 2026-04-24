@@ -1,5 +1,8 @@
 #include <tasy_engine.hpp>
 #include <tasy_game_api.hpp>
+#include "entity_component_ids.hpp"
+
+#include "game_manager.hpp"
 #include "skyvengers_sample.hpp"
 #include "game_manager.hpp"
 
@@ -7,7 +10,7 @@
 #include "visual/ui_manager.hpp"
 //END ERASE THIS
 
-namespace game {
+namespace sky {
 
 	tasy::entity THE_CAMERA;
 
@@ -59,7 +62,7 @@ namespace game {
 			//manager.init();
 
 			//EXAMPLE============================================================================================================================================
-			sky::kinematic::init();
+			sky::kinematic::init(&engine);
 			sky::kinematic::create_map();
 			sky::kinematic::create_waypoints();
 			sky::kinematic::create_finish_line();
@@ -117,10 +120,29 @@ namespace game {
 			//manager.fixed_update();
 
 			sky::kinematic::acceleration::update_input();
-			sky::kinematic::fixed_update();
+			sky::kinematic::fixed_update(&engine);
 			update_third_person_camera();
 			//tasy::log("Fixed updating game...");
 		}
+	//Esto es lo nuevo
+	// void init(tasy::engine& engine) {
+	// 	(void)engine;
+	// 	tasy::log("Hello world from Skyvengers!");
+	// }
+
+	// void update(tasy::engine& engine) {
+	// 	(void)engine;
+	// 	manager.update();
+	// }
+
+	// void fixed_update(tasy::engine& engine) {
+	// 	(void)engine;
+	// 	manager.fixed_update();
+	// }
+
+	// void end(tasy::engine& engine) {
+	// 	(void)engine;
+	// 	tasy::log("Goodbye world from Skyvengers!");
 	}
 
 }

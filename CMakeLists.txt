@@ -47,6 +47,29 @@ project(
         PRIVATE
             src/skyvengers_sample.hpp
 
+            src/game_manager.cpp
+
+            src/game_state/state_game_loop.cpp
+            src/game_state/state_main_menu.cpp
+            src/game_state/state_pause.cpp
+
+            src/game_core.cpp
+            src/main_entry.cpp
+
+            src/entity_component_ids.cpp
+            src/game_components.hpp
+
+            src/npcs.cpp
+            src/player.cpp
+            src/map.cpp
+        # PUBLIC
+        #     FILE_SET game_plugin_headers
+        #     BASE_DIRS src/Skyvengers
+        #     TYPE HEADERS
+        #     FILES
+            src/entity_component_ids.hpp
+            src/game_components.hpp
+
             src/game_manager.hpp
             src/visual/ui_manager.hpp
 
@@ -61,13 +84,15 @@ project(
             src/game_manager.cpp
             src/visual/ui_manager.cpp
             
-
             src/game_state/state_game_loop.cpp
             src/game_state/state_main_menu.cpp
             src/game_state/state_pause.cpp
             src/game_state/state_results.cpp
 
             src/systems/collision_system.cpp
+            src/npcs.hpp
+            src/player.hpp
+            src/map.hpp
 
             src/game_core.cpp
         # PUBLIC

@@ -7,6 +7,7 @@
 namespace sky
 {
     tasy::entity player;
+    tasy::entity enemy;
     tasy::entity floor;
 
     namespace kinematic
@@ -19,10 +20,18 @@ namespace sky
 
         float final_height = 1.0f; // meters // the height I want the model to have 
 
+        //VARIABLES FOR NPCs
+        std::vector<tasy::vec3_f32> lap_points;
+        int current_point = 0;
+        //Es posible que esto luego lo cambiemos a sensors
+        float trigger_radius = 25.0f;
 
-        inline void init()
+        //Declaracion anticipada por organizacion
+        inline void update_enemy_ai(tasy::engine* engine);
+
+
+        inline void init(tasy::engine* engine)
         {
-            tasy::engine& engine = tasy::engine::get_engine();
             /*
             engine.load_level("assets/demo.lua");
 
@@ -42,13 +51,13 @@ namespace sky
             // ===========================================================================================
             // PLAYER
             // ===========================================================================================
-            player = engine.create_entity_with_transform();
-            //auto& render_player = engine.find_component<tasy::rendering_entity>(tasy::ecs::RENDERING_ENTITY_CMP_ID, player);
-            //engine.toggle_rendering_entity_visibility(player);
-            engine.add_component<tasy::rendering_entity>(player, "assets/3D/planes/planeG.mesh");
-            auto aabb_player = engine.get_AABB_size(player);
+            player = engine->create_entity_with_transform();
+            //auto& render_player = engine->find_component<tasy::rendering_entity>(tasy::ecs::RENDERING_ENTITY_CMP_ID, player);
+            //engine->toggle_rendering_entity_visibility(player);
+            engine->add_component<tasy::rendering_entity>(player, "assets/3D/planes/planeG.mesh");
+            auto aabb_player = engine->get_AABB_size(player);
             std::cout << "aabb player: " << aabb_player << std::endl;
-            auto& scale_player = engine.find_component<tasy::scale>(tasy::ecs::SCALE_CMP_ID, player);
+            auto& scale_player = engine->find_component<tasy::scale>(tasy::ecs::SCALE_CMP_ID, player);
             std::cout << "original scale player: " << scale_player.scale << std::endl;
             // If I want it to have height 1
             // If scale.x = scale.y = scale.z the model has original proportions
@@ -62,16 +71,16 @@ namespace sky
             tasy::rigidbody_kinematic rb_kinematic = tasy::make_rigidbody_kinematic_default();
             rb_kinematic.linear_damping_coef = linear_damping_coef;
             rb_kinematic.angular_damping_coef = angular_damping_coef;
-            engine.add_component<tasy::rigidbody_kinematic>(player, rb_kinematic);
+            engine->add_component<tasy::rigidbody_kinematic>(player, rb_kinematic);
 
             // Collider box created without passing parameters creates box of AABB size * SCALE => current box size
-            engine.add_component<tasy::collider_box>(player);
-            auto& coll_box_player = engine.find_component<tasy::collider_box>(tasy::ecs::BOX_COLLIDER_CMP_ID, player);
+            engine->add_component<tasy::collider_box>(player);
+            auto& coll_box_player = engine->find_component<tasy::collider_box>(tasy::ecs::BOX_COLLIDER_CMP_ID, player);
             std::cout << "player collider half: " << coll_box_player.half_extends << std::endl;
             std::cout << "player collider2x: " << coll_box_player.half_extends * 2 << std::endl;
 
             // Set a position for the player
-            auto& pos_player = engine.find_component<tasy::position>(tasy::ecs::POSITION_CMP_ID, player);
+            auto& pos_player = engine->find_component<tasy::position>(tasy::ecs::POSITION_CMP_ID, player);
             pos_player.pos = { -60.0f, 20.0f, 0.0f };
 
             //add a particle generator to player
@@ -90,45 +99,66 @@ namespace sky
             pgdata.time_to_live = 2;
             pgdata.particles_initial_velocity = 10.0f;
 
-            engine.add_component<tasy::particle_generator>(player, pgdata);
+            engine->add_component<tasy::particle_generator>(player, pgdata);
 
 
             std::cout << "---END PLAYER---" << std::endl;
         }
 
-        inline void fixed_update() 
-        {
-            tasy::engine& engine = tasy::engine::get_engine();
+        inline void fixed_update(tasy::engine* engine) {
 
-            auto& ori = engine.find_component<tasy::orientation>(tasy::ecs::ORIENTATION_CMP_ID, player);
+            // ===========================================================================================
+            // PLAYER
+            // ===========================================================================================
+
+            // Gravity
+            //auto& acc_player = engine->find_component<tasy::acceleration>(tasy::ecs::ACCELERATION_CMP_ID, player);
+            //acc_player.linear += { 0.0f, -9.8f, 0.0f };
+
+            auto& ori = engine->find_component<tasy::orientation>(tasy::ecs::ORIENTATION_CMP_ID, player);
             //auto& vel = engine.find_component<tasy::velocity>(tasy::ecs::VELOCITY_CMP_ID, player);
-            auto& acc = engine.find_component<tasy::acceleration>(tasy::ecs::ACCELERATION_CMP_ID, player);
+            auto& acc = engine->find_component<tasy::acceleration>(tasy::ecs::ACCELERATION_CMP_ID, player);
 
             tasy::vec3_f32 forward = tasy::forward_world_Z<float>(tasy::versor_f32::from(ori.ori));
             acc.linear += forward * linear_acc;
             //std::cout << "acc ? " << acc.linear << std::endl;
+            
+            // ===========================================================================================
+            // NPCs
+            // ===========================================================================================
+
+            // Gravity
+            //auto& acc_enemy = engine->find_component<tasy::acceleration>(tasy::ecs::ACCELERATION_CMP_ID, enemy);
+            //acc_enemy.linear += { 0.0f, -9.8f, 0.0f };
+
+            auto& ori_enemy = engine->find_component<tasy::orientation>(tasy::ecs::ORIENTATION_CMP_ID, enemy);
+            //auto& vel_enemy = engine->find_component<tasy::velocity>(tasy::ecs::VELOCITY_CMP_ID, enemy);
+            auto& acc_enemy = engine->find_component<tasy::acceleration>(tasy::ecs::ACCELERATION_CMP_ID, enemy);
+
+            tasy::vec3_f32 forward_enemy = tasy::forward_world_Z<float>(tasy::versor_f32::from(ori_enemy.ori));
+            acc_enemy.linear += -forward_enemy * 12.0f;
+            //std::cout << "acc_enemy ? " << acc_enemy.linear << std::endl;
+
+            //Movimiento
+            update_enemy_ai(engine);
 
         }
-
-        inline void create_map() 
-        {
+        inline void create_map() {
             tasy::engine& engine = tasy::engine::get_engine();
-        // STATIC FLOOR
+            // STATIC FLOOR
             floor = engine.create_entity_with_transform();
             engine.add_component<tasy::rendering_entity>(floor, "cube.mesh");
             auto aabb_floor = engine.get_AABB_size(floor);
             auto& scale_floor = engine.find_component<tasy::scale>(tasy::ecs::SCALE_CMP_ID, floor);
             scale_floor.scale /= aabb_floor.x();
             scale_floor.scale *= tasy::vec3_f32{ 193.0f, 3.0f, 193.0f };
-
             engine.add_component<tasy::rigidbody_static>(floor);
             engine.add_component<tasy::collider_box>(floor);
-
             // Set a position for the floor
             auto& pos_floor = engine.find_component<tasy::position>(tasy::ecs::POSITION_CMP_ID, floor);
             pos_floor.pos = { 0.0f, -8.5f, 0.0f };
 
-        // STATIC CEIL
+            // STATIC CEIL
             tasy::entity ceil = engine.create_entity_with_transform();
             //engine.add_component<tasy::rendering_entity>(ceil, "cube.mesh");
             auto& scale_ceil = engine.find_component<tasy::scale>(tasy::ecs::SCALE_CMP_ID, ceil);
@@ -145,7 +175,7 @@ namespace sky
             auto& pos_ceil = engine.find_component<tasy::position>(tasy::ecs::POSITION_CMP_ID, ceil);
             pos_ceil.pos = { 0.0f, 36.0f, 0.0f };
 
-        // STATIC CENTER
+            // STATIC CENTER
             tasy::entity center = engine.create_entity_with_transform();
             engine.add_component<tasy::rendering_entity>(center, "cube.mesh");
             auto& scale_center = engine.find_component<tasy::scale>(tasy::ecs::SCALE_CMP_ID, center);
@@ -160,7 +190,7 @@ namespace sky
             auto& pos_center = engine.find_component<tasy::position>(tasy::ecs::POSITION_CMP_ID, center);
             pos_center.pos = { 0.0f, 16.0f, 0.0f };
 
-        // STATIC WALLS 1
+            // STATIC WALLS 1
             tasy::entity wall1 = engine.create_entity_with_transform();
             engine.add_component<tasy::rendering_entity>(wall1, "cube.mesh");
             auto& scale_wall1 = engine.find_component<tasy::scale>(tasy::ecs::SCALE_CMP_ID, wall1);
@@ -175,7 +205,7 @@ namespace sky
             auto& pos_wall1 = engine.find_component<tasy::position>(tasy::ecs::POSITION_CMP_ID, wall1);
             pos_wall1.pos = { 91.0f, 16.0f, 0.0f };
 
-        // STATIC WALLS 2
+            // STATIC WALLS 2
             tasy::entity wall2 = engine.create_entity_with_transform();
             engine.add_component<tasy::rendering_entity>(wall2, "cube.mesh");
             auto& scale_wall2 = engine.find_component<tasy::scale>(tasy::ecs::SCALE_CMP_ID, wall2);
@@ -190,7 +220,7 @@ namespace sky
             auto& pos_wall2 = engine.find_component<tasy::position>(tasy::ecs::POSITION_CMP_ID, wall2);
             pos_wall2.pos = { -91.0f, 16.0f, 0.0f };
 
-        // STATIC WALLS 3
+            // STATIC WALLS 3
             tasy::entity wall3 = engine.create_entity_with_transform();
             engine.add_component<tasy::rendering_entity>(wall3, "cube.mesh");
             auto& scale_wall3 = engine.find_component<tasy::scale>(tasy::ecs::SCALE_CMP_ID, wall3);
@@ -205,7 +235,7 @@ namespace sky
             auto& pos_wall3 = engine.find_component<tasy::position>(tasy::ecs::POSITION_CMP_ID, wall3);
             pos_wall3.pos = { 0.0f, 16.0f, -91.0f };
 
-        // STATIC WALLS 4
+            // STATIC WALLS 4
             tasy::entity wall4 = engine.create_entity_with_transform();
             engine.add_component<tasy::rendering_entity>(wall4, "cube.mesh");
             auto& scale_wall4 = engine.find_component<tasy::scale>(tasy::ecs::SCALE_CMP_ID, wall4);
@@ -219,8 +249,54 @@ namespace sky
             // Set a position for the wall4
             auto& pos_wall4 = engine.find_component<tasy::position>(tasy::ecs::POSITION_CMP_ID, wall4);
             pos_wall4.pos = { 0.0f, 16.0f, 91.0f };
+            
 
+            // ===========================================================================================
+            // CIRCUIT // ESTO LO LEEREMOS DE LUA MAS ADELANTE
+            // ===========================================================================================
+            lap_points = {
+            { 0, 10, 0 },
+            { 100, 10, 0 },
+            { 100, 10, 100 },
+            { 0, 10, 100 }
+            };
+        }
+        inline void update_enemy_ai(tasy::engine* engine)
+        {
+            auto& pos = engine->find_component<tasy::position>(tasy::ecs::POSITION_CMP_ID, enemy);
+            auto& ori = engine->find_component<tasy::orientation>(tasy::ecs::ORIENTATION_CMP_ID, enemy);
+            //auto& acc = engine->find_component<tasy::acceleration>(tasy::ecs::ACCELERATION_CMP_ID, enemy);
 
+            if (lap_points.empty()) return;
+
+            tasy::vec3_f32 target = lap_points[current_point];
+            tasy::vec3_f32 toTarget = target - pos.pos;
+
+            float dist = toTarget.norm();
+
+            // Cambio de lap_points
+            if (dist < trigger_radius)
+            {
+                current_point = (current_point + 1) % lap_points.size();
+            }
+
+            // Direccion
+            tasy::vec3_f32 desiredDir = toTarget.normalized();
+
+            // Forward actual
+            tasy::vec3_f32 forward = tasy::forward_world_Z<float>(tasy::versor_f32::from(ori.ori));
+
+            // FIXME!
+            // Giro suave
+            //tasy::vec3_f32 newForward = forward + (desiredDir - forward) * rot_speed_kin_vel;
+            //newForward.normalized();
+
+            // Rotacion No se si esta bien.. no me entero con los nombres de los quat
+            //tasy::versor_f32 newOri = tasy::versor_look_z_up_lh(newForward, tasy::vec3_f32{ 0,1,0 });
+            //ori.ori = newOri.into();
+
+            // Avanzá
+            //acc.linear += -newForward * speed_kin;
         }
 
         inline void create_waypoints() 

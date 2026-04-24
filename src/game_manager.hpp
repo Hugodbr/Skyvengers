@@ -1,97 +1,95 @@
 #ifndef GAME_MANAGER
 #define GAME_MANAGER
 #include "game_state/game_state.hpp"
+
 #include "game_state/state_game_loop.hpp"
 #include "game_state/state_main_menu.hpp"
 #include "game_state/state_pause.hpp"
 #include "game_state/state_results.hpp"
 #include <queue>
+namespace sky {
+	enum state {
+		GAME,
+		MENU,
+		PAUSE,
+		RESULTS,
+		CURRENT_STATE,
+		NONE
+	};
+	class game_manager {
+	private:
+		std::queue<game_state*> states_to_exit = {};
+		std::queue<game_state*> states_to_init = {};
 
-enum state {
-	GAME,
-	MENU,
-	PAUSE,
-	RESULTS,
-	CURRENT_STATE,
-	NONE
-};
-class game_manager {
-private:
-	std::queue<game_state*> states_to_exit = {};
-	std::queue<game_state*> states_to_init = {};
+		game_state* queued_state = nullptr;
 
-	game_state* queued_state = nullptr;
+		game_state* current_state = nullptr;
+		game_state* previous_state = nullptr;
 
-	game_state* current_state = nullptr;
-	game_state* previous_state = nullptr;
+		state_game_loop* game_loop = nullptr;
+		state_main_menu* main_menu = nullptr;
+		state_pause* pause = nullptr;
+		state_results* results = nullptr;
 
-	state_game_loop* game_loop = nullptr;
-	state_main_menu* main_menu = nullptr;
-	state_pause* pause = nullptr;
-	state_results* results = nullptr;
+		/// <summary>
+		/// Updates the game state to the queued state, if any.
+		/// </summary>
+		void update_state();
 
-	/// <summary>
-	/// Updates the game state to the queued state, if any.
-	/// </summary>
-	void update_state();
+		/// <summary>
+		/// Initializes the previously queued states.
+		/// </summary>
+		void init_states();
 
-	/// <summary>
-	/// Initializes the previously queued states.
-	/// </summary>
-	void init_states();
+		/// <summary>
+		/// Exits the previously queued states.
+		/// </summary>
+		void exit_states();
+	public:
+		game_manager();
+		~game_manager();
 
-	/// <summary>
-	/// Exits the previously queued states.
-	/// </summary>
-	void exit_states();
-public:
-	game_manager();
-	~game_manager();
+		void init();
+		void update();
+		void fixed_update();
+		void exit();
 
-	void init();
-	void update();
-	void fixed_update();
-	void exit();
+		/// <summary>
+		/// Queues a specific state to be set as the active state at the end of the current game loop.
+		/// </summary>
+		/// <param name="state">The state to be queued.</param>
+		void queue_state(state);
 
-	/// <summary>
-	/// Queues a specific state to be set as the active state at the end of the current game loop.
-	/// </summary>
-	/// <param name="state">The state to be queued.</param>
-	void queue_state(state);
+		/// <summary>
+		/// Queues a specific state to be initialized at the end of the current game loop.
+		/// </summary>
+		/// <param name="state">The state to be queued.</param>
+		void queue_init_state(state);
 
-	/// <summary>
-	/// Queues a specific state to be initialized at the end of the current game loop.
-	/// </summary>
-	/// <param name="state">The state to be queued.</param>
-	void queue_init_state(state);
+		/// <summary>
+		/// Queues a specific state to be exited at the end of the current game loop.
+		/// </summary>
+		/// <param name="state">The state to be queued.</param>
+		void queue_exit_state(state);
 
-	/// <summary>
-	/// Queues a specific state to be exited at the end of the current game loop.
-	/// </summary>
-	/// <param name="state">The state to be queued.</param>
-	void queue_exit_state(state);
+		/// <summary>
+		/// Queues a specific state to be exited and then initialized at the end of the current game loop.
+		/// </summary>
+		/// <param name="state">The state to be queued.</param>
+		void queue_restart_state(state);
 
-	/// <summary>
-	/// Queues a specific state to be exited and then initialized at the end of the current game loop.
-	/// </summary>
-	/// <param name="state">The state to be queued.</param>
-	void queue_restart_state(state);
+		/// <summary>
+		/// Sets whether a specific state is updated during each iteration of the game loop.
+		/// NOTE: Inactive states are not updated by default. This should only be used if the current physics or render state must be maintained.
+		/// </summary>
+		/// <param name="state">The state to be set.</param>
+		/// <param name="enabled">Whether the state will be enabled.</param>
+		void set_state_enabled(state, bool);
 
-	/// <summary>
-	/// Sets whether a specific state is updated during each iteration of the game loop.
-	/// NOTE: Inactive states are not updated by default. This should only be used if the current physics or render state must be maintained.
-	/// </summary>
-	/// <param name="state">The state to be set.</param>
-	/// <param name="enabled">Whether the state will be enabled.</param>
-	void set_state_enabled(state, bool);
-
-	/// <summary>
-	/// Queues the previous state to be set at the end of the current game loop.
-	/// </summary>
-	void swap_state();
-
-};
-
-extern game_manager manager;
-
+		/// <summary>
+		/// Queues the previous state to be set at the end of the current game loop.
+		/// </summary>
+		void swap_state();
+	};
+}
 #endif
