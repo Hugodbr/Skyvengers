@@ -2,6 +2,9 @@
 namespace sky {
 	void register_components(tasy::engine& engine) {
 
+		tasy::debugbreak_fail_if(components_has_been_registered, "This function must only be called once");
+		components_has_been_registered = true;
+
 		engine.register_component_with_scripting<player_tag>("TagPlayer", "tag_player", std::bind_front(&tasy::engine::emplace_component<player_tag, player_tag>, &engine));
 		engine.register_component_with_scripting<enemy_tag>("TagEnemy", "tag_enemy",std::bind_front(&tasy::engine::emplace_component<enemy_tag, enemy_tag>, &engine));
 

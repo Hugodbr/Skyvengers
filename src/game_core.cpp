@@ -58,9 +58,10 @@ namespace sky {
 		{
 			tasy::engine& engine = tasy::engine::get_engine();
 			// TODO: Port game structure to game_manager states.
+			register_components(engine);
 
 			//EXAMPLE============================================================================================================================================
-			sky::kinematic::init(&engine);
+			//sky::kinematic::init(&engine); //TODO: uncomment this
 			sky::kinematic::create_map();
 			sky::kinematic::create_waypoints();
 			sky::kinematic::create_finish_line();

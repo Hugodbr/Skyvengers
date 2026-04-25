@@ -147,6 +147,9 @@ namespace sky
 
         }
         inline void create_map() {
+
+            tasy::engine::get_engine().load_level("assets/maps/cube_map.lua");
+
             //tasy::engine& engine = tasy::engine::get_engine();
             //// STATIC FLOOR
             //floor = engine.create_entity_with_transform();
@@ -257,12 +260,12 @@ namespace sky
             // ===========================================================================================
             // CIRCUIT // ESTO LO LEEREMOS DE LUA MAS ADELANTE
             // ===========================================================================================
-            lap_points = {
-            { 0, 10, 0 },
-            { 100, 10, 0 },
-            { 100, 10, 100 },
-            { 0, 10, 100 }
-            };
+            //lap_points = {
+            //{ 0, 10, 0 },
+            //{ 100, 10, 0 },
+            //{ 100, 10, 100 },
+            //{ 0, 10, 100 }
+            //};
 
             tasy::debugbreak_fail_message("Falta meter toda esta función en un lua y cargarlo desde ahí");
         }

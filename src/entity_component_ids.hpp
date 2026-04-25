@@ -22,6 +22,7 @@ namespace sky {
 
 	// Array de componentes de tamano size_of_component_ids
 	void register_components(tasy::engine& engine);
+	static bool components_has_been_registered = false;
 
 	//void unregister_components(tasy::engine& engine);
 
