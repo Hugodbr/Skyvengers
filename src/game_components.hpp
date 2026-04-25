@@ -12,3 +12,4 @@ struct enemy_movement {
 
 struct menu_tag {};
 struct game_tag {};
+struct lap_point_tag {};

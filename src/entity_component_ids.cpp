@@ -20,5 +20,7 @@ namespace sky {
 		engine.register_component_with_scripting<menu_tag>("MenuTag", "menu_tag", std::bind_front(&tasy::engine::emplace_component<menu_tag, menu_tag>, &engine));
 		engine.register_component_with_scripting<game_tag>("GameTag", "game_tag", std::bind_front(&tasy::engine::emplace_component<game_tag, game_tag>, &engine));
 
+
+		engine.register_component_with_scripting<lap_point_tag>("LapPointTag", "lap_point_tag", std::bind_front(&tasy::engine::emplace_component<lap_point_tag, lap_point_tag>, &engine));
 	}
 }
