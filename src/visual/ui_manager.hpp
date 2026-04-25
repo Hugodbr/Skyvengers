@@ -19,7 +19,6 @@ namespace sky {
 		};
 
 		tasy::engine& engine = tasy::engine::get_engine();
-		tasy::entity text_ents[ui_text::UI_ELEMS_COUNT];
 		tasy::panel text_panel;
 	};
 }

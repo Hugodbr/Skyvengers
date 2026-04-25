@@ -4,6 +4,7 @@ namespace sky {
 	ui_manager::ui_manager()
 		: text_panel(engine.add_new_panel(true))
 	{
+		/*
 		tasy::uitext plantilla{};
 		plantilla.char_size = 32;
 		plantilla.text = "Default Text";
@@ -17,33 +18,38 @@ namespace sky {
 		initialize_laps();
 		initialize_ranking();
 		initialize_time();
+		*/
 	}
 
 	ui_manager::~ui_manager()
 	{
-		for (int i = 0; i < UI_ELEMS_COUNT; ++i) {
-			engine.erase_entity(text_ents[i]);
-		}
+		//for (int i = 0; i < UI_ELEMS_COUNT; ++i) {
+		//	engine.erase_entity(text_ents[i]);
+		//}
 	}
 
 	void ui_manager::set_lap(int lap_number, int max_lap)
 	{
-		if (lap_number > max_lap) {
+		(void)lap_number; (void)max_lap;
+		/*if (lap_number > max_lap) {
 			tasy::log("WARNING: max_lap was greater than lap_number in call to ui_manager::set_lap");
 		}
-		engine.find_component<tasy::uitext>(tasy::ecs::UITEXT_CMP_ID, text_ents[ui_text::UI_LAPS]).text = std::to_string(lap_number) + "/" + std::to_string(max_lap);
+		engine.find_component<tasy::uitext>(tasy::ecs::UITEXT_CMP_ID, text_ents[ui_text::UI_LAPS]).text = std::to_string(lap_number) + "/" + std::to_string(max_lap);*/
 	}
 
 	void ui_manager::set_time(int seconds_since_start)
 	{
-		if (seconds_since_start < 0) {
+		(void)seconds_since_start;
+		/*if (seconds_since_start < 0) {
 			tasy::log("WARNING: seconds_since_start was less than 0 on call to ui_manager::set_time");
 		}
-		engine.find_component<tasy::uitext>(tasy::ecs::UITEXT_CMP_ID, text_ents[ui_text::UI_TIME]).text = std::to_string(seconds_since_start) + " s";
+		engine.find_component<tasy::uitext>(tasy::ecs::UITEXT_CMP_ID, text_ents[ui_text::UI_TIME]).text = std::to_string(seconds_since_start) + " s";*/
 	}
 
 	void ui_manager::set_ranking(int ranking)
 	{
+		(void)ranking;
+		/*
 		if (ranking <= 0) {
 			tasy::log("WARNING: ranking was less than 0 on call to ui_manager::set_ranking");
 		}
@@ -54,25 +60,25 @@ namespace sky {
 		case 3: text += "rd"; break;
 		default: text += "th"; break;
 		}
-		engine.find_component<tasy::uitext>(tasy::ecs::UITEXT_CMP_ID, text_ents[ui_text::UI_RANKING]).text = text;
+		engine.find_component<tasy::uitext>(tasy::ecs::UITEXT_CMP_ID, text_ents[ui_text::UI_RANKING]).text = text;*/
 	}
 
 	void ui_manager::initialize_laps()
 	{
-		auto& rect = engine.find_component<tasy::rect>(tasy::ecs::RECT_CMP_ID, text_ents[ui_text::UI_LAPS]);
-		rect.position = tasy::vec2_f32{ 0.05f,0.05f };
+		//auto& rect = engine.find_component<tasy::rect>(tasy::ecs::RECT_CMP_ID, text_ents[ui_text::UI_LAPS]);
+		//rect.position = tasy::vec2_f32{ 0.05f,0.05f };
 	}
 
 	void ui_manager::initialize_ranking()
 	{
-		auto& rect = engine.find_component<tasy::rect>(tasy::ecs::RECT_CMP_ID, text_ents[ui_text::UI_RANKING]);
-		rect.position = tasy::vec2_f32{ 0.8f,0.05f };
+		//auto& rect = engine.find_component<tasy::rect>(tasy::ecs::RECT_CMP_ID, text_ents[ui_text::UI_RANKING]);
+		//rect.position = tasy::vec2_f32{ 0.8f,0.05f };
 	}
 
 	void ui_manager::initialize_time()
 	{
-		auto& rect = engine.find_component<tasy::rect>(tasy::ecs::RECT_CMP_ID, text_ents[ui_text::UI_TIME]);
-		rect.center = true;
-		rect.position = tasy::vec2_f32{ 0.55f,0.15f };
+	//	auto& rect = engine.find_component<tasy::rect>(tasy::ecs::RECT_CMP_ID, text_ents[ui_text::UI_TIME]);
+	//	rect.center = true;
+	//	rect.position = tasy::vec2_f32{ 0.55f,0.15f };
 	}
 }
