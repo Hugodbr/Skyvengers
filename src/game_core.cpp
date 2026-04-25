@@ -61,7 +61,7 @@ namespace sky {
 			register_components(engine);
 
 			//EXAMPLE============================================================================================================================================
-			//sky::kinematic::init(&engine); //TODO: uncomment this
+			sky::kinematic::init(&engine); //TODO: uncomment this
 			sky::kinematic::create_map();
 			sky::kinematic::create_waypoints();
 			sky::kinematic::create_finish_line();
