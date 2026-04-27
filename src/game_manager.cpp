@@ -1,5 +1,13 @@
 #include "game_manager.hpp"
 namespace sky {
+
+	game_manager* game_manager::_singleton = nullptr;
+
+	game_manager& game_manager::get_game_manager() {
+		assert(_singleton);
+		return *_singleton;
+	}
+
 	void game_manager::update_state()
 	{
 		if (queued_state != nullptr) {
@@ -114,25 +122,27 @@ namespace sky {
 		}
 	}
 
-
-	game_manager::game_manager()
+	void game_manager::init()
 	{
+		assert(!_singleton);
+		_singleton = new game_manager();
+		
+		_singleton->start();
+	}
+
+	void game_manager::release() {
+		assert(_singleton);
+		_singleton->exit();
+		delete _singleton;
+	}
+
+	void game_manager::start() {
+
 		game_loop = new state_game_loop();
 		main_menu = new state_main_menu();
 		pause = new state_pause();
 		results = new state_results();
-	}
 
-	game_manager::~game_manager()
-	{
-		delete game_loop;
-		delete main_menu;
-		delete pause;
-		delete results;
-	}
-
-	void game_manager::init()
-	{
 		game_loop->init();
 		main_menu->init();
 		pause->init();
@@ -161,7 +171,13 @@ namespace sky {
 		game_loop->exit();
 		main_menu->exit();
 		pause->exit();
+
+		delete game_loop;
+		delete main_menu;
+		delete pause;
+		delete results;
 	}
+
 
 	void game_manager::set_state_enabled(state s, bool enabled)
 	{
