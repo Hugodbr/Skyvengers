@@ -145,125 +145,134 @@ namespace sky
         }
         inline void create_map() {
             tasy::engine& engine = tasy::engine::get_engine();
-            // STATIC FLOOR
-            floor = engine.create_entity_with_transform();
-            engine.add_component<tasy::rendering_entity>(floor, "cube.mesh");
-            auto aabb_floor = engine.get_AABB_size(floor);
-            auto& scale_floor = engine.find_component<tasy::scale>(tasy::ecs::SCALE_CMP_ID, floor);
-            scale_floor.scale /= aabb_floor.x();
-            scale_floor.scale *= tasy::vec3_f32{ 193.0f, 3.0f, 193.0f };
-            engine.add_component<tasy::rigidbody_static>(floor);
-            engine.add_component<tasy::collider_box>(floor);
-            // Set a position for the floor
-            auto& pos_floor = engine.find_component<tasy::position>(tasy::ecs::POSITION_CMP_ID, floor);
-            pos_floor.pos = { 0.0f, -8.5f, 0.0f };
 
-            // STATIC CEIL
-            tasy::entity ceil = engine.create_entity_with_transform();
-            //engine.add_component<tasy::rendering_entity>(ceil, "cube.mesh");
-            auto& scale_ceil = engine.find_component<tasy::scale>(tasy::ecs::SCALE_CMP_ID, ceil);
-            //auto aabb_ceil = engine.get_AABB_size(ceil);
-            //scale_ceil.scale /= aabb_ceil.x();
-            scale_ceil.scale *= tasy::vec3_f32{ 193.0f, 3.0f, 193.0f };
+            try {
+                engine.load_level("assets/demo.lua");
+            }
+            catch (const std::exception& e) {
+                tasy::log(std::string("ERROR FATAL DE LUA: ") + e.what());
+            }
 
-            engine.add_component<tasy::rigidbody_static>(ceil);
-            tasy::collider_box cb = tasy::make_collider_box_default();
-            cb.half_extends = scale_ceil.scale / 2.0f;
-            engine.add_component<tasy::collider_box>(ceil, cb);
+            //// STATIC FLOOR
+            //floor = engine.create_entity_with_transform();
+            //engine.add_component<tasy::rendering_entity>(floor, "cube.mesh");
+            //auto aabb_floor = engine.get_AABB_size(floor);
+            //auto& scale_floor = engine.find_component<tasy::scale>(tasy::ecs::SCALE_CMP_ID, floor);
+            //scale_floor.scale /= aabb_floor.x();
+            //scale_floor.scale *= tasy::vec3_f32{ 193.0f, 3.0f, 193.0f };
+            //engine.add_component<tasy::rigidbody_static>(floor);
+            //engine.add_component<tasy::collider_box>(floor);
+            //// Set a position for the floor
+            //auto& pos_floor = engine.find_component<tasy::position>(tasy::ecs::POSITION_CMP_ID, floor);
+            //pos_floor.pos = { 0.0f, -8.5f, 0.0f };
 
-            // Set a position for the ceil
-            auto& pos_ceil = engine.find_component<tasy::position>(tasy::ecs::POSITION_CMP_ID, ceil);
-            pos_ceil.pos = { 0.0f, 36.0f, 0.0f };
+            //// STATIC CEIL
+            //tasy::entity ceil = engine.create_entity_with_transform();
+            ////engine.add_component<tasy::rendering_entity>(ceil, "cube.mesh");
+            //auto& scale_ceil = engine.find_component<tasy::scale>(tasy::ecs::SCALE_CMP_ID, ceil);
+            ////auto aabb_ceil = engine.get_AABB_size(ceil);
+            ////scale_ceil.scale /= aabb_ceil.x();
+            //scale_ceil.scale *= tasy::vec3_f32{ 193.0f, 3.0f, 193.0f };
 
-            // STATIC CENTER
-            tasy::entity center = engine.create_entity_with_transform();
-            engine.add_component<tasy::rendering_entity>(center, "cube.mesh");
-            auto& scale_center = engine.find_component<tasy::scale>(tasy::ecs::SCALE_CMP_ID, center);
-            auto aabb_center = engine.get_AABB_size(center);
-            scale_center.scale /= aabb_center.x();
-            scale_center.scale *= tasy::vec3_f32{ 73.0f, 44.5f, 104.0f };
+            //engine.add_component<tasy::rigidbody_static>(ceil);
+            //tasy::collider_box cb = tasy::make_collider_box_default();
+            //cb.half_extends = scale_ceil.scale / 2.0f;
+            //engine.add_component<tasy::collider_box>(ceil, cb);
 
-            engine.add_component<tasy::rigidbody_static>(center);
-            engine.add_component<tasy::collider_box>(center);
+            //// Set a position for the ceil
+            //auto& pos_ceil = engine.find_component<tasy::position>(tasy::ecs::POSITION_CMP_ID, ceil);
+            //pos_ceil.pos = { 0.0f, 36.0f, 0.0f };
 
-            // Set a position for the center
-            auto& pos_center = engine.find_component<tasy::position>(tasy::ecs::POSITION_CMP_ID, center);
-            pos_center.pos = { 0.0f, 16.0f, 0.0f };
+            //// STATIC CENTER
+            //tasy::entity center = engine.create_entity_with_transform();
+            //engine.add_component<tasy::rendering_entity>(center, "cube.mesh");
+            //auto& scale_center = engine.find_component<tasy::scale>(tasy::ecs::SCALE_CMP_ID, center);
+            //auto aabb_center = engine.get_AABB_size(center);
+            //scale_center.scale /= aabb_center.x();
+            //scale_center.scale *= tasy::vec3_f32{ 73.0f, 44.5f, 104.0f };
 
-            // STATIC WALLS 1
-            tasy::entity wall1 = engine.create_entity_with_transform();
-            engine.add_component<tasy::rendering_entity>(wall1, "cube.mesh");
-            auto& scale_wall1 = engine.find_component<tasy::scale>(tasy::ecs::SCALE_CMP_ID, wall1);
-            auto aabb_wall1 = engine.get_AABB_size(wall1);
-            scale_wall1.scale /= aabb_wall1.x();
-            scale_wall1.scale *= tasy::vec3_f32{ 9.0f, 44.5f, 194.0f };
+            //engine.add_component<tasy::rigidbody_static>(center);
+            //engine.add_component<tasy::collider_box>(center);
 
-            engine.add_component<tasy::rigidbody_static>(wall1);
-            engine.add_component<tasy::collider_box>(wall1);
+            //// Set a position for the center
+            //auto& pos_center = engine.find_component<tasy::position>(tasy::ecs::POSITION_CMP_ID, center);
+            //pos_center.pos = { 0.0f, 16.0f, 0.0f };
 
-            // Set a position for the wall1
-            auto& pos_wall1 = engine.find_component<tasy::position>(tasy::ecs::POSITION_CMP_ID, wall1);
-            pos_wall1.pos = { 91.0f, 16.0f, 0.0f };
+            //// STATIC WALLS 1
+            //tasy::entity wall1 = engine.create_entity_with_transform();
+            //engine.add_component<tasy::rendering_entity>(wall1, "cube.mesh");
+            //auto& scale_wall1 = engine.find_component<tasy::scale>(tasy::ecs::SCALE_CMP_ID, wall1);
+            //auto aabb_wall1 = engine.get_AABB_size(wall1);
+            //scale_wall1.scale /= aabb_wall1.x();
+            //scale_wall1.scale *= tasy::vec3_f32{ 9.0f, 44.5f, 194.0f };
 
-            // STATIC WALLS 2
-            tasy::entity wall2 = engine.create_entity_with_transform();
-            engine.add_component<tasy::rendering_entity>(wall2, "cube.mesh");
-            auto& scale_wall2 = engine.find_component<tasy::scale>(tasy::ecs::SCALE_CMP_ID, wall2);
-            auto aabb_wall2 = engine.get_AABB_size(wall2);
-            scale_wall2.scale /= aabb_wall2.x();
-            scale_wall2.scale *= tasy::vec3_f32{ 9.0f, 44.5f, 194.0f };
+            //engine.add_component<tasy::rigidbody_static>(wall1);
+            //engine.add_component<tasy::collider_box>(wall1);
 
-            engine.add_component<tasy::rigidbody_static>(wall2);
-            engine.add_component<tasy::collider_box>(wall2);
+            //// Set a position for the wall1
+            //auto& pos_wall1 = engine.find_component<tasy::position>(tasy::ecs::POSITION_CMP_ID, wall1);
+            //pos_wall1.pos = { 91.0f, 16.0f, 0.0f };
 
-            // Set a position for the wall2
-            auto& pos_wall2 = engine.find_component<tasy::position>(tasy::ecs::POSITION_CMP_ID, wall2);
-            pos_wall2.pos = { -91.0f, 16.0f, 0.0f };
+            //// STATIC WALLS 2
+            //tasy::entity wall2 = engine.create_entity_with_transform();
+            //engine.add_component<tasy::rendering_entity>(wall2, "cube.mesh");
+            //auto& scale_wall2 = engine.find_component<tasy::scale>(tasy::ecs::SCALE_CMP_ID, wall2);
+            //auto aabb_wall2 = engine.get_AABB_size(wall2);
+            //scale_wall2.scale /= aabb_wall2.x();
+            //scale_wall2.scale *= tasy::vec3_f32{ 9.0f, 44.5f, 194.0f };
 
-            // STATIC WALLS 3
-            tasy::entity wall3 = engine.create_entity_with_transform();
-            engine.add_component<tasy::rendering_entity>(wall3, "cube.mesh");
-            auto& scale_wall3 = engine.find_component<tasy::scale>(tasy::ecs::SCALE_CMP_ID, wall3);
-            auto aabb_wall3 = engine.get_AABB_size(wall3);
-            scale_wall3.scale /= aabb_wall3.x();
-            scale_wall3.scale *= tasy::vec3_f32{ 194.0f, 44.5f, 9.0f };
+            //engine.add_component<tasy::rigidbody_static>(wall2);
+            //engine.add_component<tasy::collider_box>(wall2);
 
-            engine.add_component<tasy::rigidbody_static>(wall3);
-            engine.add_component<tasy::collider_box>(wall3);
+            //// Set a position for the wall2
+            //auto& pos_wall2 = engine.find_component<tasy::position>(tasy::ecs::POSITION_CMP_ID, wall2);
+            //pos_wall2.pos = { -91.0f, 16.0f, 0.0f };
 
-            // Set a position for the wall3
-            auto& pos_wall3 = engine.find_component<tasy::position>(tasy::ecs::POSITION_CMP_ID, wall3);
-            pos_wall3.pos = { 0.0f, 16.0f, -91.0f };
+            //// STATIC WALLS 3
+            //tasy::entity wall3 = engine.create_entity_with_transform();
+            //engine.add_component<tasy::rendering_entity>(wall3, "cube.mesh");
+            //auto& scale_wall3 = engine.find_component<tasy::scale>(tasy::ecs::SCALE_CMP_ID, wall3);
+            //auto aabb_wall3 = engine.get_AABB_size(wall3);
+            //scale_wall3.scale /= aabb_wall3.x();
+            //scale_wall3.scale *= tasy::vec3_f32{ 194.0f, 44.5f, 9.0f };
 
-            // STATIC WALLS 4
-            tasy::entity wall4 = engine.create_entity_with_transform();
-            engine.add_component<tasy::rendering_entity>(wall4, "cube.mesh");
-            auto& scale_wall4 = engine.find_component<tasy::scale>(tasy::ecs::SCALE_CMP_ID, wall4);
-            auto aabb_wall4 = engine.get_AABB_size(wall4);
-            scale_wall4.scale /= aabb_wall4.x();
-            scale_wall4.scale *= tasy::vec3_f32{ 194.0f, 44.5f, 9.0f };
+            //engine.add_component<tasy::rigidbody_static>(wall3);
+            //engine.add_component<tasy::collider_box>(wall3);
 
-            engine.add_component<tasy::rigidbody_static>(wall4);
-            engine.add_component<tasy::collider_box>(wall4);
+            //// Set a position for the wall3
+            //auto& pos_wall3 = engine.find_component<tasy::position>(tasy::ecs::POSITION_CMP_ID, wall3);
+            //pos_wall3.pos = { 0.0f, 16.0f, -91.0f };
 
-            // Set a position for the wall4
-            auto& pos_wall4 = engine.find_component<tasy::position>(tasy::ecs::POSITION_CMP_ID, wall4);
-            pos_wall4.pos = { 0.0f, 16.0f, 91.0f };
-            
+            //// STATIC WALLS 4
+            //tasy::entity wall4 = engine.create_entity_with_transform();
+            //engine.add_component<tasy::rendering_entity>(wall4, "cube.mesh");
+            //auto& scale_wall4 = engine.find_component<tasy::scale>(tasy::ecs::SCALE_CMP_ID, wall4);
+            //auto aabb_wall4 = engine.get_AABB_size(wall4);
+            //scale_wall4.scale /= aabb_wall4.x();
+            //scale_wall4.scale *= tasy::vec3_f32{ 194.0f, 44.5f, 9.0f };
 
-            // ===========================================================================================
-            // CIRCUIT // ESTO LO LEEREMOS DE LUA MAS ADELANTE
-            // ===========================================================================================
-            lap_points = {
-            { 0, 10, 0 },
-            { 100, 10, 0 },
-            { 100, 10, 100 },
-            { 0, 10, 100 }
-            };
+            //engine.add_component<tasy::rigidbody_static>(wall4);
+            //engine.add_component<tasy::collider_box>(wall4);
+
+            //// Set a position for the wall4
+            //auto& pos_wall4 = engine.find_component<tasy::position>(tasy::ecs::POSITION_CMP_ID, wall4);
+            //pos_wall4.pos = { 0.0f, 16.0f, 91.0f };
+            //
+
+            //// ===========================================================================================
+            //// CIRCUIT // ESTO LO LEEREMOS DE LUA MAS ADELANTE
+            //// ===========================================================================================
+            //lap_points = {
+            //{ 0, 10, 0 },
+            //{ 100, 10, 0 },
+            //{ 100, 10, 100 },
+            //{ 0, 10, 100 }
+            //};
         }
 
         inline void update_enemy_ai(tasy::engine* engine)
         {
+            (void)engine;
             //Como no funciona nada en el juego, voy a programar todo el comentarios. 
             //Por favor.. arreglad ya esto, y meted el singleton, tio...
 
