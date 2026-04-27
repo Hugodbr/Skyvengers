@@ -261,31 +261,71 @@ namespace sky
             { 0, 10, 100 }
             };
         }
+
         inline void update_enemy_ai(tasy::engine* engine)
         {
-            auto& pos = engine->find_component<tasy::position>(tasy::ecs::POSITION_CMP_ID, enemy);
-            auto& ori = engine->find_component<tasy::orientation>(tasy::ecs::ORIENTATION_CMP_ID, enemy);
-            //auto& acc = engine->find_component<tasy::acceleration>(tasy::ecs::ACCELERATION_CMP_ID, enemy);
+            //Como no funciona nada en el juego, voy a programar todo el comentarios. 
+            //Por favor.. arreglad ya esto, y meted el singleton, tio...
 
-            if (lap_points.empty()) return;
 
-            tasy::vec3_f32 target = lap_points[current_point];
-            tasy::vec3_f32 toTarget = target - pos.pos;
+            // Con giro suave como sugirio Hugo (creo)
 
-            float dist = toTarget.norm();
+            //// --- POS Y ORI ---
+            //auto& pos = engine->find_component<tasy::position>(enemy);
+            //auto& ori = engine->find_component<tasy::orientation>(enemy);
+            ////auto& acc = engine->find_component<tasy::acceleration>(tasy::ecs::ACCELERATION_CMP_ID, enemy);
 
-            // Cambio de lap_points
-            if (dist < trigger_radius)
-            {
-                current_point = (current_point + 1) % lap_points.size();
-            }
+            //if (lap_points.empty()) return;
 
-            // Direccion
-            tasy::vec3_f32 desiredDir = toTarget.normalized();
+            //// --- PARAMETROS ---
+            //////float dt = delta_time (usamos??)
+            ////float rotSpeed = rot_speed_kin_vel; // velocidad de giro
+            ////float moveSpeed = speed_kin;        // velocidad hacia delante
+            //float maxTurnRate = 2.0f;           // limite de giro 
+            //float lookAheadDist = 5.0f;         // suavizado giro
 
-            // Forward actual
-            tasy::vec3_f32 forward = tasy::forward_world_Z<float>(tasy::versor_f32::from(ori.ori));
+            //// --- TARGET ---
+            //tasy::vec3_f32 target = lap_points[current_point];
+            //tasy::vec3_f32 toTarget = target - pos.pos;
 
+            //float dist = toTarget.norm();
+
+            //// Cambio de lap_points
+            //if (dist < trigger_radius)
+            //{
+            //    current_point = (current_point + 1) % lap_points.size();
+            //}
+
+            //// --- LOOK AHEAD un poco delante del punto real, como si predijese lo que hay despues ---
+            //tasy::vec3_f32 desiredDir = toTarget.normalized();
+            //tasy::vec3_f32 futureTarget = target + desiredDir * lookAheadDist;
+            //tasy::vec3_f32 finalDir = (futureTarget - pos.pos).normalized();
+
+            //// --- FORWARD ACTUAL ---
+            //tasy::vec3_f32 forward = tasy::forward_world_Z<float>(tasy::versor_f32::from(ori.ori));
+
+            //// --- STEERING ---
+            //tasy::vec3_f32 steering = finalDir - forward;
+
+            //// Limitar magnitud del giro
+            //if (steering.norm() > maxTurnRate)
+            //{
+            //    steering = steering.normalized() * maxTurnRate;
+            //}
+
+            //// --- NUEVA DIRECCION SUAVIZADA ---
+            //tasy::vec3_f32 newForward = forward + steering * rot_speed_kin_vel;
+            //newForward = newForward.normalized();
+
+            //// --- ACTUALIZAR ROTACION ---
+            //tasy::versor_f32 newOri = tasy::versor_look_z_up_lh(newForward, { 0,1,0 });
+            //ori.ori = newOri.into();
+
+            //// --- MOVIMIENTO HACIA DELANTE ---
+            //pos.pos += newForward * moveSpeed * deltaTime;
+
+
+            //El giro roto de antes
             // FIXME!
             // Giro suave
             //tasy::vec3_f32 newForward = forward + (desiredDir - forward) * rot_speed_kin_vel;
@@ -295,7 +335,7 @@ namespace sky
             //tasy::versor_f32 newOri = tasy::versor_look_z_up_lh(newForward, tasy::vec3_f32{ 0,1,0 });
             //ori.ori = newOri.into();
 
-            // Avanzá
+            // Avanza
             //acc.linear += -newForward * speed_kin;
         }
 
@@ -352,6 +392,65 @@ namespace sky
 
             std::cout << "---END finish_line---" << std::endl;
         }
+
+        ////Para calcular el progreso de cada avion de cara al ranking
+        //float calculate_progress(tasy::entity e, const std::vector<tasy::vec3_f32>& lap_points, int current_point, int lap, tasy::vec3_f32 position)
+        //{
+        //    int numPoints = lap_points.size();
+
+        //    // Lap_points actual y siguiente
+        //    tasy::vec3_f32 lpA = lap_points[current_point];
+        //    tasy::vec3_f32 lpB = lap_points[(current_point + 1) % numPoints];
+
+        //    // Segmento del circuito
+        //    tasy::vec3_f32 segment = lpB - lpA;
+        //    tasy::vec3_f32 toPlayer = position - lpA;
+
+        //    // Proyeccion de cuanto has avanzado en el tramo - LO DE LOS VECTORES ES UNA MIERDA...
+        //    float t = dot(toPlayer, segment) / dot(segment, segment);
+
+        //    // Clamp para evitar valores raros
+        //    t = std::clamp(t, 0.0f, 1.0f);
+
+        //    // Progreso total
+        //    float progress = lap * numPoints + current_point + t;
+
+        //    return progress;
+        //}
+
+        //void update_ranking(std::vector<tasy::entity>& raceEntities, std::unordered_map<tasy::entity, int>& ranking, const std::vector<tasy::vec3_f32>& lap_points)
+        //{
+        //    //RaceData deberia un struct con la info de la entidad y su progreso
+        //    std::vector<RaceData> racers;
+
+        //    // Calcular progreso de cada avion
+        //    for (auto e : raceEntities)
+        //    {
+        //        auto& pos = engine->find_component<tasy::position>(e);
+
+        //        float progress = calculate_progress(
+        //            e,
+        //            lap_points,
+        //            current_point,
+        //            lap,
+        //            pos.pos
+        //        );
+
+        //        racers.push_back({ e, progress });
+        //    }
+
+        //    // Ordenar por progreso. Mayor = primero
+        //    std::sort(racers.begin(), racers.end(), [](const RaceData& a, const RaceData& b)
+        //    {
+        //        return a.progress > b.progress; 
+        //    });
+
+        //    // Asignar posiciones
+        //    for (int i = 0; i < racers.size(); ++i)
+        //    {
+        //        ranking[racers[i].e] = i + 1;
+        //    }
+        //}
 
         /// <summary>
         /// ACCELERATION ORIENTED MOTION ============================================================================================
