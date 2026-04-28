@@ -18,6 +18,8 @@ namespace sky {
 	};
 	class game_manager {
 	private:
+		static game_manager* _singleton;
+
 		std::queue<game_state*> states_to_exit = {};
 		std::queue<game_state*> states_to_init = {};
 
@@ -46,10 +48,10 @@ namespace sky {
 		/// </summary>
 		void exit_states();
 	public:
-		game_manager();
-		~game_manager();
+		static void init();
+		static void release();
 
-		void init();
+		void start();
 		void update();
 		void fixed_update();
 		void exit();
@@ -90,6 +92,8 @@ namespace sky {
 		/// Queues the previous state to be set at the end of the current game loop.
 		/// </summary>
 		void swap_state();
+
+		game_manager& get_game_manager();
 	};
 }
 #endif
