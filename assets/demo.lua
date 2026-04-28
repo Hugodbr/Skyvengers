@@ -13,22 +13,23 @@ nivel["Configuracion"] = {
 nivel["LuzPrincipal"] = {
     components = {
         -- tipo 0 (LT_POINT), color blanco, distancia
-        light = Light.new(0, Vec3(1.0, 1.0, 1.0), 1000.0),
-        position = Position.new(Vec3(0.0, 50.0, 0.0))
+        light_descriptor = LightDescriptor.new(Vec3.MakeVec3(1,1,1), 1000, LightTypes.point),
+        --light = Light.new(0, Vec3.MakeVec3(1.0, 1.0, 1.0), 1000.0),
+        position = Position.new(Vec3.MakeVec3(0.0, 50.0, 0.0))
     }
 }
 
 -- SUELO GIGANTE
 nivel["MapModel"] = {
     components = {
-        rendering_entity = RenderingEntity.new("assets/3D/map/map.mesh"),
+        rendering_entity_descriptor = RenderingEntityDescriptor.MakeRenderingEntityDescriptor("assets/3D/map/map.mesh"),
+        -- rendering_entity = RenderingEntity.new("assets/3D/map/map.mesh"),
         
         -- LO BAJAMOS A Y = -2.0 PARA NO ESTAR DENTRO DE ÉL
-        position = Position.new(Vec3(-200.0, -10.0, 200.0)), 
+        position = Position.new(Vec3.MakeVec3(-200.0, -10.0, 200.0)), 
         
-        scale = Scale.new(Vec3(5.0, 5.0, 5.0)),
-        orientation = Orientation.make_orientation_default()
-        
+        scale = Scale.new(Vec3.MakeVec3(5.0, 5.0, 5.0)),
+        orientation = Orientation.new(Quaternion.MakeQuaternionIdentity())
     }
 }
 

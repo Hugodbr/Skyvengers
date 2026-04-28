@@ -154,8 +154,8 @@ namespace sky
             }
             catch (const std::exception& e) {
                 tasy::log(std::string("ERROR FATAL DE LUA: ") + e.what());
-
-            tasy::engine::get_engine().load_level("assets/maps/cube_map.lua");
+            }
+            //tasy::engine::get_engine().load_level("assets/maps/cube_map.lua");
 
             //tasy::engine& engine = tasy::engine::get_engine();
             //// STATIC FLOOR
@@ -274,7 +274,7 @@ namespace sky
             //{ 0, 10, 100 }
             //};
 
-            tasy::debugbreak_fail_message("Falta meter toda esta funci�n en un lua y cargarlo desde ah�");
+            //tasy::debugbreak_fail_message("Falta meter toda esta funci�n en un lua y cargarlo desde ah�");
         }
 
         inline void update_enemy_ai(tasy::engine* engine)
