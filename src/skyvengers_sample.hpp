@@ -155,6 +155,9 @@ namespace sky
             catch (const std::exception& e) {
                 tasy::log(std::string("ERROR FATAL DE LUA: ") + e.what());
             }
+
+            tasy::unimplemented_fail("Faltan meter los muros en el .lua");
+
             //tasy::engine::get_engine().load_level("assets/maps/cube_map.lua");
 
             //tasy::engine& engine = tasy::engine::get_engine();
