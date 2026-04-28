@@ -19,6 +19,8 @@ nivel["LuzPrincipal"] = {
     }
 }
 
+map_base_pos = Vec3.MakeVec3(-200.0, -10.0, 200.0)
+
 -- SUELO GIGANTE
 nivel["MapModel"] = {
     components = {
@@ -26,12 +28,78 @@ nivel["MapModel"] = {
         -- rendering_entity = RenderingEntity.new("assets/3D/map/map.mesh"),
         
         -- LO BAJAMOS A Y = -2.0 PARA NO ESTAR DENTRO DE ÉL
-        position = Position.new(Vec3.MakeVec3(-200.0, -10.0, 200.0)), 
+        position = map_base_pos, 
         
         scale = Scale.new(Vec3.MakeVec3(5.0, 5.0, 5.0)),
         orientation = Orientation.new(Quaternion.MakeQuaternionIdentity())
     }
 }
+
+nivel["muro_centro_cubo"] = {
+    components = {
+        position = Position.new(Vec3.MakeVec3(map_base_pos.x,map_base_pos.y,map_base_pos.z-178)),
+        collider_box = ColliderBox.new(Vec3.MakeVec3(32,32,68)),
+        rigidbody_static = RigidbodyStatic.new(),
+        orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
+        scale = Scale.new(Vec3.MakeVec3(1,1,1))
+    }
+}
+nivel["muro_centro_esfera_up"] = {
+    components = {
+        position = Position.new(Vec3.MakeVec3(map_base_pos.x,map_base_pos.y,map_base_pos.z-116)),
+        collider_capsule = ColliderCapsule.new(32,40),
+        rigidbody_static = RigidbodyStatic.new(),
+        orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
+        scale = Scale.new(Vec3.MakeVec3(1,1,1))
+    }
+}
+nivel["muro_centro_esfera_up"] = {
+    components = {
+        position = Position.new(Vec3.MakeVec3(map_base_pos.x,map_base_pos.y,map_base_pos.z-224)),
+        collider_capsule = ColliderCapsule.new(32,40),
+        rigidbody_static = RigidbodyStatic.new(),
+        orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
+        scale = Scale.new(Vec3.MakeVec3(1,1,1))
+    }
+}
+
+for mult=-1,1,2 do
+    nivel["cuadrado_lateral_"..mult]={
+        components = {
+            position = Position.new(Vec3.MakeVec3(map_base_pos.x + (mult*72),map_base_pos.y+17,map_base_pos.z-178)),
+            collider_box = ColliderBox.new(Vec3.MakeVec3(16,16,142)),
+            rigidbody_static = RigidbodyStatic.new(),
+            orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
+            scale = Scale.new(Vec3.MakeVec3(1,1,1))
+        }
+    }
+end
+
+local cilinder_list = {
+    Vec3.MakeVec3(-55,16,-81),
+    Vec3.MakeVec3(-43,16,-66),
+    Vec3.MakeVec3(-30,16,-57),
+    Vec3.MakeVec3(-11,16,-51),
+    Vec3.MakeVec3(-11,16,307),
+    Vec3.MakeVec3(-30,16,-300),
+    Vec3.MakeVec3(-43, 16, -291),
+    Vec3.MakeVec3(-55, 16,-81)
+}
+
+for i=1,#cilinder_list do
+    for x=-1,1,2 do
+    nivel["cilinder_"..i]={
+        components = {
+            position = Position.new(Vec3.MakeVec3(map_base_pos.x+(x*cilinder_list[i].x),map_base_pos.y+cilinder_list[i].y,map_base_pos.z+cilinder_list[i].z)),
+            collider_capsule = ColliderCapsule.new(32,40),
+            rigidbody_static = RigidbodyStatic.new(),
+            orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
+            scale = Scale.new(Vec3.MakeVec3(1,1,1))
+        }
+    }
+    end
+end
+
 
 return nivel
 
