@@ -65,6 +65,7 @@ namespace sky {
 
 	struct tag_player { };
 	extern "C" {
+		ui_manager my_ui;
 		__declspec(dllexport) void init_game() 
 		{
 			tasy::engine& engine = tasy::engine::get_engine();
@@ -81,7 +82,7 @@ namespace sky {
 			create_camera(engine);
 
 			//ERASE THIS: MOVE THIS WHEREVER IT SHOULD BE SPAWNED. Everything on UI is erased with the ui_manager--------------------------------------------------------------------------------------------------
-			ui_manager my_ui = ui_manager();
+			my_ui = ui_manager();
 			my_ui.set_lap(1,3);
 			my_ui.set_ranking(1);
 			my_ui.set_time(0);

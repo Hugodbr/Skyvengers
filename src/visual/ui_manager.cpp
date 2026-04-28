@@ -1,10 +1,9 @@
 #include "ui_manager.hpp"
 #include <tasy_game_api.hpp>
+#include "../game_components.hpp"
 namespace sky {
 	ui_manager::ui_manager()
-		: text_panel(engine.add_new_panel(true))
 	{
-		tasy::debugbreak_fail_message("Unimplemented: This ought to be a .lua");
 		/*
 		tasy::uitext plantilla{};
 		plantilla.char_size = 32;
@@ -20,39 +19,76 @@ namespace sky {
 		initialize_ranking();
 		initialize_time();
 		*/
+		auto& eng = tasy::engine::get_engine();
+		try {
+			eng.instantiate("assets/ui/laps.lua");
+		}
+		catch (const std::exception& e) {
+			tasy::log(std::string("ERROR FATAL DE LUA: ") + e.what());
+		}
+		try {
+			eng.instantiate("assets/ui/ranking.lua");
+		}
+		catch (const std::exception& e) {
+			tasy::log(std::string("ERROR FATAL DE LUA: ") + e.what());
+		}
+		try {
+			eng.instantiate("assets/ui/time.lua");
+		}
+		catch (const std::exception& e) {
+			tasy::log(std::string("ERROR FATAL DE LUA: ") + e.what());
+		}
+
+		bool only_one = true;
+		for (auto[ent,ui_time_tag] : eng.iter<ui_time_tag>()) {
+			text_ents[UI_TIME] = ent;
+			if (!only_one)tasy::debugbreak_fail_message("There was more than one entity with ui_time_tag");
+			only_one = false;
+		}
+		only_one = true;
+		for (auto [ent, ui_laps_tag] : eng.iter<ui_laps_tag>()) {
+			text_ents[UI_LAPS] = ent;
+			if (!only_one)tasy::debugbreak_fail_message("There was more than one entity with ui_time_tag");
+			only_one = false;
+		}
+
+		only_one = true;
+		for (auto [ent, ui_ranking_tag] : eng.iter<ui_ranking_tag>()) {
+			text_ents[UI_RANKING] = ent;
+			if (!only_one)tasy::debugbreak_fail_message("There was more than one entity with ui_time_tag");
+			only_one = false;
+		}
 	}
 
 	ui_manager::~ui_manager()
 	{
-		//for (int i = 0; i < UI_ELEMS_COUNT; ++i) {
-		//	engine.erase_entity(text_ents[i]);
-		//}
+		auto& engine = tasy::engine::get_engine();
+		for (int i = 0; i < UI_ELEMS_COUNT; ++i) {
+			engine.erase_entity(text_ents[i]);
+		}
 	}
 
 	void ui_manager::set_lap(int lap_number, int max_lap)
 	{
 		(void)lap_number; (void)max_lap;
-		/*if (lap_number > max_lap) {
+		if (lap_number > max_lap) {
 			tasy::log("WARNING: max_lap was greater than lap_number in call to ui_manager::set_lap");
 		}
-		engine.find_component<tasy::uitext>(tasy::ecs::UITEXT_CMP_ID, text_ents[ui_text::UI_LAPS]).text = std::to_string(lap_number) + "/" + std::to_string(max_lap);*/
-		tasy::debugbreak_fail_message("Unimplemented");
+		tasy::engine::get_engine().find_component<tasy::uitext>(text_ents[ui_text::UI_LAPS]).text = std::to_string(lap_number) + "/" + std::to_string(max_lap);
 	}
 
 	void ui_manager::set_time(int seconds_since_start)
 	{
 		(void)seconds_since_start;
-		/*if (seconds_since_start < 0) {
+		if (seconds_since_start < 0) {
 			tasy::log("WARNING: seconds_since_start was less than 0 on call to ui_manager::set_time");
 		}
-		engine.find_component<tasy::uitext>(tasy::ecs::UITEXT_CMP_ID, text_ents[ui_text::UI_TIME]).text = std::to_string(seconds_since_start) + " s";*/
-		tasy::debugbreak_fail_message("Unimplemented");
+		tasy::engine::get_engine().find_component<tasy::uitext>(text_ents[ui_text::UI_TIME]).text = std::to_string(seconds_since_start) + " s";
 	}
 
 	void ui_manager::set_ranking(int ranking)
 	{
 		(void)ranking;
-		/*
 		if (ranking <= 0) {
 			tasy::log("WARNING: ranking was less than 0 on call to ui_manager::set_ranking");
 		}
@@ -63,29 +99,6 @@ namespace sky {
 		case 3: text += "rd"; break;
 		default: text += "th"; break;
 		}
-		engine.find_component<tasy::uitext>(tasy::ecs::UITEXT_CMP_ID, text_ents[ui_text::UI_RANKING]).text = text;*/
-		tasy::debugbreak_fail_message("Unimplemented");
-	}
-
-	void ui_manager::initialize_laps()
-	{
-		//auto& rect = engine.find_component<tasy::rect>(tasy::ecs::RECT_CMP_ID, text_ents[ui_text::UI_LAPS]);
-		//rect.position = tasy::vec2_f32{ 0.05f,0.05f };
-		tasy::debugbreak_fail_message("Unimplemented");
-	}
-
-	void ui_manager::initialize_ranking()
-	{
-		//auto& rect = engine.find_component<tasy::rect>(tasy::ecs::RECT_CMP_ID, text_ents[ui_text::UI_RANKING]);
-		//rect.position = tasy::vec2_f32{ 0.8f,0.05f };
-		tasy::debugbreak_fail_message("Unimplemented");
-	}
-
-	void ui_manager::initialize_time()
-	{
-	//	auto& rect = engine.find_component<tasy::rect>(tasy::ecs::RECT_CMP_ID, text_ents[ui_text::UI_TIME]);
-	//	rect.center = true;
-	//	rect.position = tasy::vec2_f32{ 0.55f,0.15f };
-		tasy::debugbreak_fail_message("Unimplemented");
+		tasy::engine::get_engine().find_component<tasy::uitext>(text_ents[ui_text::UI_RANKING]).text = text;
 	}
 }

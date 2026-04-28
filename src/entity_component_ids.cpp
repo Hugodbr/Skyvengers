@@ -7,6 +7,9 @@ namespace sky {
 
 		engine.register_component_with_scripting<player_tag>("TagPlayer", "tag_player", std::bind_front(&tasy::engine::emplace_component<player_tag, player_tag>, &engine));
 		engine.register_component_with_scripting<enemy_tag>("TagEnemy", "tag_enemy",std::bind_front(&tasy::engine::emplace_component<enemy_tag, enemy_tag>, &engine));
+		engine.register_component_with_scripting<ui_time_tag>("TagUITime", "tag_ui_time", std::bind_front(&tasy::engine::emplace_component<ui_time_tag, ui_time_tag>, &engine));
+		engine.register_component_with_scripting<ui_laps_tag>("TagUILaps", "tag_ui_laps", std::bind_front(&tasy::engine::emplace_component<ui_laps_tag, ui_laps_tag>, &engine));
+		engine.register_component_with_scripting<ui_ranking_tag>("TagUIRanking", "tag_ui_ranking", std::bind_front(&tasy::engine::emplace_component<ui_ranking_tag, ui_ranking_tag>, &engine));
 
 		engine.register_component_with_scripting<player_movement>("PlayerMovement", "PlayerMovement",
 			std::bind_front(&tasy::engine::emplace_component<player_movement, player_movement>, &engine),
