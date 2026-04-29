@@ -100,6 +100,24 @@ for i=1,#cilinder_list do
     end
 end
 
+nivel["Player"] = {
+    prefab = "assets/prefabs/plane_base.lua"
+}
+
+-- Se colocan a izquierda y derecha del player
+local enemy_list = {
+    Vec3.MakeVec3(-20 , 0, 0),
+    Vec3.MakeVec3(-10 , 0, 0),
+    Vec3.MakeVec3(10 , 0, 0),
+    Vec3.MakeVec3(20 , 0, 0),
+}
+
+for i=1,#enemy_list do
+    nivel["enemy_"..i]={
+        prefab = "assets/prefabs/plane_base.lua"
+    }
+end
+
 
 return nivel
 
