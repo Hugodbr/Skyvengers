@@ -1,12 +1,23 @@
 #pragma once
+#include <memory>
+
 #include "game_state.hpp"
+#include "systems/camera_system.hpp"
+#include "systems/plane_movement_system.hpp"
+
 namespace sky {
+
 	class state_game_loop : public game_state {
+
+	private:
+		std::unique_ptr<camera_system>         cam_sys;
+		std::unique_ptr<plane_movement_system> mov_sys;
+
 	public:
 		void init() override;
 		void enter() override;
-		void update() override;
-		void fixed_update() override;
+		void update(float delta_time) override;
+		void fixed_update(float fixed_delta_time) override;
 		void exit() override;
 		void set_enabled(bool enabled) override;
 	};

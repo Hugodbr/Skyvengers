@@ -3,7 +3,6 @@
 #include <tasy_engine.hpp>
 #include <tasy_game_api.hpp>
 
-#include "../entity_component_ids.hpp"
 
 #include "../game_manager.hpp"
 namespace sky {
@@ -94,8 +93,9 @@ namespace sky {
 		//);
 	}
 
-	void state_results::update()
+	void state_results::update(float delta_time)
 	{
+		(void)delta_time;
 		// FIXME
 		//// Recorremos todos los botones de la pantalla
 		//for (auto [ent, btn, tag] : ecstasy.iter_leading<tasy::button&, menu_tag&>(tasy::ecs::BUTTON_CMP_ID, get_cmp_id(MENU_TAG))) {
@@ -117,8 +117,9 @@ namespace sky {
 		//}
 	}
 
-	void state_results::fixed_update()
+	void state_results::fixed_update(float fixed_delta_time)
 	{
+		(void)fixed_delta_time;
 	}
 
 	void state_results::exit()

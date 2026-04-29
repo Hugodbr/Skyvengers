@@ -42,35 +42,36 @@ project(
     target_compile_definitions(${PROJECT_NAME} PRIVATE TASY_API_IMPORT=true)
     target_link_libraries(${PROJECT_NAME} PRIVATE tasy_engine)
 
-    target_sources(
-        ${PROJECT_NAME}
-        PRIVATE
-            src/skyvengers_sample.hpp
+    target_sources(${PROJECT_NAME}
+        PUBLIC
+            src/npcs.cpp # temporary
+
+            src/game_main.cpp
 
             src/game_manager.cpp
+
+            src/visual/ui_manager.cpp
 
             src/game_state/state_game_loop.cpp
             src/game_state/state_main_menu.cpp
             src/game_state/state_pause.cpp
+            src/game_state/state_results.cpp
 
-            src/game_core.cpp
-            src/main_entry.cpp
+            src/systems/collision_system.cpp
+            src/systems/camera_system.cpp
+            src/systems/plane_movement_system.cpp
 
-            src/entity_component_ids.cpp
-            src/game_components.hpp
+        PUBLIC
+            FILE_SET game_plugin_headers
+            TYPE HEADERS
+            BASE_DIRS ${CMAKE_CURRENT_SOURCE_DIR}/src
+            FILES
 
-            src/npcs.cpp
-            src/player.cpp
-            src/map.cpp
-        # PUBLIC
-        #     FILE_SET game_plugin_headers
-        #     BASE_DIRS src/Skyvengers
-        #     TYPE HEADERS
-        #     FILES
-            src/entity_component_ids.hpp
-            src/game_components.hpp
+            src/skyvengers_sample.hpp # temporary
+            src/npcs.hpp # temporary
 
             src/game_manager.hpp
+
             src/visual/ui_manager.hpp
 
             src/game_state/game_state.hpp
@@ -79,68 +80,46 @@ project(
             src/game_state/state_pause.hpp
             src/game_state/state_results.hpp
 
+            src/components/game_components.hpp
+
             src/systems/collision_system.hpp
-
-            src/game_manager.cpp
-            src/visual/ui_manager.cpp
-            
-            src/entities/player.hpp
-            src/entities/enemy.hpp
-            src/game_state/state_game_loop.cpp
-            src/game_state/state_main_menu.cpp
-            src/game_state/state_pause.cpp
-            src/game_state/state_results.cpp
-
-            src/systems/collision_system.cpp
-            src/npcs.hpp
-            src/player.hpp
-            src/map.hpp
-
-            src/entities/player.cpp
-            src/entities/enemy.cpp
-
-            src/game_core.cpp
-        # PUBLIC
-        #     FILE_SET game_plugin_headers
-        #     BASE_DIRS src/Skyvengers
-        #     TYPE HEADERS
-        #     FILES
+            src/systems/camera_system.hpp
+            src/systems/plane_movement_system.hpp
     )
     source_group(
-        TREE ${CMAKE_CURRENT_SOURCE_DIR}
+        TREE ${CMAKE_CURRENT_SOURCE_DIR}/src
         FILES
 
-            src/skyvengers_sample.hpp
+            src/skyvengers_sample.hpp # temporary
+            src/npcs.hpp # temporary
+            src/npcs.cpp # temporary
+
+            src/game_main.cpp
 
             src/game_manager.hpp
+            src/game_manager.cpp
+
             src/visual/ui_manager.hpp
+            src/visual/ui_manager.cpp
 
             src/game_state/game_state.hpp
             src/game_state/state_game_loop.hpp
-            src/game_state/state_main_menu.hpp
-            src/game_state/state_pause.hpp
-            src/game_state/state_results.hpp
-
-            src/entities/player.hpp
-            src/entities/enemy.hpp
-
-            src/systems/collision_system.hpp
-
-            src/game_manager.cpp
-            src/visual/ui_manager.cpp
-            
-
             src/game_state/state_game_loop.cpp
+            src/game_state/state_main_menu.hpp
             src/game_state/state_main_menu.cpp
+            src/game_state/state_pause.hpp
             src/game_state/state_pause.cpp
+            src/game_state/state_results.hpp
             src/game_state/state_results.cpp
 
+            src/components/game_components.hpp
+
+            src/systems/collision_system.hpp
             src/systems/collision_system.cpp
-
-            src/entities/player.cpp
-            src/entities/enemy.cpp
-
-            src/game_core.cpp
+            src/systems/camera_system.hpp
+            src/systems/camera_system.cpp
+            src/systems/plane_movement_system.hpp
+            src/systems/plane_movement_system.cpp
     )
 
 

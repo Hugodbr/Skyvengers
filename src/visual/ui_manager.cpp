@@ -1,6 +1,7 @@
 #include "ui_manager.hpp"
 #include <tasy_game_api.hpp>
-#include "../game_components.hpp"
+#include "components/game_components.hpp"
+
 namespace sky {
 	ui_manager::ui_manager()
 	{

@@ -5,12 +5,14 @@ namespace sky {
 	{
 	}
 
-	void state_pause::update()
+	void state_pause::update(float delta_time)
 	{
+		(void)delta_time;
 	}
 
-	void state_pause::fixed_update()
+	void state_pause::fixed_update(float fixed_delta_time)
 	{
+		(void)fixed_delta_time;
 	}
 
 	void state_pause::exit()

@@ -105,7 +105,7 @@ namespace sky
 
 
             std::cout << "---END PLAYER---" << std::endl;
-            tasy::debugbreak_fail_message("Falta mover todo esto a un lua y cargarlo desde ah�");
+            // tasy::debugbreak_fail_message("Falta mover todo esto a un lua y cargarlo desde ah�");
         }
 
         inline void fixed_update(tasy::engine* engine) {

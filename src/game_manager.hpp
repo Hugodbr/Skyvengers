@@ -16,10 +16,17 @@ namespace sky {
 		CURRENT_STATE,
 		NONE
 	};
-	class game_manager {
+	class game_manager 
+	{
 	private:
+		
 		static game_manager* _singleton;
 
+		// Component registry
+		bool components_has_been_registered = false;
+		void register_components(tasy::engine& engine);
+
+		// States
 		std::queue<game_state*> states_to_exit = {};
 		std::queue<game_state*> states_to_init = {};
 
@@ -52,8 +59,8 @@ namespace sky {
 		static void release();
 
 		void start();
-		void update();
-		void fixed_update();
+		void update(float delta_time);
+		void fixed_update(float fixed_delta_time);
 		void exit();
 
 		/// <summary>
@@ -93,7 +100,7 @@ namespace sky {
 		/// </summary>
 		void swap_state();
 
-		game_manager& get_game_manager();
+		static game_manager& get_game_manager();
 	};
 }
 #endif
