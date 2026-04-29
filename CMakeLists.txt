@@ -46,7 +46,7 @@ project(
         PUBLIC
             src/npcs.cpp # temporary
 
-            src/game_main.cpp
+            src/game_export.cpp
 
             src/game_manager.cpp
 
@@ -94,7 +94,7 @@ project(
             src/npcs.hpp # temporary
             src/npcs.cpp # temporary
 
-            src/game_main.cpp
+            src/game_export.cpp
 
             src/game_manager.hpp
             src/game_manager.cpp
