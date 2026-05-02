@@ -9,6 +9,17 @@ local nivel = {}
 --     }
 -- }
 
+--ONLY TOUCH THIS (Estos parametros no funcionan de forma fiable ;-;)
+collider_scale = 1
+collider_offset = Vec3.MakeVec3(0,0,200)
+map_scale = 1;
+map_base_pos = Vec3.MakeVec3(0,0,0)
+
+--DO NOT MODIFY (Just readjusting)
+collider_scale = collider_scale*map_scale;
+--collider_offset = Vec3.MakeVec3(collider_offset.x*collider_scale, collider_offset.y*collider_scale, collider_offset.z*collider_scale);
+collider_offset = Vec3.MakeVec3(collider_offset.x+map_base_pos.x, collider_offset.y+map_base_pos.y, collider_offset.z+map_base_pos.z);
+
 -- LUZ PRINCIPAL
 table.insert(nivel, 
 {
@@ -23,8 +34,6 @@ table.insert(nivel,
     }
 })
 
-map_base_pos = Vec3.MakeVec3(-200.0, -10.0, 200.0)
-
 -- SUELO GIGANTE
 table.insert(nivel,  {
     components = {
@@ -34,44 +43,48 @@ table.insert(nivel,  {
         -- LO BAJAMOS A Y = -2.0 PARA NO ESTAR DENTRO DE ÉL
         position = map_base_pos, 
         
-        scale = Scale.new(Vec3.MakeVec3(5.0, 5.0, 5.0)),
+        scale = Scale.new(Vec3.MakeVec3(map_scale, map_scale, map_scale)),
         orientation = Orientation.new(Quaternion.MakeQuaternionIdentity())
     }
 })
 
+--Center
 table.insert(nivel,  {
     components = {
-        position = Position.new(Vec3.MakeVec3(map_base_pos.x,map_base_pos.y,map_base_pos.z-178)),
-        collider_box = ColliderBox.new(Vec3.MakeVec3(32,32,68)),
+        position = Position.new(Vec3.MakeVec3(collider_offset.x, collider_offset.y, collider_offset.z-(178*collider_scale))),
+        collider_box = ColliderBox.new(Vec3.MakeVec3(collider_scale*32, collider_scale*32, collider_scale*68)),
         rigidbody_static = RigidbodyStatic.new(),
         orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
         scale = Scale.new(Vec3.MakeVec3(1,1,1))
     }
 })
+-- Center border up
 table.insert(nivel, {
     components = {
-        position = Position.new(Vec3.MakeVec3(map_base_pos.x,map_base_pos.y,map_base_pos.z-116)),
-        collider_capsule = ColliderCapsule.new(32,40),
+        position = Position.new(Vec3.MakeVec3(collider_offset.x, collider_offset.y, collider_offset.z-(collider_scale*116))),
+        collider_capsule = ColliderCapsule.new(collider_scale*16, collider_scale*40),
         rigidbody_static = RigidbodyStatic.new(),
         orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
         scale = Scale.new(Vec3.MakeVec3(1,1,1))
     }
 })
+--Center Border down
 table.insert(nivel,  {
     components = {
-        position = Position.new(Vec3.MakeVec3(map_base_pos.x,map_base_pos.y,map_base_pos.z-224)),
-        collider_capsule = ColliderCapsule.new(32,40),
+        position = Position.new(Vec3.MakeVec3(collider_offset.x, collider_offset.y, collider_offset.z-(collider_scale*224))),
+        collider_capsule = ColliderCapsule.new(collider_scale*16, collider_scale*40),
         rigidbody_static = RigidbodyStatic.new(),
         orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
         scale = Scale.new(Vec3.MakeVec3(1,1,1))
     }
 })
 
+--L & R Walls
 for mult=-1,1,2 do
     table.insert(nivel, {
         components = {
-            position = Position.new(Vec3.MakeVec3(map_base_pos.x + (mult*72),map_base_pos.y+17,map_base_pos.z-178)),
-            collider_box = ColliderBox.new(Vec3.MakeVec3(16,16,142)),
+            position = Position.new(Vec3.MakeVec3(collider_offset.x + (mult*(collider_scale*72)),collider_offset.y+(collider_scale*17),collider_offset.z-(collider_scale*178))),
+            collider_box = ColliderBox.new(Vec3.MakeVec3(collider_scale*16, collider_scale*16, collider_scale*142)),
             rigidbody_static = RigidbodyStatic.new(),
             orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
             scale = Scale.new(Vec3.MakeVec3(1,1,1))
@@ -84,18 +97,18 @@ local cilinder_list = {
     Vec3.MakeVec3(-43,16,-66),
     Vec3.MakeVec3(-30,16,-57),
     Vec3.MakeVec3(-11,16,-51),
-    Vec3.MakeVec3(-11,16,307),
+    Vec3.MakeVec3(-11,16,-307),
     Vec3.MakeVec3(-30,16,-300),
-    Vec3.MakeVec3(-43, 16, -291),
-    Vec3.MakeVec3(-55, 16,-81)
+    Vec3.MakeVec3(-43,16,-291),
+    Vec3.MakeVec3(-55,16,-277)
 }
-
+--Border exterior colliders
 for i=1,#cilinder_list do
     for x=-1,1,2 do
     table.insert(nivel,  {
         components = {
-            position = Position.new(Vec3.MakeVec3(map_base_pos.x+(x*cilinder_list[i].x),map_base_pos.y+cilinder_list[i].y,map_base_pos.z+cilinder_list[i].z)),
-            collider_capsule = ColliderCapsule.new(32,40),
+            position = Position.new(Vec3.MakeVec3(collider_offset.x+(x*(collider_scale*cilinder_list[i].x)),collider_offset.y+(collider_scale*cilinder_list[i].y),collider_offset.z+(collider_scale*cilinder_list[i].z))),
+            collider_capsule = ColliderCapsule.new(collider_scale*16, collider_scale*40),
             rigidbody_static = RigidbodyStatic.new(),
             orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
             scale = Scale.new(Vec3.MakeVec3(1,1,1))

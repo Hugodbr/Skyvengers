@@ -16,7 +16,7 @@ namespace sky {
 
 	void set_up_cenital_camera_for_debugging(tasy::engine* eng) {
 		auto ent = eng->create_entity();
-		eng->add_component<tasy::position>(ent, tasy::position{0, 700, 0});
+		eng->add_component<tasy::position>(ent, tasy::position{0, 400, 0});
 		eng->add_component<tasy::orientation>(ent, tasy::make_orientation_default());
 		tasy::camera_descriptor cam{
 			90,
@@ -26,6 +26,12 @@ namespace sky {
 		eng->add_component_bundle_camera(ent,cam);
 		eng->set_as_main_camera(ent);
 		eng->look_towards_direction(ent, tasy::vec3_f32{ 0.02f, -0.98f, 0.02f });
+
+		//auto map = eng->create_entity();
+		//tasy::rendering_entity_descriptor red = tasy::make_rendering_entity_descriptor("assets/3D/map/map.mesh");
+		//eng->add_component_bundle_rendering_entity_aabb(map, red);
+		//auto vec3 = eng->get_AABB_size(map);
+		//tasy::log("MAP ORIGINAL SIZE IS = " + std::to_string(vec3.x()) + ", "+ std::to_string(vec3.y())+", "+ std::to_string(vec3.z()));
 	}
 
 	extern "C" {
@@ -37,7 +43,7 @@ namespace sky {
 			std::cout << std::filesystem::current_path() << std::endl;
 			game_manager::init();
 
-			//set_up_cenital_camera_for_debugging(eng);
+			set_up_cenital_camera_for_debugging(eng);
 
 			//EXAMPLE============================================================================================================================================
 			 //sky::kinematic::init(&engine); //This creates the player
