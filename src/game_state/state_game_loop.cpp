@@ -16,7 +16,7 @@ namespace sky {
 		tasy::engine& engine = tasy::engine::get_engine();
 
 		try {
-			engine.load_level("assets/test.lua");
+			engine.load_level("assets/demo.lua");
 		}
 		catch (const std::exception& e) {
 			tasy::log(std::string("LUA FATAL ERROR: ") + e.what());

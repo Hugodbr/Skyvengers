@@ -36,7 +36,6 @@ nivel[3] = {
         collider_box = ColliderBox.new(Vec3.MakeVec3(1, 1, 1)), --collider size must adjust to aabb
         rendering_entity_descriptor_aabb = RenderingEntityDescriptorAABB.MakeRenderingEntityDescriptorAABB("cube.mesh");
     }
-
 }
 
 
