@@ -16,7 +16,7 @@ namespace sky {
 
 	extern "C" {
 		//ui_manager my_ui;
-		__declspec(dllexport) void init_game() 
+		__declspec(dllexport) bool init_game() 
 		{
 			//tasy::engine& engine = tasy::engine::get_engine();
 
@@ -39,26 +39,29 @@ namespace sky {
 			//my_ui.set_time(0);
 			//END ERASE THIS-----------------------------------------------------------------------------------------------
 			//tasy::debugbreak_fail_message("Portar esto a Lua bonito :)");
+			return true;
 		}
-		__declspec(dllexport) void update_game() {
+		__declspec(dllexport) bool update_game() {
 			tasy::engine& engine = tasy::engine::get_engine();
 			game_manager::get_game_manager().update(engine.get_current_delta_time());
 			
 			//tasy::log("Updating game...");
+			return true;
 		}
 
-		__declspec(dllexport) void fixed_update_game() {
+		__declspec(dllexport) bool fixed_update_game() {
 			tasy::engine& engine = tasy::engine::get_engine();
 			game_manager::get_game_manager().fixed_update(engine.get_fixed_delta_time());
-
+			return true;
 		}
 
-		__declspec(dllexport) void end_game() {
+		__declspec(dllexport) bool end_game() {
 			tasy::engine& engine = tasy::engine::get_engine();
 			(void)engine;
 			game_manager::get_game_manager().exit();
 
 			tasy::log("Goodbye world!");
+			return true;
 		}
 
 	}
