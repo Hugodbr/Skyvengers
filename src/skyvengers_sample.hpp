@@ -156,7 +156,12 @@ namespace sky
                 tasy::log(std::string("ERROR FATAL DE LUA: ") + e.what());
             }
 
-            tasy::unimplemented_fail("Faltan meter los muros en el .lua");
+            int i = 0;
+            for (auto [ent, aabb] : engine.iter<tasy::aabb>()) {
+                std::cout << "found aabb current_count: " << i<<'\n';
+            }
+
+            //tasy::unimplemented_fail("Faltan meter los muros en el .lua");
 
             //tasy::engine::get_engine().load_level("assets/maps/cube_map.lua");
 

@@ -1,28 +1,32 @@
 local nivel = {}
 
 -- CONFIGURACIÓN
-nivel["Configuracion"] = {
-    sky_dome = {
-        textura = "assets/img/SNOPI.jpg",
-        curvatura = 30.0,
-        repeticion = 1.0
-    }
-}
+-- nivel[#nivel+1] = {
+--     sky_dome = {
+--         textura = "assets/img/SNOPI.jpg",
+--         curvatura = 30.0,
+--         repeticion = 1.0
+--     }
+-- }
 
 -- LUZ PRINCIPAL
-nivel["LuzPrincipal"] = {
+table.insert(nivel, 
+{
     components = {
         -- tipo 0 (LT_POINT), color blanco, distancia
         light_descriptor = LightDescriptor.new(Vec3.MakeVec3(1,1,1), 1000, LightTypes.point),
         --light = Light.new(0, Vec3.MakeVec3(1.0, 1.0, 1.0), 1000.0),
-        position = Position.new(Vec3.MakeVec3(0.0, 50.0, 0.0))
+        position = Position.new(Vec3.MakeVec3(0.0, 50.0, 0.0)),
+        orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
+        scale = Scale.new(Vec3.MakeVec3(1.0, 1.0, 1.0)),
+        camera_descriptor = CameraDescriptor.new(90, 0.1, 10000.0),
     }
-}
+})
 
 map_base_pos = Vec3.MakeVec3(-200.0, -10.0, 200.0)
 
 -- SUELO GIGANTE
-nivel["MapModel"] = {
+table.insert(nivel,  {
     components = {
         rendering_entity_descriptor = RenderingEntityDescriptor.MakeRenderingEntityDescriptor("assets/3D/map/map.mesh"),
         -- rendering_entity = RenderingEntity.new("assets/3D/map/map.mesh"),
@@ -33,9 +37,9 @@ nivel["MapModel"] = {
         scale = Scale.new(Vec3.MakeVec3(5.0, 5.0, 5.0)),
         orientation = Orientation.new(Quaternion.MakeQuaternionIdentity())
     }
-}
+})
 
-nivel["muro_centro_cubo"] = {
+table.insert(nivel,  {
     components = {
         position = Position.new(Vec3.MakeVec3(map_base_pos.x,map_base_pos.y,map_base_pos.z-178)),
         collider_box = ColliderBox.new(Vec3.MakeVec3(32,32,68)),
@@ -43,8 +47,8 @@ nivel["muro_centro_cubo"] = {
         orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
         scale = Scale.new(Vec3.MakeVec3(1,1,1))
     }
-}
-nivel["muro_centro_esfera_up"] = {
+})
+table.insert(nivel, {
     components = {
         position = Position.new(Vec3.MakeVec3(map_base_pos.x,map_base_pos.y,map_base_pos.z-116)),
         collider_capsule = ColliderCapsule.new(32,40),
@@ -52,8 +56,8 @@ nivel["muro_centro_esfera_up"] = {
         orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
         scale = Scale.new(Vec3.MakeVec3(1,1,1))
     }
-}
-nivel["muro_centro_esfera_up"] = {
+})
+table.insert(nivel,  {
     components = {
         position = Position.new(Vec3.MakeVec3(map_base_pos.x,map_base_pos.y,map_base_pos.z-224)),
         collider_capsule = ColliderCapsule.new(32,40),
@@ -61,10 +65,10 @@ nivel["muro_centro_esfera_up"] = {
         orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
         scale = Scale.new(Vec3.MakeVec3(1,1,1))
     }
-}
+})
 
 for mult=-1,1,2 do
-    nivel["cuadrado_lateral_"..mult]={
+    table.insert(nivel, {
         components = {
             position = Position.new(Vec3.MakeVec3(map_base_pos.x + (mult*72),map_base_pos.y+17,map_base_pos.z-178)),
             collider_box = ColliderBox.new(Vec3.MakeVec3(16,16,142)),
@@ -72,7 +76,7 @@ for mult=-1,1,2 do
             orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
             scale = Scale.new(Vec3.MakeVec3(1,1,1))
         }
-    }
+    })
 end
 
 local cilinder_list = {
@@ -88,7 +92,7 @@ local cilinder_list = {
 
 for i=1,#cilinder_list do
     for x=-1,1,2 do
-    nivel["cilinder_"..i]={
+    table.insert(nivel,  {
         components = {
             position = Position.new(Vec3.MakeVec3(map_base_pos.x+(x*cilinder_list[i].x),map_base_pos.y+cilinder_list[i].y,map_base_pos.z+cilinder_list[i].z)),
             collider_capsule = ColliderCapsule.new(32,40),
@@ -96,13 +100,17 @@ for i=1,#cilinder_list do
             orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
             scale = Scale.new(Vec3.MakeVec3(1,1,1))
         }
-    }
+    })
     end
 end
 
-nivel["Player"] = {
-    prefab = "assets/prefabs/plane_base.lua"
-}
+-- player
+table.insert(nivel, {        
+    prefab = "assets/prefabs/plane_base.lua",
+    components = {
+        tag_player = TagPlayer.new();  
+    }  
+})
 
 -- Se colocan a izquierda y derecha del player
 local enemy_list = {
@@ -113,9 +121,10 @@ local enemy_list = {
 }
 
 for i=1,#enemy_list do
-    nivel["enemy_"..i]={
-        prefab = "assets/prefabs/plane_base.lua"
-    }
+    table.insert(nivel, {
+        prefab = "assets/prefabs/plane_base.lua",
+        components = {};
+    })
 end
 
 
