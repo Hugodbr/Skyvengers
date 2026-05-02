@@ -17,7 +17,7 @@ return {
         position = Position.new(Vec3.MakeVec3(0, 0, 0)),
         orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
         scale = Scale.new(Vec3.MakeVec3(1, 1, 1)), --size must be , , units
-        rigidbody_kinematic = RigidbodyKinematic.MakeRigidbodyKinematicDefault(),--RigidbodyKinematic.new(1, 1, (5, 5, 5, 0), (5, 5, 5, 0)),
+        rigidbody_kinematic = RigidbodyKinematic.new(0.1, 0.1, 100, 100),
         collider_box = ColliderBox.new(Vec3.MakeVec3(1, 1, 1)), --collider size must adjust to aabb
         rendering_entity_descriptor_aabb = RenderingEntityDescriptorAABB.MakeRenderingEntityDescriptorAABB("assets/3D/planes/planeG.mesh"),
         collider_autofit = ColliderAutofit.new(),
