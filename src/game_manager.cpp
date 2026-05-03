@@ -172,9 +172,9 @@ namespace sky {
 
 	void game_manager::exit_states()
 	{
-		while (!states_to_init.empty()) {
-			states_to_init.front()->exit();
-			states_to_init.pop();
+		while (!states_to_exit.empty()) {
+			states_to_exit.front()->exit();
+			states_to_exit.pop();
 		}
 	}
 
