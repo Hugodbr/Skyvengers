@@ -45,7 +45,8 @@ table.insert(level,
             ),
             PanelAuto.new(true)
         ),
-        button = Button.MakeButton("assets/img/start_idle.png","assets/img/start_hover.png","assets/img/start_pressed.png")
+        button = Button.MakeButton("assets/img/start_idle.png","assets/img/start_hover.png","assets/img/start_pressed.png"),
+        ui_menu_start_button = UIMenuStartButton.new()
     }
 })
 table.insert(level,
@@ -59,7 +60,8 @@ table.insert(level,
             ),
             PanelAuto.new(true)
         ),
-        button = Button.MakeButton("assets/img/exit_idle.png","assets/img/exit_hover.png","assets/img/exit_pressed.png")
+        button = Button.MakeButton("assets/img/exit_idle.png","assets/img/exit_hover.png","assets/img/exit_pressed.png"),
+        ui_menu_exit_button = UIMenuExitButton.new()
     }
 })
 

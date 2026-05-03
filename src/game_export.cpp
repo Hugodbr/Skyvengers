@@ -28,9 +28,6 @@ namespace sky {
 		eng->look_towards_direction(ent, tasy::vec3_f32{ 0.02f, -0.98f, 0.02f });
 	}
 
-	void trying_out_the_menus(tasy::engine* eng) {
-		eng->load_level("assets/ui/main_menu.lua");
-	}
 
 	extern "C" {
 		//ui_manager my_ui;
@@ -41,7 +38,6 @@ namespace sky {
 			std::cout << std::filesystem::current_path() << std::endl;
 			game_manager::init();
 			//set_up_cenital_camera_for_debugging(eng);
-			//trying_out_the_menus(eng);
 			(void)eng;
 
 			//EXAMPLE============================================================================================================================================
