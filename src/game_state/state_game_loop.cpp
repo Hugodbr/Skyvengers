@@ -39,23 +39,6 @@ namespace sky {
 		socorro_sys->init();
 	}
 
-	void state_game_loop::enter()
-	{
-		//Cargar archivo de Lua con el estado de la escena
-		tasy::log("GAME_LOOP");
-
-		init();
-
-		cam_sys = std::make_unique<camera_system>();
-		cam_sys->init();
-		mov_sys = std::make_unique<plane_movement_system>();
-		mov_sys->init();
-		coll_sys = std::make_unique<collision_system>();
-		coll_sys->init();
-		socorro_sys = std::make_unique<move_all_system>();
-		socorro_sys->init();
-	}
-
 	void state_game_loop::update(float delta_time)
 	{
 		//Cosas

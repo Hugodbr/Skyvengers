@@ -19,7 +19,6 @@ namespace sky {
 
 	public:
 		void init() override;
-		void enter() override;
 		void update(float delta_time) override;
 		void fixed_update(float fixed_delta_time) override;
 		void exit() override;

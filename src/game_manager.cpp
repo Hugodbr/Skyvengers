@@ -68,6 +68,8 @@ namespace sky {
 		default:
 			break;
 		}
+		queue_init_state(queued_state);
+		if (current_state != nullptr) queue_exit_state(current_state);
 	}
 
 	void game_manager::queue_init_state(state s)
@@ -91,6 +93,11 @@ namespace sky {
 		}
 	}
 
+	void game_manager::queue_init_state(game_state* s)
+	{
+		states_to_init.push(s);
+	}
+
 	void game_manager::queue_exit_state(state s)
 	{
 		switch (s) {
@@ -110,6 +117,11 @@ namespace sky {
 			states_to_exit.push(current_state);
 			break;
 		}
+	}
+
+	void game_manager::queue_exit_state(game_state* s)
+	{
+		states_to_exit.push(s);
 	}
 
 	void game_manager::queue_restart_state(state s)
@@ -177,14 +189,12 @@ namespace sky {
 		pause = new state_pause();
 		results = new state_results();
 
-		game_loop->init();
-		main_menu->init();
-		pause->init();
-		results->init();
-
 		queue_state(GAME);
-		// queue_state(MENU);
+
+		init_states();
 		update_state();
+		// queue_state(MENU);
+		//update_state();
 	}
 
 	void game_manager::update(float delta_time)
@@ -206,6 +216,7 @@ namespace sky {
 		game_loop->exit();
 		main_menu->exit();
 		pause->exit();
+		results->exit();
 
 		delete game_loop;
 		delete main_menu;

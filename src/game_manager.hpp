@@ -54,6 +54,22 @@ namespace sky {
 		/// Exits the previously queued states.
 		/// </summary>
 		void exit_states();
+
+		/// <summary>
+		/// Queues a specific state to be initialized at the end of the current game loop.
+		/// </summary>
+		/// <param name="state">The state to be queued.</param>
+		void queue_init_state(state);
+
+		void queue_init_state(game_state*);
+
+		/// <summary>
+		/// Queues a specific state to be exited at the end of the current game loop.
+		/// </summary>
+		/// <param name="state">The state to be queued.</param>
+		void queue_exit_state(state);
+
+		void queue_exit_state(game_state*);
 	public:
 		static void init();
 		static void release();
@@ -68,18 +84,6 @@ namespace sky {
 		/// </summary>
 		/// <param name="state">The state to be queued.</param>
 		void queue_state(state);
-
-		/// <summary>
-		/// Queues a specific state to be initialized at the end of the current game loop.
-		/// </summary>
-		/// <param name="state">The state to be queued.</param>
-		void queue_init_state(state);
-
-		/// <summary>
-		/// Queues a specific state to be exited at the end of the current game loop.
-		/// </summary>
-		/// <param name="state">The state to be queued.</param>
-		void queue_exit_state(state);
 
 		/// <summary>
 		/// Queues a specific state to be exited and then initialized at the end of the current game loop.

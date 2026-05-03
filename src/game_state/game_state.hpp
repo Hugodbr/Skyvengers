@@ -6,7 +6,6 @@ namespace sky {
 	protected:
 	public:
 		virtual void init() {};
-		virtual void enter() {};
 		virtual void update(float delta_time) = 0;
 		virtual void fixed_update(float fixed_delta_time) = 0;
 		virtual void exit() {};
