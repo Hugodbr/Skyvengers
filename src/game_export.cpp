@@ -42,8 +42,8 @@ namespace sky {
 
 			std::cout << std::filesystem::current_path() << std::endl;
 			game_manager::init();
-
-			set_up_cenital_camera_for_debugging(eng);
+			//set_up_cenital_camera_for_debugging(eng);
+			(void)eng;
 
 			//EXAMPLE============================================================================================================================================
 			 //sky::kinematic::init(&engine); //This creates the player

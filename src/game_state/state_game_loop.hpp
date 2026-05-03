@@ -4,6 +4,8 @@
 #include "game_state.hpp"
 #include "systems/camera_system.hpp"
 #include "systems/plane_movement_system.hpp"
+#include "systems/collision_system.hpp"
+#include "helper_systems/move_all_system.hpp"
 
 namespace sky {
 
@@ -12,6 +14,8 @@ namespace sky {
 	private:
 		std::unique_ptr<camera_system>         cam_sys;
 		std::unique_ptr<plane_movement_system> mov_sys;
+		std::unique_ptr<collision_system>      coll_sys;
+		std::unique_ptr<move_all_system> socorro_sys;
 
 	public:
 		void init() override;

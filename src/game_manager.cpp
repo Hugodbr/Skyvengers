@@ -35,6 +35,9 @@ namespace sky {
 
 
 		engine.register_component_with_scripting<lap_point_tag>("LapPointTag", "lap_point_tag", std::bind_front(&tasy::engine::emplace_component<lap_point_tag, lap_point_tag>, &engine));
+
+		engine.register_component_with_scripting<helper_tag>("TagHelper", "tag_helper", std::bind_front(&tasy::engine::emplace_component<helper_tag, helper_tag>, &engine));
+
     }
 
     void game_manager::update_state()

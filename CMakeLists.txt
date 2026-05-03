@@ -61,6 +61,8 @@ project(
             src/systems/camera_system.cpp
             src/systems/plane_movement_system.cpp
 
+            src/helper_systems/move_all_system.cpp
+
         PUBLIC
             FILE_SET game_plugin_headers
             TYPE HEADERS
@@ -85,6 +87,8 @@ project(
             src/systems/collision_system.hpp
             src/systems/camera_system.hpp
             src/systems/plane_movement_system.hpp
+
+            src/helper_systems/move_all_system.hpp
     )
     source_group(
         TREE ${CMAKE_CURRENT_SOURCE_DIR}/src

@@ -21,4 +21,5 @@ namespace sky {
 	struct ui_laps_tag {};
 	struct ui_ranking_tag {};
 
+	struct helper_tag{};
 }

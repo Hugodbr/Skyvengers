@@ -33,6 +33,10 @@ namespace sky {
 		cam_sys->init();
 		mov_sys = std::make_unique<plane_movement_system>();
 		mov_sys->init();
+		coll_sys = std::make_unique<collision_system>();
+		coll_sys->init();
+		socorro_sys = std::make_unique<move_all_system>();
+		socorro_sys->init();
 	}
 
 	void state_game_loop::enter()
@@ -46,7 +50,10 @@ namespace sky {
 		cam_sys->init();
 		mov_sys = std::make_unique<plane_movement_system>();
 		mov_sys->init();
-
+		coll_sys = std::make_unique<collision_system>();
+		coll_sys->init();
+		socorro_sys = std::make_unique<move_all_system>();
+		socorro_sys->init();
 	}
 
 	void state_game_loop::update(float delta_time)
@@ -57,18 +64,21 @@ namespace sky {
 		//if (ecstasy.get_key_down(tasy::input::Esc)) {
 		//	manager.queue_init_state(game::MENU);
 		//}
-		tasy::log("GAME_LOOP UPDATE");
+		// tasy::log("GAME_LOOP UPDATE");
 
 		cam_sys->update(delta_time);
 		mov_sys->update(delta_time);
+		coll_sys->update(delta_time);
 	}
 
 	void state_game_loop::fixed_update(float fixed_delta_time)
 	{
-		tasy::log("GAME_LOOP FIXED UPDATE");
+		// tasy::log("GAME_LOOP FIXED UPDATE");
 
 		cam_sys->fixed_update(fixed_delta_time);
 		mov_sys->fixed_update(fixed_delta_time);
+		coll_sys->fixed_update(fixed_delta_time);
+		socorro_sys->fixed_update(fixed_delta_time);
 	}
 
 	void state_game_loop::exit()
