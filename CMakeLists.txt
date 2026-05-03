@@ -60,6 +60,7 @@ project(
             src/systems/collision_system.cpp
             src/systems/camera_system.cpp
             src/systems/plane_movement_system.cpp
+            src/systems/main_menu_system.cpp
 
             src/helper_systems/move_all_system.cpp
 
@@ -87,6 +88,7 @@ project(
             src/systems/collision_system.hpp
             src/systems/camera_system.hpp
             src/systems/plane_movement_system.hpp
+            src/systems/main_menu_system.hpp
 
             src/helper_systems/move_all_system.hpp
     )
