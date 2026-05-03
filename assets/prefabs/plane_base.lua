@@ -16,8 +16,8 @@
 return {
         orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
         scale = Scale.new(Vec3.MakeVec3(1, 1, 1)), --size must be , , units
-        rigidbody_kinematic = RigidbodyKinematic.new(0.1, 0.1, 100, 100),
-        collider_box = ColliderBox.new(Vec3.MakeVec3(1, 1, 1)), --collider size must adjust to aabb
+        rigidbody_dynamic = RigidbodyDynamic.new(1.0, 0.9, 1, 100, 10),
+        collider_sphere = ColliderSphere.new(1), --collider size must adjust to aabb
         rendering_entity_descriptor_aabb = RenderingEntityDescriptorAABB.MakeRenderingEntityDescriptorAABB("assets/3D/planes/planeG.mesh"),
         collider_autofit = ColliderAutofit.new(),
         velocity = Velocity.new(Vec3.MakeVec3Zero(),Vec3.MakeVec3Zero(),Vec3.MakeVec3Zero()),
