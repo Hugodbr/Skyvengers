@@ -38,6 +38,8 @@ namespace sky {
 
 		engine.register_component_with_scripting<helper_tag>("TagHelper", "tag_helper", std::bind_front(&tasy::engine::emplace_component<helper_tag, helper_tag>, &engine));
 
+		engine.register_component_with_scripting<ui_menu_exit_button>("UIMenuExitButton", "ui_menu_exit_button", std::bind_front(&tasy::engine::emplace_component<ui_menu_exit_button, ui_menu_exit_button>, &engine));
+		engine.register_component_with_scripting<ui_menu_start_button>("UIMenuStartButton", "ui_menu_start_button", std::bind_front(&tasy::engine::emplace_component<ui_menu_start_button, ui_menu_start_button>, &engine));
     }
 
     void game_manager::update_state()

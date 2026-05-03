@@ -22,6 +22,9 @@ namespace sky {
 			tasy::log(std::string("LUA FATAL ERROR: ") + e.what());
 		}
 
+		cam_sys = std::make_unique<camera_system>();
+		cam_sys->init();
+
 		auto cam_view = engine.iter<tasy::position&, tasy::camera>();
 		assert(cam_view.begin() != cam_view.end() && "[camera_system::update_third_person_camera] NO CAMERA FOUND.");
 
@@ -29,8 +32,6 @@ namespace sky {
 		assert(player_view.begin() != player_view.end() && "[camera_system::update_third_person_camera] NO PLAYER FOUND.");
 		auto [player, player_pos_cmp, player_ori_cmp, player_tag, aabb] = *player_view.begin();
 
-		cam_sys = std::make_unique<camera_system>();
-		cam_sys->init();
 		mov_sys = std::make_unique<plane_movement_system>();
 		mov_sys->init();
 		coll_sys = std::make_unique<collision_system>();

@@ -30,7 +30,7 @@ table.insert(nivel,
         position = Position.new(Vec3.MakeVec3(0.0, 50.0, 0.0)),
         orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
         scale = Scale.new(Vec3.MakeVec3(1.0, 1.0, 1.0)),
-        camera_descriptor = CameraDescriptor.new(90, 0.1, 10000.0),
+        -- camera_descriptor = CameraDescriptor.new(90, 0.1, 10000.0),
     }
 })
 

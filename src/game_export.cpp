@@ -26,12 +26,10 @@ namespace sky {
 		eng->add_component_bundle_camera(ent,cam);
 		eng->set_as_main_camera(ent);
 		eng->look_towards_direction(ent, tasy::vec3_f32{ 0.02f, -0.98f, 0.02f });
+	}
 
-		//auto map = eng->create_entity();
-		//tasy::rendering_entity_descriptor red = tasy::make_rendering_entity_descriptor("assets/3D/map/map.mesh");
-		//eng->add_component_bundle_rendering_entity_aabb(map, red);
-		//auto vec3 = eng->get_AABB_size(map);
-		//tasy::log("MAP ORIGINAL SIZE IS = " + std::to_string(vec3.x()) + ", "+ std::to_string(vec3.y())+", "+ std::to_string(vec3.z()));
+	void trying_out_the_menus(tasy::engine* eng) {
+		eng->load_level("assets/ui/main_menu.lua");
 	}
 
 	extern "C" {
@@ -43,6 +41,7 @@ namespace sky {
 			std::cout << std::filesystem::current_path() << std::endl;
 			game_manager::init();
 			//set_up_cenital_camera_for_debugging(eng);
+			//trying_out_the_menus(eng);
 			(void)eng;
 
 			//EXAMPLE============================================================================================================================================
@@ -52,7 +51,7 @@ namespace sky {
 			// //sky::kinematic::create_finish_line();
 
 			// //CREATE CAMARA
-			// create_camera(engine);
+			//create_camera(engine);
 
 			//ERASE THIS: MOVE THIS WHEREVER IT SHOULD BE SPAWNED. Everything on UI is erased with the ui_manager--------------------------------------------------------------------------------------------------
 			//my_ui = ui_manager();
@@ -66,6 +65,7 @@ namespace sky {
 		__declspec(dllexport) bool update_game(tasy::engine* eng) {
 			(void)eng;
 			tasy::engine& engine = tasy::engine::get_engine();
+			(void) engine;
 			game_manager::get_game_manager().update(engine.get_current_delta_time());
 			
 			//tasy::log("Updating game...");

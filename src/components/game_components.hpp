@@ -3,7 +3,6 @@
 namespace sky {
 
 	struct player_tag {};
-
 	struct enemy_tag {};
 
 	// Used to set the linear and angular acceleration magnitudes for airplanes (both player and enemy)
@@ -22,4 +21,7 @@ namespace sky {
 	struct ui_ranking_tag {};
 
 	struct helper_tag{};
+
+	struct ui_menu_exit_button {};
+	struct ui_menu_start_button {};
 }
