@@ -29,4 +29,38 @@ table.insert(level,
     }
 })
 
+local button_height = 0.15;
+local button_proportion = 140.0/60.0;
+local buttons_size = Vec2.MakeVec2(button_proportion * button_height, button_height);
+local but_start_y = 0.60;
+local but_separation = 0.1;
+table.insert(level,
+{
+    components = {
+        image_descriptor_rect_panel_bundle = ImageDescriptorRectPanelBundle.MakeImageDescriptorRectPanelBundleVisible(
+            "assets/img/SNOPI.jpg",
+            Rect.MakeRectCentered(
+                Vec2.MakeVec2(0.5,but_start_y),
+                buttons_size
+            ),
+            PanelAuto.new(true)
+        ),
+        button = Button.MakeButton("assets/img/start_idle.png","assets/img/start_hover.png","assets/img/start_pressed.png")
+    }
+})
+table.insert(level,
+{
+    components = {
+        image_descriptor_rect_panel_bundle = ImageDescriptorRectPanelBundle.MakeImageDescriptorRectPanelBundleVisible(
+            "assets/img/SNOPI.jpg",
+            Rect.MakeRectCentered(
+                Vec2.MakeVec2(0.5,but_start_y+but_separation+button_height),
+                buttons_size
+            ),
+            PanelAuto.new(true)
+        ),
+        button = Button.MakeButton("assets/img/exit_idle.png","assets/img/exit_hover.png","assets/img/exit_pressed.png")
+    }
+})
+
 return level
