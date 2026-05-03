@@ -9,6 +9,7 @@ namespace sky
 	void state_main_menu::init()
 	{
 		std::cout << "At MAIN MENU init" << std::endl;
+		tasy::engine::get_engine().load_level("assets/ui/main_menu.lua");
 	}
 
 	void state_main_menu::update(float delta_time)
@@ -21,7 +22,7 @@ namespace sky
 		if (engine.get_key(tasy::input::Key::Space)) {
 			game_manager::get_game_manager().queue_state(state::GAME);
 		}
-	}
+ 	}
 
 	void state_main_menu::fixed_update(float fixed_delta_time)
 	{

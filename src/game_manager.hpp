@@ -40,6 +40,8 @@ namespace sky {
 		state_pause* pause = nullptr;
 		state_results* results = nullptr;
 
+		tasy::entity camera_ent;
+
 		/// <summary>
 		/// Updates the game state to the queued state, if any.
 		/// </summary>
@@ -49,6 +51,8 @@ namespace sky {
 		/// Initializes the previously queued states.
 		/// </summary>
 		void init_states();
+
+		void init_camera();
 
 		/// <summary>
 		/// Exits the previously queued states.

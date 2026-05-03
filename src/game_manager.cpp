@@ -160,6 +160,16 @@ namespace sky {
 		}
 	}
 
+	void game_manager::init_camera()
+	{
+		auto& engine = tasy::engine::get_engine();
+		camera_ent = engine.create_entity();
+		engine.add_component<tasy::position>(camera_ent, tasy::position{ tasy::vec3_f32{0,0,0} });
+		engine.add_component<tasy::orientation>(camera_ent, tasy::make_orientation_default());
+		engine.add_component_bundle_camera(camera_ent, tasy::make_camera_descriptor_default());
+		engine.set_as_main_camera(camera_ent);
+	}
+
 	void game_manager::exit_states()
 	{
 		while (!states_to_init.empty()) {
@@ -174,6 +184,8 @@ namespace sky {
 		_singleton = new game_manager();
 		
 		_singleton->register_components(tasy::engine::get_engine());
+		
+
 
 		_singleton->start();
 	}
@@ -191,7 +203,9 @@ namespace sky {
 		pause = new state_pause();
 		results = new state_results();
 
-		queue_state(GAME);
+		init_camera();
+
+		queue_state(MENU);
 
 		init_states();
 		update_state();
