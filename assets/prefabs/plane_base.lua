@@ -14,7 +14,6 @@
 -- }
 
 return {
-        position = Position.new(Vec3.MakeVec3(0, 0, 0)),
         orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
         scale = Scale.new(Vec3.MakeVec3(1, 1, 1)), --size must be , , units
         rigidbody_kinematic = RigidbodyKinematic.new(0.1, 0.1, 100, 100),
@@ -22,6 +21,6 @@ return {
         rendering_entity_descriptor_aabb = RenderingEntityDescriptorAABB.MakeRenderingEntityDescriptorAABB("assets/3D/planes/planeG.mesh"),
         collider_autofit = ColliderAutofit.new(),
         velocity = Velocity.new(Vec3.MakeVec3Zero(),Vec3.MakeVec3Zero(),Vec3.MakeVec3Zero()),
-        movement_descriptor = MovementDescriptor.new(20,20),
+        movement_descriptor = MovementDescriptor.new(40,40),
         acceleration = Acceleration.new(Vec3.MakeVec3Zero(),Vec3.MakeVec3Zero(),Vec3.MakeVec3Zero());
     }
