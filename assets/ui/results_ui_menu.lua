@@ -120,6 +120,16 @@ end
 acumulated_y = 0
 text_x_pos = text_x_pos - 0.15;
 x_delta = 0.006;
+
+colors = {
+    Vec4.MakeVec4(0.8117647058823529,0.7098039215686275,0.2156862745098039,1),--Gold
+    Vec4.MakeVec4(0.7529411764705882,0.7529411764705882,0.7529411764705882,1),--silver
+    Vec4.MakeVec4(0.80,0.50,0.20,1),--bronze
+}
+for i=4, (n_players),1 do
+    table.insert(colors, Vec4.MakeVec4(1,1,1,1));
+end
+
 for i=0,(n_players-1),1 do
     local j = n_players-i;
     local current_rect_size_delta = min_size+(rect_size_delta*j);
@@ -128,7 +138,7 @@ for i=0,(n_players-1),1 do
     {
         components = {
             uitext_descriptor_rect_panel_bundle = UITextDescriptorRectPanelBundle.MakeUITextDescriptorRectPanelBundle(
-                UITextDescriptor.MakeUITextDescriptor(Vec4.MakeVec4(1,1,1,1), font_size, tostring(1+i)..".","assets/font/PS2P.ttf",true),
+                UITextDescriptor.MakeUITextDescriptor(colors[i+1], font_size, tostring(1+i)..".","assets/font/PS2P.ttf",true),
                 Rect.MakeRectCentered(
                     Vec2.MakeVec2(text_x_pos-(x_delta*i),text_start_y_pos+acumulated_y),
                     Vec2.MakeVec2(
