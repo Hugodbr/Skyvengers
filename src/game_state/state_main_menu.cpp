@@ -10,7 +10,7 @@ namespace sky
 	void state_main_menu::init()
 	{
 		std::cout << "At MAIN MENU init" << std::endl;
-		tasy::engine::get_engine().load_level("assets/ui/main_menu.lua");
+		tasy::engine::get_engine().load_level_n_unload_prior("assets/ui/main_menu.lua");
 	}
 
 	void state_main_menu::update(float delta_time)

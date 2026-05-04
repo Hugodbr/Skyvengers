@@ -19,7 +19,6 @@ namespace sky {
 	class game_manager 
 	{
 	private:
-		
 		static game_manager* _singleton;
 
 		// Component registry

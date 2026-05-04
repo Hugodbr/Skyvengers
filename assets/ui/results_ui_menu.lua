@@ -100,7 +100,7 @@ for i=0,(n_players-1),1 do
     {
         components = {
             uitext_descriptor_rect_panel_bundle = UITextDescriptorRectPanelBundle.MakeUITextDescriptorRectPanelBundle(
-                UITextDescriptor.MakeUITextDescriptor(Vec4.MakeVec4(1,1,1,1), font_size, "Player"..tostring(i),"assets/font/PS2P.ttf",true),
+                UITextDescriptor.MakeUITextDescriptor(Vec4.MakeVec4(1,1,1,1), font_size, "Player"..tostring(1+i),"assets/font/PS2P.ttf",true),
                 Rect.MakeRectCentered(
                     Vec2.MakeVec2(text_x_pos-(x_delta*i),text_start_y_pos+acumulated_y),
                     Vec2.MakeVec2(
@@ -110,7 +110,6 @@ for i=0,(n_players-1),1 do
                 ),
                 PanelAuto.new(true)
             ),
-            tag_ui_ranking = TagUIRanking.new()
         }
     });
     acumulated_y = acumulated_y + ((current_rect_size_delta*text_proportion.y)/2);
@@ -148,7 +147,6 @@ for i=0,(n_players-1),1 do
                 ),
                 PanelAuto.new(true)
             ),
-            tag_ui_ranking = TagUIRanking.new()
         }
     });
     acumulated_y = acumulated_y + ((current_rect_size_delta*text_proportion.y)/2);

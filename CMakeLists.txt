@@ -84,6 +84,7 @@ project(
             src/game_state/state_results.hpp
 
             src/components/game_components.hpp
+            src/components/constants.hpp
 
             src/systems/collision_system.hpp
             src/systems/camera_system.hpp
@@ -119,6 +120,7 @@ project(
             src/game_state/state_results.cpp
 
             src/components/game_components.hpp
+            src/components/constants.hpp
 
             src/systems/collision_system.hpp
             src/systems/collision_system.cpp
