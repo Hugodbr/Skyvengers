@@ -34,8 +34,8 @@ table.insert(level,
 local button_height = 0.08;
 local button_proportion = 140.0/60.0;
 local buttons_size = Vec2.MakeVec2(button_proportion * button_height, button_height);
-local but_start_y = 0.85;
-local but_separation = 0.1;
+local but_start_y = 0.91;
+local but_separation = 0.15;
 -- NO tocar
 local half_button_x_size = buttons_size.x/2;
 but_separation = but_separation/2;
@@ -70,5 +70,78 @@ table.insert(level,
         ui_menu_exit_button = UIMenuExitButton.new()
     }
 })
+
+-- TEXTO POSICIONES AVIONES
+
+--tocar si quereis
+local n_players = 8.0;
+local text_proportion = Vec2.MakeVec2(0.3,0.2);
+local min_size = 0.25;
+local max_size = 1.0;
+local min_text_size = 16;
+local max_text_size = 56;
+local text_start_y_pos = 0.25;
+local separation = 0;
+local text_x_pos = 0.35;
+local x_delta = 0.016;
+
+--no tocar
+local rect_size_delta = (max_size-min_size) / (n_players-1.0);
+local font_size_delta = (max_text_size-min_text_size) / (n_players-1.0);
+
+local acumulated_y = 0.0;
+
+--text boxes for players names
+for i=0,(n_players-1),1 do
+    local j = n_players-i;
+    local current_rect_size_delta = min_size+(rect_size_delta*j);
+    local font_size = math.floor(min_text_size + j * font_size_delta);
+    table.insert(level,
+    {
+        components = {
+            uitext_descriptor_rect_panel_bundle = UITextDescriptorRectPanelBundle.MakeUITextDescriptorRectPanelBundle(
+                UITextDescriptor.MakeUITextDescriptor(Vec4.MakeVec4(1,1,1,1), font_size, "Player"..tostring(i),"assets/font/PS2P.ttf",true),
+                Rect.MakeRectCentered(
+                    Vec2.MakeVec2(text_x_pos-(x_delta*i),text_start_y_pos+acumulated_y),
+                    Vec2.MakeVec2(
+                        text_proportion.x*current_rect_size_delta,
+                        text_proportion.y*current_rect_size_delta
+                    )
+                ),
+                PanelAuto.new(true)
+            ),
+            tag_ui_ranking = TagUIRanking.new()
+        }
+    });
+    acumulated_y = acumulated_y + ((current_rect_size_delta*text_proportion.y)/2);
+end
+
+--only numbers
+acumulated_y = 0
+text_x_pos = text_x_pos - 0.15;
+x_delta = 0.006;
+for i=0,(n_players-1),1 do
+    local j = n_players-i;
+    local current_rect_size_delta = min_size+(rect_size_delta*j);
+    local font_size = math.floor(min_text_size + j * font_size_delta);
+    table.insert(level,
+    {
+        components = {
+            uitext_descriptor_rect_panel_bundle = UITextDescriptorRectPanelBundle.MakeUITextDescriptorRectPanelBundle(
+                UITextDescriptor.MakeUITextDescriptor(Vec4.MakeVec4(1,1,1,1), font_size, tostring(1+i)..".","assets/font/PS2P.ttf",true),
+                Rect.MakeRectCentered(
+                    Vec2.MakeVec2(text_x_pos-(x_delta*i),text_start_y_pos+acumulated_y),
+                    Vec2.MakeVec2(
+                        text_proportion.x*current_rect_size_delta,
+                        text_proportion.y*current_rect_size_delta
+                    )
+                ),
+                PanelAuto.new(true)
+            ),
+            tag_ui_ranking = TagUIRanking.new()
+        }
+    });
+    acumulated_y = acumulated_y + ((current_rect_size_delta*text_proportion.y)/2);
+end
 
 return level
