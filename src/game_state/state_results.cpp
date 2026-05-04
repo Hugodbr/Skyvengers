@@ -2,6 +2,7 @@
 
 #include <tasy_engine.hpp>
 #include <tasy_game_api.hpp>
+#include "../systems/main_menu_system.hpp"
 
 
 #include "../game_manager.hpp"
@@ -9,6 +10,9 @@ namespace sky {
 	void state_results::init()
 	{
 		tasy::log("RESULTS_MENU");
+		auto &eng = tasy::engine::get_engine();
+
+		eng.load_level("assets/ui/results_ui_menu.lua");
 
 		//FIXME
 		//// Camara
@@ -96,6 +100,7 @@ namespace sky {
 	void state_results::update(float delta_time)
 	{
 		(void)delta_time;
+		sky::main_menu_system::update();
 		// FIXME
 		//// Recorremos todos los botones de la pantalla
 		//for (auto [ent, btn, tag] : ecstasy.iter_leading<tasy::button&, menu_tag&>(tasy::ecs::BUTTON_CMP_ID, get_cmp_id(MENU_TAG))) {
