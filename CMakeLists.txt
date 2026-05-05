@@ -56,6 +56,7 @@ project(
             src/game_state/state_main_menu.cpp
             src/game_state/state_pause.cpp
             src/game_state/state_results.cpp
+            src/game_state/level_selection.cpp
 
             src/systems/collision_system.cpp
             src/systems/camera_system.cpp
@@ -82,6 +83,7 @@ project(
             src/game_state/state_main_menu.hpp
             src/game_state/state_pause.hpp
             src/game_state/state_results.hpp
+            src/game_state/level_selection.hpp
 
             src/components/game_components.hpp
             src/components/constants.hpp

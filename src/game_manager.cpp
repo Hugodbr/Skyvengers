@@ -63,6 +63,9 @@ namespace sky {
 		case MENU:
 			queued_state = main_menu;
 			break;
+		case LEVEL_SELECTION:
+			queued_state = level_selection;
+			break;
 		case PAUSE:
 			queued_state = pause;
 			break;
@@ -84,6 +87,9 @@ namespace sky {
 			break;
 		case MENU:
 			states_to_init.push(main_menu);
+			break;
+		case LEVEL_SELECTION:
+			states_to_init.push(level_selection);
 			break;
 		case PAUSE:
 			states_to_init.push(pause);
@@ -110,6 +116,9 @@ namespace sky {
 			break;
 		case MENU:
 			states_to_exit.push(main_menu);
+			break;
+		case LEVEL_SELECTION:
+			states_to_exit.push(level_selection);
 			break;
 		case PAUSE:
 			states_to_exit.push(pause);
@@ -138,6 +147,10 @@ namespace sky {
 		case MENU:
 			states_to_init.push(main_menu);
 			states_to_exit.push(main_menu);
+			break;
+		case LEVEL_SELECTION:
+			states_to_init.push(level_selection);
+			states_to_exit.push(level_selection);
 			break;
 		case PAUSE:
 			states_to_init.push(pause);
@@ -202,6 +215,7 @@ namespace sky {
 		main_menu = new state_main_menu();
 		pause = new state_pause();
 		results = new state_results();
+		level_selection = new state_level_selection();
 
 		init_camera();
 
@@ -249,6 +263,9 @@ namespace sky {
 			break;
 		case MENU:
 			main_menu->set_enabled(enabled);
+			break;
+		case LEVEL_SELECTION:
+			level_selection->set_enabled(enabled);
 			break;
 		case PAUSE:
 			pause->set_enabled(enabled);

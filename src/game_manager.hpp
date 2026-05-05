@@ -6,11 +6,13 @@
 #include "game_state/state_main_menu.hpp"
 #include "game_state/state_pause.hpp"
 #include "game_state/state_results.hpp"
+#include "game_state/level_selection.hpp"
 #include <queue>
 namespace sky {
 	enum state {
 		GAME,
 		MENU,
+		LEVEL_SELECTION,
 		PAUSE,
 		RESULTS,
 		CURRENT_STATE,
@@ -36,6 +38,7 @@ namespace sky {
 
 		state_game_loop* game_loop = nullptr;
 		state_main_menu* main_menu = nullptr;
+		state_level_selection* level_selection= nullptr;
 		state_pause* pause = nullptr;
 		state_results* results = nullptr;
 
