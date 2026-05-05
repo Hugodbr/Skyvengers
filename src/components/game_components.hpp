@@ -24,4 +24,6 @@ namespace sky {
 
 	struct ui_menu_exit_button {};
 	struct ui_menu_start_button {};
+	
+	struct waypoint_tag {};
 }

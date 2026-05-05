@@ -494,6 +494,27 @@ table.insert(nivel, {
     }
 })
 
+local waypoints_pos = {
+    Vec3.MakeVec3(51.955, 58.923, 14.227),--1
+    Vec3.MakeVec3(28.313,102.6,14.227),--2
+    Vec3.MakeVec3(-28.414, 99.243, 14.227),--3
+    Vec3.MakeVec3(-48.524, 70.664, 14.227),--4
+    Vec3.MakeVec3(-48.524, -59.987, 14.227),--5
+    Vec3.MakeVec3(-27.792,-100.45, 14.227),--6
+    Vec3.MakeVec3(19.709, -107.67, 14.227),--7
+    Vec3.MakeVec3(50.385,-82.283, 14.227),--8
+    Vec3.MakeVec3(51.303, -22.191, 14.227)--9
+}
+
+-- WAYPOINTS
+for i=1, #waypoints_pos,1 do
+    table.insert(nivel, {
+        components = {
+            position = Position.new(waypoints_pos[i]),
+            waypoint_tag = WaypointTag.new();
+        }
+    })
+end
 
 
 
