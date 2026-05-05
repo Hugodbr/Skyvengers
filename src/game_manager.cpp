@@ -204,7 +204,7 @@ namespace sky {
 
 		init_camera();
 
-		queue_state(RESULTS);
+		queue_state(MENU);
 
 		init_states();
 		update_state();
