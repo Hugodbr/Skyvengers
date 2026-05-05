@@ -38,6 +38,8 @@ namespace sky {
 		coll_sys->init();
 		socorro_sys = std::make_unique<move_all_system>();
 		socorro_sys->init();
+
+		engine.play_sound(player);
 	}
 
 	void state_game_loop::update(float delta_time)
@@ -50,6 +52,13 @@ namespace sky {
 		//}
 		// tasy::log("GAME_LOOP UPDATE");
 
+		tasy::engine& engine = tasy::engine::get_engine();
+		//auto player_view = engine.iter<tasy::position&, tasy::orientation&, sky::player_tag, tasy::aabb>();
+		//assert(player_view.begin() != player_view.end() && "[camera_system::update_third_person_camera] NO PLAYER FOUND.");
+		//auto [player, player_pos_cmp, player_ori_cmp, player_tag, aabb] = *player_view.begin();
+		//engine.play_sound(player);
+
+		engine.audio_update();
 		cam_sys->update(delta_time);
 		mov_sys->update(delta_time);
 		coll_sys->update(delta_time);

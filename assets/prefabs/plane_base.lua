@@ -23,4 +23,11 @@ return {
         velocity = Velocity.new(Vec3.MakeVec3Zero(),Vec3.MakeVec3Zero(),Vec3.MakeVec3Zero()),
         movement_descriptor = MovementDescriptor.new(40,40),
         acceleration = Acceleration.new(Vec3.MakeVec3Zero(),Vec3.MakeVec3Zero(),Vec3.MakeVec3Zero());
+        speaker_bundle_threedimensional = SpeakerBundleThreeDimensional.MakeSpeakerBundleThreeDimensional(
+            "thruster.mp3",
+            SpeakerFlags.dimensional + SpeakerFlags.loop,
+            20.0,    -- volumen
+            1.0,    -- distancia mínima (volumen máximo)
+            100.0   -- distancia máxima (volumen cero)
+        )
     }
