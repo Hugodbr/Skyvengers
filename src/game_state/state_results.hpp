@@ -8,9 +8,9 @@
 namespace sky {
 class state_results : public game_state {
 private:
-	inline static std::array<std::string, sky::PLAYER_COUNT> player_names_in_podium_order;
+	std::array<std::string,sky::PLAYER_COUNT> player_names_in_podium_order;
 public:
-	static void set_podium(std::array<std::string, sky::PLAYER_COUNT>&& _p_names_in_podium_order);
+	void set_podium(std::array<std::string, sky::PLAYER_COUNT>&& _p_names_in_podium_order);
 	void init() override;
 	void update(float delta_time) override;
 	void fixed_update(float fixed_delta_time) override;
