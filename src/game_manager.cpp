@@ -41,6 +41,7 @@ namespace sky {
 		engine.register_component_with_scripting<ui_menu_exit_button>("UIMenuExitButton", "ui_menu_exit_button", std::bind_front(&tasy::engine::emplace_component<ui_menu_exit_button, ui_menu_exit_button>, &engine));
 		engine.register_component_with_scripting<ui_menu_start_button>("UIMenuStartButton", "ui_menu_start_button", std::bind_front(&tasy::engine::emplace_component<ui_menu_start_button, ui_menu_start_button>, &engine));
 		engine.register_component_with_scripting<waypoint_tag>("WaypointTag", "waypoint_tag", std::bind_front(&tasy::engine::emplace_component<waypoint_tag, waypoint_tag>, &engine));
+		engine.register_component_with_scripting<plane_tag>("PlaneTag", "plane_tag", std::bind_front(&tasy::engine::emplace_component<plane_tag, plane_tag>, &engine));
 	}
 
     void game_manager::update_state()

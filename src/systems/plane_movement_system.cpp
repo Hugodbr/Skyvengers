@@ -22,8 +22,10 @@ namespace sky
         assert(player_view.begin() != player_view.end() && "[plane_movement_system::update_player] NO PLAYER FOUND.");
         auto [player, player_tag] = *player_view.begin();
 
-         engine.update_physics();
-         engine.set_gravity_active_for_dynamic(player, false);
+        engine.update_physics();
+        for (auto [ent, plane] : engine.iter<sky::plane_tag>()) {
+            engine.set_gravity_active_for_dynamic(ent, false);
+        }
 
         (void)engine;
     }
