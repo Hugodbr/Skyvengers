@@ -1,0 +1,11 @@
+# ATRIBUCIONES
+
+Los recursos utilizados en este juego son de creación propia, a menos que se indique lo contrario en este archivo. En este caso, se indicará la fuente del recurso en cuestión.
+
+## Audio
+
+- Efecto de sonido "thruster_Maxx222.mp3" - [Maxx222 via Pixabay](https://pixabay.com/sound-effects/film-special-effects-rocketthrustmaxx-100019/).
+
+## Modelos
+
+- Edificios usados en los mapas - [yusufkomut61 via CGTrader](https://www.cgtrader.com/items/4960874/download-page).
