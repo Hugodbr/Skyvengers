@@ -12,7 +12,7 @@ namespace sky {
     {
         tasy::engine& engine = tasy::engine::get_engine();
 
-        auto help_view = engine.iter<sky::helper_tag, tasy::position>();
+        auto help_view = engine.iter_leading<sky::helper_tag, tasy::position>();
         assert(help_view.begin() != help_view.end() && "[help_view] NO HELPER FOUND.");
         auto [saveme, h_cmp, pos_cmp] = *help_view.begin();
 

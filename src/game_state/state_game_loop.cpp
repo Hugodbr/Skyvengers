@@ -25,12 +25,12 @@ namespace sky {
 		cam_sys = std::make_unique<camera_system>();
 		cam_sys->init();
 
-		auto cam_view = engine.iter<tasy::position&, tasy::camera>();
+		auto cam_view = engine.iter_leading< tasy::camera, tasy::position&>();
 		assert(cam_view.begin() != cam_view.end() && "[camera_system::update_third_person_camera] NO CAMERA FOUND.");
 
-		auto player_view = engine.iter<tasy::position&, tasy::orientation&, sky::player_tag, tasy::aabb>();
+		auto player_view = engine.iter_leading<sky::player_tag, tasy::position&, tasy::orientation&, tasy::aabb>();
 		assert(player_view.begin() != player_view.end() && "[camera_system::update_third_person_camera] NO PLAYER FOUND.");
-		auto [player, player_pos_cmp, player_ori_cmp, player_tag, aabb] = *player_view.begin();
+		auto [player, player_tag, player_pos_cmp, player_ori_cmp, aabb] = *player_view.begin();
 
 		mov_sys = std::make_unique<plane_movement_system>();
 		mov_sys->init();

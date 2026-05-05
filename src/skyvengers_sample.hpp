@@ -157,7 +157,7 @@ namespace sky
             }
 
             int i = 0;
-            for (auto [ent, aabb] : engine.iter<tasy::aabb>()) {
+            for (auto [ent, aabb] : engine.iter_leading<tasy::aabb>()) {
                 std::cout << "found aabb current_count: " << i<<'\n';
             }
 
