@@ -4,7 +4,7 @@ Los recursos utilizados en este juego son de creación propia, a menos que se in
 
 ## Audio
 
-- Efecto de sonido "thruster_Maxx222.mp3" - [Maxx222 via Pixabay](https://pixabay.com/sound-effects/film-special-effects-rocketthrustmaxx-100019/).
+- Efecto de sonido "thruster.mp3" - [Maxx222 via Pixabay](https://pixabay.com/sound-effects/film-special-effects-rocketthrustmaxx-100019/).
 
 ## Modelos
 
