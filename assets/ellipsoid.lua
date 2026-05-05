@@ -632,6 +632,7 @@ table.insert(nivel, {
     }  
 })
 
+-- x is Left-Right, z is forward backward
 local enemy_offsets = {
     Vec3.MakeVec3(0,0,-2),
     Vec3.MakeVec3(0,0,2),

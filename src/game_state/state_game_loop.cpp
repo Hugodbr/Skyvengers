@@ -16,7 +16,7 @@ namespace sky {
 		tasy::engine& engine = tasy::engine::get_engine();
 
 		try {
-			engine.load_level_n_unload_prior("assets/demo.lua");
+			engine.load_level_n_unload_prior(level_name);
 		}
 		catch (const std::exception& e) {
 			tasy::log(std::string("LUA FATAL ERROR: ") + e.what());
@@ -82,6 +82,16 @@ namespace sky {
 	void state_game_loop::set_enabled(bool enabled)
 	{
 		(void)enabled;
+	}
+	void state_game_loop::set_level(level l){
+		switch (l) {
+		case level::ellipsoid:
+			level_name = "assets/ellipsoid.lua";
+			break;
+		case level::complex:
+			level_name = "assets/complex.lua";
+			break;
+		}
 	}
 }
 

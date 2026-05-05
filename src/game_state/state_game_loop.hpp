@@ -12,6 +12,7 @@ namespace sky {
 	class state_game_loop : public game_state {
 
 	private:
+		inline static std::string level_name;
 		std::unique_ptr<camera_system>         cam_sys;
 		std::unique_ptr<plane_movement_system> mov_sys;
 		std::unique_ptr<collision_system>      coll_sys;
@@ -23,6 +24,11 @@ namespace sky {
 		void fixed_update(float fixed_delta_time) override;
 		void exit() override;
 		void set_enabled(bool enabled) override;
+		enum level {
+			ellipsoid,
+			complex
+		};
+		static void set_level(level m);
 	};
 }
 

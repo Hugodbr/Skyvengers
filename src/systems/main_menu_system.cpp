@@ -11,6 +11,7 @@ void sky::main_menu_system::update()
 	buts = 0;
 	for (auto [ent, tag, but] : eng.iter_leading<ui_menu_start_button, tasy::button>()) {
 		if ((but.state & tasy::button::Clicked) != 0) {
+			state_game_loop::set_level(state_game_loop::level::ellipsoid);
 			game_manager::get_game_manager().queue_state(state::GAME);
 		}
 		++buts;
