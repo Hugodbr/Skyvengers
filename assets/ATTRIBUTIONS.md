@@ -8,4 +8,4 @@ Los recursos utilizados en este juego son de creación propia, a menos que se in
 
 ## Modelos
 
-- Edificios usados en los mapas - [yusufkomut61 via cgtrader](https://www.cgtrader.com/items/4960874/download-page).
+- Edificios usados en los mapas - [yusufkomut61 via CGTrader](https://www.cgtrader.com/items/4960874/download-page).
