@@ -1,4 +1,39 @@
-local level = {};
+local nivel = {};
+
+-- LUZ PRINCIPAL
+table.insert(nivel, 
+{
+    components = {
+        -- tipo 0 (LT_POINT), color blanco, distancia
+        light_descriptor = LightDescriptor.new(Vec3.MakeVec3(1,1,1), 1000, LightTypes.point),
+        --light = Light.new(0, Vec3.MakeVec3(1.0, 1.0, 1.0), 1000.0),
+        position = Position.new(Vec3.MakeVec3(0.0, 50.0, 0.0)),
+        orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
+        scale = Scale.new(Vec3.MakeVec3(1.0, 1.0, 1.0)),
+        -- camera_descriptor = CameraDescriptor.new(90, 0.1, 10000.0),
+    }
+})
+-- SUELO GIGANTE
+table.insert(nivel,  {
+    components = {
+        rendering_entity_descriptor = RenderingEntityDescriptor.MakeRenderingEntityDescriptor("assets/3D/map2/map2.mesh"),
+        position = Position.new(Vec3.MakeVec3(0, 0, 0)),
+        orientation = Orientation.new(Quaternion.MakeQuaternionIdentity())
+    }
+})
+
+-- HELPER
+table.insert(nivel, {
+    components = {
+        tag_helper = TagHelper.new(); 
+        position = Position.new(Vec3.MakeVec3(-43.8764, 8.5170, -19.7781)),
+        orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
+        scale = Scale.new(Vec3.MakeVec3(1,1,1)),
+        rigidbody_static = RigidbodyStatic.new(),
+        collider_capsule = ColliderCapsule.new(1.6992, 17.4508)
+    }
+})
+-- WILL EXPLODE OTHERWISE
 
 local waypoints_pos = {
     Vec3.MakeVec3(48.973, 14.501,56.94),--1
@@ -34,5 +69,35 @@ for i=1, #waypoints_pos,1 do
     })
 end
 
+local starting_position = {
+    Vec3.MakeVec3(89.307, 9.4551, 54.508),
+    Vec3.MakeVec3(93.962, 9.4551, 64.993),
+    Vec3.MakeVec3(99.042, 9.4551, 54.508),
+    Vec3.MakeVec3(102.7,  9.4551, 64.993),
+    Vec3.MakeVec3(107.94, 9.4551, 54.508),
+    Vec3.MakeVec3(112.6,  9.4551, 64.993)
+}
 
-return level;
+--index 1..n
+local player_starting_pos_idx = 6;
+-- player
+table.insert(nivel, {        
+    prefab = "assets/prefabs/plane_base.lua",
+    components = {
+        position = Position.new(starting_position[player_starting_pos_idx]),
+        tag_player = TagPlayer.new();  
+    }  
+})
+--enemies
+for i=1,#starting_position,1 do
+    if i==player_starting_pos_idx then i=i+1 end;--skip player pos
+    if i > #starting_position then break end;
+    table.insert(nivel, {        
+        prefab = "assets/prefabs/plane_base.lua",
+        components = {
+            position = Position.new(starting_position[i]),
+        }  
+    })
+end
+
+return nivel;

@@ -38,20 +38,8 @@ table.insert(nivel,
 table.insert(nivel,  {
     components = {
         rendering_entity_descriptor = RenderingEntityDescriptor.MakeRenderingEntityDescriptor("assets/3D/map/map.mesh"),
-        -- rendering_entity_descriptor_aabb = RenderingEntityDescriptorAABB.MakeRenderingEntityDescriptorAABB("assets/3D/map/map.mesh"),
-        -- rendering_entity = RenderingEntity.new("assets/3D/map/map.mesh"),
-        -- rigidbody_kinematic = RigidbodyKinematic.new(0.1, 0.1, 100, 100),
-        -- collider_box = ColliderBox.new(Vec3.MakeVec3(1, 1, 1)), --collider size must adjust to aabb
-        -- collider_autofit = ColliderAutofit.new(),
-        -- velocity = Velocity.new(Vec3.MakeVec3Zero(),Vec3.MakeVec3Zero(),Vec3.MakeVec3Zero()),
-        -- acceleration = Acceleration.new(Vec3.MakeVec3Zero(),Vec3.MakeVec3Zero(),Vec3.MakeVec3Zero()),
-        -- LO BAJAMOS A Y = -2.0 PARA NO ESTAR DENTRO DE ÉL
-        -- position = map_base_pos, 
         position = Position.new(Vec3.MakeVec3(0, 0, 0)),
         orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
-        
-        -- scale = Scale.new(Vec3.MakeVec3(map_scale, map_scale, map_scale)),
-        orientation = Orientation.new(Quaternion.MakeQuaternionIdentity())
     }
 })
 
