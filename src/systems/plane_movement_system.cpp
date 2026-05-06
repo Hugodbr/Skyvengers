@@ -38,6 +38,7 @@ namespace sky
     void plane_movement_system::fixed_update(float fixed_delta_time)
     {
         update_player(fixed_delta_time);
+        update_enemy_ai(fixed_delta_time);
     }
 
     void plane_movement_system::update_player(float fixed_delta_time)
@@ -119,75 +120,85 @@ namespace sky
 
     }
 
+
+    //WAY POINTS FOR AI 
+    std::vector<tasy::vec3_f32> way_points;
+    float trigger_radius = 10.0f;
+
     void plane_movement_system::update_enemy_ai(float fixed_delta_time)
     {
         tasy::engine& engine = tasy::engine::get_engine();
 
         for (auto [enemy, movement, pos, ori, acc] : engine.iter_leading<sky::movement_descriptor, tasy::position, tasy::orientation, tasy::acceleration&>()) {
 
-            //if (lap_points.empty()) return;
+            auto& race = engine.find_component<race_progress>(enemy);
 
-            //// --- PARAMETROS ---
-            //////float dt = delta_time (usamos??)
-            ////float rotSpeed = rot_speed_kin_vel; // velocidad de giro
-            ////float moveSpeed = speed_kin;        // velocidad hacia delante
-            //float maxTurnRate = 2.0f;           // limite de giro 
-            //float lookAheadDist = 5.0f;         // suavizado giro
+            if (way_points.empty()) return;
 
-            //// --- TARGET ---
-            //tasy::vec3_f32 target = lap_points[current_point];
-            //tasy::vec3_f32 toTarget = target - pos.pos;
+            // --- PARAMETROS ---
+            float maxTurnForce = movement.angular_acc;  // limite de giro 
+            float lookAheadDist = 5.0f;                 // suavizado giro
 
-            //float dist = toTarget.norm();
+            // --- TARGET ---
+            tasy::vec3_f32 target = way_points[race.current_point];
+            tasy::vec3_f32 toTarget = target - pos.pos;
 
-            //// Cambio de lap_points
-            //if (dist < trigger_radius)
-            //{
-            //    current_point = (current_point + 1) % lap_points.size();
-            //}
+            float dist = toTarget.norm();
 
-            //// --- LOOK AHEAD un poco delante del punto real, como si predijese lo que hay despues ---
-            //tasy::vec3_f32 desiredDir = toTarget.normalized();
-            //tasy::vec3_f32 futureTarget = target + desiredDir * lookAheadDist;
-            //tasy::vec3_f32 finalDir = (futureTarget - pos.pos).normalized();
+            // Cambio de waypoint
+            if (dist < trigger_radius)
+            {
+                race.current_point = (race.current_point + 1) % way_points.size();
+            }
 
-            //// --- FORWARD ACTUAL ---
-            //tasy::vec3_f32 forward = tasy::forward_world_Z<float>(tasy::versor_f32::from(ori.ori));
+            // --- LOOK AHEAD un poco delante del punto real, como si predijese lo que hay despues ---
+            tasy::vec3_f32 desiredDir = toTarget.normalized();
+            tasy::vec3_f32 futureTarget = target + desiredDir * lookAheadDist;
+            tasy::vec3_f32 finalDir = (futureTarget - pos.pos).normalized();
 
-            //// --- STEERING ---
-            //tasy::vec3_f32 steering = finalDir - forward;
+            // --- EJES ---
+            tasy::versor_f32 q = tasy::versor_f32::from(ori.ori);
 
-            //// Limitar magnitud del giro
-            //if (steering.norm() > maxTurnRate)
-            //{
-            //    steering = steering.normalized() * maxTurnRate;
-            //}
+            tasy::vec3_f32 forward = tasy::forward_world_Z<float>(q);
+            tasy::vec3_f32 right   = tasy::right_world_X<float>(q);
+            tasy::vec3_f32 up      = tasy::up_world_Y<float>(q);
 
-            //// --- NUEVA DIRECCION SUAVIZADA ---
-            //tasy::vec3_f32 newForward = forward + steering * movement.angular_acc;
-            //newForward = newForward.normalized();
+            // --- STEERING ---
+            tasy::vec3_f32 steering = finalDir - forward;
 
-            //// --- ACTUALIZAR ROTACION ---
-            //tasy::versor_f32 newOri = tasy::versor_look_z_up_lh(newForward, { 0,1,0 });
-            //ori.ori = newOri.into();
+            // Limitar magnitud del giro
+            if (steering.norm() > 0.0001f)
+            {
+                steering = steering.normalized();
+            }
 
-            //// Esto se encarga físicas:
-            ////// --- MOVIMIENTO HACIA DELANTE ---
-            ////pos.pos += newForward * moveSpeed * deltaTime;
+            // --- TORQUE ---
+            // EJE sobre el que giramos
+            tasy::vec3_f32 turnAxis = forward.cross(finalDir);
 
+            if (turnAxis.norm() > 0.0001f)
+            {
+                turnAxis = turnAxis.normalized();
 
-            ////El giro roto de antes
-            ////FIXME!
-            ////Giro suave
-            //tasy::vec3_f32 newForward = forward + (desiredDir - forward) * movement.angular_acc;
-            //newForward.normalized();
+                engine.add_torque(enemy, turnAxis * maxTurnForce, tasy::ACCELERATION);
+            }
 
-            ////Rotacion No se si esta bien.. no me entero con los nombres de los quat
-            //tasy::versor_f32 newOri = tasy::versor_look_z_up_lh(newForward, tasy::vec3_f32{ 0,1,0 });
-            //ori.ori = newOri.into();
+            // --- INCLINACION ---
+            float inclination = forward.cross(finalDir).y();
 
-            ////Avanza
-            //acc.linear += -newForward * movement.linear_acc;
+            engine.add_torque(
+                enemy,
+                -forward * inclination * movement.angular_acc * 0.5f,
+                tasy::ACCELERATION
+            );
+             
+            // --- MOVIMIENTO HACIA DELANTE ---
+            engine.add_force(
+                enemy,
+                forward * movement.linear_acc,
+                tasy::FORCE
+            );
+
         }
 
         (void)fixed_delta_time;
