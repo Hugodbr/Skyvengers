@@ -58,11 +58,12 @@ namespace sky
     void lap_system::fixed_update(float fixed_delta_time)
     {
         update_ranking();
+        (void)fixed_delta_time;
     }
 
     float lap_system::calculate_progress(int current_point, int lap, tasy::vec3_f32 position)
     {
-        int numPoints = way_points.size();
+        size_t numPoints = way_points.size();
         if (numPoints == 0) return 0.0f;
 
         // way_points actual y siguiente
@@ -72,7 +73,7 @@ namespace sky
         // Segmento del circuito
         tasy::vec3_f32 segment = wpB - wpA;
         float segment_length = segment.dot(segment);
-        if (segment_length < 0.0001f) return lap * numPoints + current_point;
+        if (segment_length < 0.0001f) return static_cast<float>(lap * numPoints + current_point);
 
         tasy::vec3_f32 toPlayer = position - wpA;
 
@@ -106,6 +107,7 @@ namespace sky
             );
 
             racers.push_back({ e, race.progress });
+            (void)progress;
         }
 
         // Ordenar (mayor progreso = primero)
