@@ -1,6 +1,6 @@
 #pragma once
 #include <hamilton/tasy_vec.hpp>
-
+#include <vector>
 
 namespace sky {
 
@@ -9,6 +9,8 @@ namespace sky {
         private:
             float calculate_progress(int current_point, int lap, tasy::vec3_f32 position);
             void update_ranking();
+            //Vector de waypoints
+            std::vector<tasy::vec3_f32> way_points;
 
         public:
             lap_system() = default;

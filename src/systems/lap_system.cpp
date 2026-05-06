@@ -14,9 +14,6 @@
 
 namespace sky 
 {
-    //Vector de waypoints
-    std::vector<tasy::vec3_f32> way_points;
-
     struct race_data
     {
         tasy::entity e;
