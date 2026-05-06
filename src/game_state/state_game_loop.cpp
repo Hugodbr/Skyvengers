@@ -28,9 +28,9 @@ namespace sky {
 		auto cam_view = engine.iter_leading< tasy::camera, tasy::position&>();
 		assert(cam_view.begin() != cam_view.end() && "[camera_system::update_third_person_camera] NO CAMERA FOUND.");
 
-		auto player_view = engine.iter_leading<sky::player_tag, tasy::position&, tasy::orientation&, tasy::aabb>();
-		assert(player_view.begin() != player_view.end() && "[camera_system::update_third_person_camera] NO PLAYER FOUND.");
-		auto [player, player_tag, player_pos_cmp, player_ori_cmp, aabb] = *player_view.begin();
+		//auto player_view = engine.iter_leading<sky::player_tag, tasy::position&, tasy::orientation&, tasy::aabb>();
+		//assert(player_view.begin() != player_view.end() && "[camera_system::update_third_person_camera] NO PLAYER FOUND.");
+		//auto [player, player_tag, player_pos_cmp, player_ori_cmp, aabb] = *player_view.begin();
 
 		mov_sys = std::make_unique<plane_movement_system>();
 		mov_sys->init();
@@ -39,7 +39,10 @@ namespace sky {
 		socorro_sys = std::make_unique<move_all_system>();
 		socorro_sys->init();
 
-		engine.play_sound(player);
+		//engine.play_sound(player);
+		for (auto [ent, plane_tag] : engine.iter_leading<sky::plane_tag>()) {
+			engine.play_sound(ent);
+		}
 	}
 
 	void state_game_loop::update(float delta_time)
