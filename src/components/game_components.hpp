@@ -9,6 +9,9 @@ namespace sky {
 	struct movement_descriptor {
 		float linear_acc;
 		float angular_acc;
+		float linear_vel;
+		float angular_vel;
+		float bounce_vel;
 	};
 
 	//Used to know the progress of each plane
