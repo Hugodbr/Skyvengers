@@ -62,61 +62,69 @@ namespace sky
         // forward projection into world z
         tasy::vec3_f32 proj_fz = forward.dot(tasy::FORWARD) * tasy::FORWARD;
 
-        //std::cout << "maaaaaaaaag= " << (proj_fx + proj_fz).norm() << std::endl;
+        // up projection into world y
+        tasy::vec3_f32 proj_uy = up.dot(tasy::UP) * tasy::UP;
 
-
-
-        if (engine.get_key(tasy::input::Key::W)) {
-            //player_acc_cmp.linear.y() = player_mov_decr.linear_acc;
-
-             player_vel_cmp.angular_body.x() = -player_mov_decr.angular_vel;
-        }
-        if (engine.get_key(tasy::input::Key::S)) {
-            //player_acc_cmp.linear.y() = -player_mov_decr.linear_acc;
-             player_vel_cmp.angular_body.x() = player_mov_decr.angular_vel;
+        if ((proj_fx + proj_fz).norm() > 0.8f) {
+            if (engine.get_key(tasy::input::Key::W)) {
+                 player_vel_cmp.angular_body.x() = -player_mov_decr.angular_vel;
+            }
+            if (engine.get_key(tasy::input::Key::S)) {
+                 player_vel_cmp.angular_body.x() = player_mov_decr.angular_vel;
+            }
         }
 
-        //std::cout << up.dot({ 1.0f, 0.0f, 0.0f }) << std::endl;
+
         if (engine.get_key(tasy::input::Key::A)) {
-            player_acc_cmp.angular_world.y() = +player_mov_decr.angular_acc;
-            //if (up.dot({ 1.0f, 0.0f, 0.0f }) > 0.5f)
-            //    player_acc_cmp.angular_body.z() = -player_mov_decr.angular_acc;
+            player_acc_cmp.angular_world.y() = +player_mov_decr.angular_acc * 2.0f;
+
+            if (proj_uy.y() > 0.2f) {
+                std::cout << "projy= " << proj_uy.y() << std::endl;
+
+                player_vel_cmp.angular_body.z() = -player_mov_decr.angular_vel * 2.0f;
+            }
             //else {
-            //    player_acc_cmp.angular_body.z() = 0;
-            //    player_vel_cmp.angular_body.z() = 0;
+            //    player_vel_cmp.angular_body.z() = 0.0f;
             //}
+            
         }
+        else {
+            if (proj_uy.y() < 0.95f && forward.cross(up).y() > 0.0f) {
+                player_acc_cmp.angular_body.z() += player_mov_decr.angular_acc * 8.0f;
+            }
+        }
+
         if (engine.get_key(tasy::input::Key::D)) {
-            player_acc_cmp.angular_world.y() = -player_mov_decr.angular_acc;
-            //if (up.dot({ 1.0f, 0.0f, 0.0f }) > - 0.5f)
-            //    player_acc_cmp.angular_body.z() = player_mov_decr.angular_acc;
+            player_acc_cmp.angular_world.y() = -player_mov_decr.angular_acc * 2.0f;
+
+            if (proj_uy.y() > 0.2f)
+                player_vel_cmp.angular_body.z() = +player_mov_decr.angular_vel * 2.0f;
             //else {
-            //    player_acc_cmp.angular_body.z() = 0;
-            //    player_vel_cmp.angular_body.z() = 0;
+            //    player_vel_cmp.angular_body.z() = 0.0f;
             //}
-
+            
         }
-         if (engine.get_key(tasy::input::Key::Space)) {
-             player_acc_cmp.linear += forward * player_mov_decr.linear_acc;
-         }
+        else {
+            if (proj_uy.y() < 0.95f && forward.cross(up).y() < 0.0f) {
+                player_acc_cmp.angular_body.z() -= player_mov_decr.angular_acc * 8.0f;
+            }
+        }
 
-        // if (engine.get_key(tasy::input::Left)) {
-        //     player_vel_cmp.angular_world.y() = +player_mov_decr.angular_vel;
-        // }
-        // if (engine.get_key(tasy::input::Right)) {
-        //     player_vel_cmp.angular_world.y() = -player_mov_decr.angular_vel;
-        // }
+        if (engine.get_key(tasy::input::Key::Space)) {
+            player_acc_cmp.linear += forward * player_mov_decr.linear_acc;
+        }
 
-        std::cout << "vel= " << player_vel_cmp.linear.norm() << std::endl;
-        //player_acc_cmp.linear += forward * player_mov_decr.linear_acc;
 
-        //if ((proj_fx + proj_fz).norm() < 0.6f) {
-        //    player_vel_cmp.angular_body.x() = 0.0f;
-        //    if(proj_fy.norm() > 0.0f)
-        //        player_acc_cmp.angular_body.x() = -player_mov_decr.angular_acc * (proj_fx + proj_fz).norm()/0.6f;
-        //    else if (proj_fy.norm() < 0.0f)
-        //        player_acc_cmp.angular_body.x() = +player_mov_decr.angular_acc * (proj_fx + proj_fz).norm() / 0.6f;
-        //}
+
+        if ((proj_fx + proj_fz).norm() < 0.99f) {
+            if (proj_fy.y() > 0.0f) {
+                player_acc_cmp.angular_body.x() = player_mov_decr.angular_acc * 2.0f;
+
+            }
+            else if (proj_fy.y() < 0.0f) {
+                player_acc_cmp.angular_body.x() = -player_mov_decr.angular_acc * 2.0f;
+            }
+        }
 
     }
 
