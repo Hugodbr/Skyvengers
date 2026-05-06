@@ -18,7 +18,8 @@ table.insert(nivel,  {
     components = {
         rendering_entity_descriptor = RenderingEntityDescriptor.MakeRenderingEntityDescriptor("assets/3D/map2/map2.mesh"),
         position = Position.new(Vec3.MakeVec3(0, 0, 0)),
-        orientation = Orientation.new(Quaternion.MakeQuaternionIdentity())
+        orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
+        scale = Scale.new(Vec3.MakeVec3(10.0, 10.0, 10.0)),
     }
 })
 
