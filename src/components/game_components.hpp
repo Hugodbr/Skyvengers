@@ -22,6 +22,11 @@ namespace sky {
 		int rank;
 		float progress;
 	};
+	constexpr race_progress make_race_progress_default() {
+		return race_progress{
+			0,0,0,0.0f
+		};
+	}
 
 	struct menu_tag {};
 	struct game_tag {};

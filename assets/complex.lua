@@ -65,7 +65,7 @@ for i=1, #waypoints_pos,1 do
     table.insert(nivel, {
         components = {
             position = Position.new(waypoints_pos[i]),
-            waypoint_tag = WaypointTag.new();
+            waypoint_tag = WaypointTag.new(i);
         }
     })
 end
