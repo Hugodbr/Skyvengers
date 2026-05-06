@@ -11,7 +11,14 @@ namespace sky {
 		float angular_acc;
 	};
 
-	struct lap_point_tag {};
+	//Used to know the progress of each plane
+	struct race_progress
+	{
+		int current_point;
+		int lap;
+		int rank;
+		float progress;
+	};
 
 	struct menu_tag {};
 	struct game_tag {};
@@ -25,6 +32,9 @@ namespace sky {
 	struct ui_menu_exit_button {};
 	struct ui_menu_start_button {};
 	
-	struct waypoint_tag {};
+	struct waypoint_tag 
+	{
+		int index;
+	};
 	struct plane_tag {};
 }

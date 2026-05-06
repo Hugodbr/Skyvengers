@@ -30,5 +30,6 @@ return {
             1.0,    -- distancia mínima (volumen máximo)
             100.0   -- distancia máxima (volumen cero)
         ),
+        race_progress = RaceProgress.new();
         plane_tag = PlaneTag.new();
     }
