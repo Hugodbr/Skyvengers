@@ -25,9 +25,12 @@ namespace sky {
 
 		engine.register_component_with_scripting<movement_descriptor>("MovementDescriptor", "movement_descriptor",
 			std::bind_front(&tasy::engine::emplace_component<movement_descriptor, movement_descriptor>, &engine),
-			sol::constructors<movement_descriptor(float linear_acc, float angular_acc)>(),
+			sol::constructors<movement_descriptor(float linear_acc, float angular_acc, float linear_vel, float angular_vel, float bounce_vel)>(),
 			"linear_acc", &movement_descriptor::linear_acc,
-			"angular_acc", &movement_descriptor::angular_acc
+			"angular_acc", &movement_descriptor::angular_acc,
+			"linear_vel", &movement_descriptor::linear_vel,
+			"angular_vel", &movement_descriptor::angular_vel,
+			"bounce_vel", &movement_descriptor::bounce_vel
 		);
 
 		engine.register_component_with_scripting<menu_tag>("MenuTag", "menu_tag", std::bind_front(&tasy::engine::emplace_component<menu_tag, menu_tag>, &engine));

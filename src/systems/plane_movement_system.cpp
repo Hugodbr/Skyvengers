@@ -46,45 +46,76 @@ namespace sky
 
         tasy::engine& engine = tasy::engine::get_engine();
 
-        auto player_view = engine.iter<tasy::acceleration&, tasy::orientation, sky::movement_descriptor, sky::player_tag, tasy::rigidbody_dynamic, tasy::velocity>();
+        auto player_view = engine.iter<tasy::acceleration&, tasy::velocity&, tasy::orientation, sky::movement_descriptor, sky::player_tag>();
         assert(player_view.begin() != player_view.end() && "[plane_movement_system::update_player] NO PLAYER FOUND.");
-        auto [player, player_acc_cmp, player_ori_cmp, player_mov_decr, player_tag, rb_cmp, vel_cmp] = *player_view.begin();
-        
+        auto [player, player_acc_cmp, player_vel_cmp, player_ori_cmp, player_mov_decr, player_tag] = *player_view.begin();
+
+        tasy::vec3_f32 forward = tasy::forward_world_Z<float>(tasy::versor_f32::from(player_ori_cmp.ori));
         tasy::vec3_f32 right = tasy::right_world_X<float>(tasy::versor_f32::from(player_ori_cmp.ori));
         tasy::vec3_f32 up = tasy::up_world_Y<float>(tasy::versor_f32::from(player_ori_cmp.ori));
-        tasy::vec3_f32 forward = tasy::forward_world_Z<float>(tasy::versor_f32::from(player_ori_cmp.ori));
 
-        //tasy::vec3_f32 dir = (forward + up * (1 - (tasy::vec3_f32{0.0, 1.0f, 0.0f}.dot(up)))).normalized();
-        //std::cout << "dot = " << dir << std::endl;
-        //tasy::vec3_f32 dir = (forward + up * (1 - (tasy::vec3_f32{0.0, 0.0f, 1.0f}.dot(forward)))).normalized();
-        float a = (1.0f - std::abs(tasy::vec3_f32{1.0, 0.0f, 0.0f}.dot(right.normalized())));
-        //float a = ((tasy::vec3_f32{1.0, 0.0f, 0.0f}.dot(right.normalized())));
-        // std::cout << "a = " << a << std::endl;
-        float aux = (1.0f - std::abs(tasy::vec3_f32{ 0.0, 1.0f, 0.0f }.dot(up)));
-        // std::cout << "aux = " << aux << std::endl;
-        // std::cout << "----------------------------------------- " << std::endl;
+        // forward projection into world x
+        tasy::vec3_f32 proj_fx = forward.dot(tasy::RIGHT) * tasy::RIGHT;
+        // forward projection into world y
+        tasy::vec3_f32 proj_fy = forward.dot(tasy::UP) * tasy::UP;
+        // forward projection into world z
+        tasy::vec3_f32 proj_fz = forward.dot(tasy::FORWARD) * tasy::FORWARD;
+
+        //std::cout << "maaaaaaaaag= " << (proj_fx + proj_fz).norm() << std::endl;
+
+
 
         if (engine.get_key(tasy::input::Key::W)) {
-            engine.add_torque(player, right * 10.0f, tasy::ACCELERATION);
+            //player_acc_cmp.linear.y() = player_mov_decr.linear_acc;
+
+             player_vel_cmp.angular_body.x() = -player_mov_decr.angular_vel;
         }
         if (engine.get_key(tasy::input::Key::S)) {
-            engine.add_torque(player, -right * 10.0f, tasy::ACCELERATION);
+            //player_acc_cmp.linear.y() = -player_mov_decr.linear_acc;
+             player_vel_cmp.angular_body.x() = player_mov_decr.angular_vel;
         }
 
+        //std::cout << up.dot({ 1.0f, 0.0f, 0.0f }) << std::endl;
         if (engine.get_key(tasy::input::Key::A)) {
-            engine.add_torque(player, -forward * 15.0f, tasy::ACCELERATION);
-
+            player_acc_cmp.angular_world.y() = +player_mov_decr.angular_acc;
+            //if (up.dot({ 1.0f, 0.0f, 0.0f }) > 0.5f)
+            //    player_acc_cmp.angular_body.z() = -player_mov_decr.angular_acc;
+            //else {
+            //    player_acc_cmp.angular_body.z() = 0;
+            //    player_vel_cmp.angular_body.z() = 0;
+            //}
         }
         if (engine.get_key(tasy::input::Key::D)) {
-            engine.add_torque(player, forward * 15.0f, tasy::ACCELERATION);
-        }
-        if (engine.get_key(tasy::input::Key::Space)) {
+            player_acc_cmp.angular_world.y() = -player_mov_decr.angular_acc;
+            //if (up.dot({ 1.0f, 0.0f, 0.0f }) > - 0.5f)
+            //    player_acc_cmp.angular_body.z() = player_mov_decr.angular_acc;
+            //else {
+            //    player_acc_cmp.angular_body.z() = 0;
+            //    player_vel_cmp.angular_body.z() = 0;
+            //}
 
-            //tasy::vec3_f32 dir_ = (forward + up * aux).normalized();
-            //engine.add_force(player, dir_ * 20.0f , tasy::ACCELERATION);
-            engine.add_force(player, forward * 40.0f , tasy::FORCE);
-            engine.add_torque(player, -right * 3.0f * std::powf(aux * a, 4), tasy::FORCE);
         }
+         if (engine.get_key(tasy::input::Key::Space)) {
+             player_acc_cmp.linear += forward * player_mov_decr.linear_acc;
+         }
+
+        // if (engine.get_key(tasy::input::Left)) {
+        //     player_vel_cmp.angular_world.y() = +player_mov_decr.angular_vel;
+        // }
+        // if (engine.get_key(tasy::input::Right)) {
+        //     player_vel_cmp.angular_world.y() = -player_mov_decr.angular_vel;
+        // }
+
+        std::cout << "vel= " << player_vel_cmp.linear.norm() << std::endl;
+        //player_acc_cmp.linear += forward * player_mov_decr.linear_acc;
+
+        //if ((proj_fx + proj_fz).norm() < 0.6f) {
+        //    player_vel_cmp.angular_body.x() = 0.0f;
+        //    if(proj_fy.norm() > 0.0f)
+        //        player_acc_cmp.angular_body.x() = -player_mov_decr.angular_acc * (proj_fx + proj_fz).norm()/0.6f;
+        //    else if (proj_fy.norm() < 0.0f)
+        //        player_acc_cmp.angular_body.x() = +player_mov_decr.angular_acc * (proj_fx + proj_fz).norm() / 0.6f;
+        //}
 
     }
 
