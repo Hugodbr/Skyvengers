@@ -21,6 +21,7 @@ namespace sky {
 		std::unique_ptr<move_all_system> socorro_sys;
 		tasy::chrono* chrono;
 		ui_manager* ui_mngr;
+
 	public:
 		void init() override;
 		void update(float delta_time) override;

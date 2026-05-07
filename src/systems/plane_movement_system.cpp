@@ -79,8 +79,6 @@ namespace sky
             player_acc_cmp.angular_world.y() = +player_mov_decr.angular_acc * 2.0f;
 
             if (proj_uy.y() > 0.2f) {
-                std::cout << "projy= " << proj_uy.y() << std::endl;
-
                 player_vel_cmp.angular_body.z() = -player_mov_decr.angular_vel * 2.0f;
             }
             //else {
@@ -110,9 +108,9 @@ namespace sky
             }
         }
 
-        if (engine.get_key(tasy::input::Key::Space)) {
-            player_acc_cmp.linear += forward * player_mov_decr.linear_acc;
-        }
+        //if (engine.get_key(tasy::input::Key::Space)) {
+        //}
+        player_acc_cmp.linear += forward * player_mov_decr.linear_acc;
 
 
 

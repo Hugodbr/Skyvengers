@@ -46,6 +46,18 @@ table.insert(nivel,  {
 --test
 -- BOXES --
 
+-- FINISH LINE
+table.insert(nivel, {
+    components = {
+        finish_line = FinishLine.new(2),
+        position = Position.new(Vec3.MakeVec3(-43.8, 16.7, 26.3)),
+        orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
+        scale = Scale.new(Vec3.MakeVec3(1,1,1)),
+        rigidbody_static = RigidbodyStatic.new(),
+        sensor_box = SensorBox.new(Vec3.MakeVec3(18, 31, 3))
+    }
+})
+
 -- Cube
 table.insert(nivel, {
     components = {
@@ -611,7 +623,7 @@ end
 -- end
 
 -- player
-local player_starting_pos = Vec3.MakeVec3(-43, 14.2, 5.54);
+local player_starting_pos = Vec3.MakeVec3(-37.4, 10.2, 5.54);
 table.insert(nivel, {        
     prefab = "assets/prefabs/plane_base.lua",
     components = {

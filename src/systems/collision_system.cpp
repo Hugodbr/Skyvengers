@@ -9,6 +9,9 @@
 
 #include "components/game_components.hpp"
 
+#include "game_state/state_game_loop.hpp"
+#include "../game_manager.hpp"
+
 
 namespace sky 
 {
@@ -38,14 +41,32 @@ namespace sky
 
         auto& ecstasy = tasy::engine::get_engine();
 
-        for (auto [entity, p_tag, coll_cmp, acc_cmp, vel_cmp, mv_cmp] : ecstasy.iter_leading<const plane_tag&, const tasy::collision&, tasy::acceleration&, tasy::velocity&, sky::movement_descriptor>()) {
-
-            if (coll_cmp.data.at(0).contact_type == tasy::CONTACT) {
-                vel_cmp.linear = coll_cmp.data.at(0).normal * mv_cmp.bounce_vel;
-                acc_cmp.linear = tasy::vec3_f32::zero;
-                // std::cout << "velocity= " << vel_cmp.linear << std::endl;
+        for (auto [entity, p_tag, coll_cmp, acc_cmp, vel_cmp, mv_cmp] : ecstasy.iter_leading<const plane_tag&, const tasy::collision&, tasy::acceleration&, tasy::velocity&, sky::movement_descriptor>()) 
+        {
+            for (auto data : coll_cmp.data) {
+                if (data.contact_type == tasy::CONTACT) {
+                    vel_cmp.linear = data.normal * mv_cmp.bounce_vel;
+                    acc_cmp.linear = tasy::vec3_f32::zero;
+                }
             }
-            // std::cout << "--end vel--" << std::endl;
+        }
+
+        auto fline_view = ecstasy.iter<finish_line&, const tasy::collision>();
+
+        if (fline_view.begin() != fline_view.end()) 
+        {
+            auto [fline, fl_cmp, coll_cmp] = *fline_view.begin();
+
+            for (auto data : coll_cmp.data)
+            {
+                if (data.contact_type == tasy::TRIGGER_EXIT) {
+                    if (fl_cmp.num_laps <= 0) {
+                        auto& gm = sky::game_manager::get_game_manager();
+                        gm.queue_state(sky::state::RESULTS);
+                    }
+                    fl_cmp.num_laps--;
+                }
+            }
         }
 
     }
