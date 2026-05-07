@@ -3,6 +3,7 @@
 #include <tasy_engine.hpp>
 #include <tasy_game_api.hpp>
 #include "../systems/main_menu_system.hpp"
+#include "../components/game_components.hpp"
 
 
 #include "../game_manager.hpp"
@@ -28,7 +29,13 @@ namespace sky {
 			if (i >= sky::PLAYER_COUNT) break;
 		}
 
-		tasy::debugbreak_fail_message("Unimplemented: put time ui to its corresponding value");
+		int idx = 0;
+		for (auto [ent, tag, txt] : eng.iter_leading<sky::ui_time_tag, tasy::uitext&>()) {
+			txt.text = tasy::format_as_clock_min_sec_mill(seconds_since_start);
+			++idx;
+		}
+		assert(idx == 1 && "None or More than one time counter were found on this scene. There should be exactly 1");
+		(void)idx;
 	}
 
 	void state_results::update(float delta_time)

@@ -150,4 +150,32 @@ for i=0,(n_players-1),1 do
     acumulated_y = acumulated_y + ((current_rect_size_delta*text_proportion.y)/2);
 end
 
+
+-- YOUR TIME
+table.insert(level,{
+    components = {
+        uitext_descriptor_rect_panel_bundle = UITextDescriptorRectPanelBundle.MakeUITextDescriptorRectPanelBundle(
+            UITextDescriptor.MakeUITextDescriptor(Vec4.MakeVec4(1,0,0,1), 32, "Your time:","assets/font/PS2P.ttf",true),
+            Rect.MakeRectCentered(
+                Vec2.MakeVec2(0.2, 0.15),
+                Vec2.MakeVec2(0.2,0.2)
+            ),
+            PanelAuto.new(true)
+        ),
+    }
+})
+table.insert(level,{
+    components = {
+        uitext_descriptor_rect_panel_bundle = UITextDescriptorRectPanelBundle.MakeUITextDescriptorRectPanelBundle(
+            UITextDescriptor.MakeUITextDescriptor(Vec4.MakeVec4(1,0,0,1), 32, "0s","assets/font/PS2P.ttf",true),
+            Rect.MakeRectCentered(
+                Vec2.MakeVec2(0.6, 0.15),
+                Vec2.MakeVec2(0.2,0.2)
+            ),
+            PanelAuto.new(true)
+        ),
+        tag_ui_time = TagUITime.new()
+    }
+})
+
 return level

@@ -39,8 +39,8 @@ namespace sky {
 		socorro_sys = std::make_unique<move_all_system>();
 		socorro_sys->init();
 
-		chrono = std::make_unique<tasy::chrono>();
-		ui_mngr = std::make_unique<ui_manager>();
+		chrono = new tasy::chrono();
+		ui_mngr = new ui_manager();
 
 		//engine.play_sound(player);
 		for (auto [ent, plane_tag] : engine.iter_leading<sky::plane_tag>()) {
@@ -70,6 +70,10 @@ namespace sky {
 		coll_sys->update(delta_time);
 
 		ui_mngr->set_time(chrono->get_time_seconds());
+
+		if (engine.get_key_up(tasy::input::Key::Enter)) {
+			game_manager::get_game_manager().queue_state(sky::RESULTS);
+		}
 	}
 
 	void state_game_loop::fixed_update(float fixed_delta_time)
@@ -86,6 +90,8 @@ namespace sky {
 	{
 		///Por ahora lo dejo asi
 		state_results::set_time(chrono->get_time_milliseconds());
+		delete ui_mngr;
+		delete chrono;
 	}
 	void state_game_loop::set_enabled(bool enabled)
 	{

@@ -19,8 +19,8 @@ namespace sky {
 		std::unique_ptr<plane_movement_system> mov_sys;
 		std::unique_ptr<collision_system>      coll_sys;
 		std::unique_ptr<move_all_system> socorro_sys;
-		std::unique_ptr<tasy::chrono> chrono;
-		std::unique_ptr<ui_manager> ui_mngr;
+		tasy::chrono* chrono;
+		ui_manager* ui_mngr;
 	public:
 		void init() override;
 		void update(float delta_time) override;
