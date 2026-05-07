@@ -85,7 +85,7 @@ namespace sky {
 	void state_game_loop::exit()
 	{
 		///Por ahora lo dejo asi
-		//manager.queue_exit_state(game::CURRENT_STATE);
+		state_results::set_time(chrono->get_time_milliseconds());
 	}
 	void state_game_loop::set_enabled(bool enabled)
 	{
