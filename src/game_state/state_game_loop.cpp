@@ -89,7 +89,9 @@ namespace sky {
 	void state_game_loop::exit()
 	{
 		///Por ahora lo dejo asi
+		//if(chrono!=nullptr)
 		state_results::set_time(chrono->get_time_milliseconds());
+		
 		delete ui_mngr;
 		delete chrono;
 	}

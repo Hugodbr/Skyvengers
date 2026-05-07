@@ -250,10 +250,11 @@ namespace sky {
 
 	void game_manager::exit()
 	{
-		game_loop->exit();
-		main_menu->exit();
-		pause->exit();
-		results->exit();
+		//game_loop->exit();
+		//main_menu->exit();
+		//pause->exit();
+		//results->exit();
+		current_state->exit();
 
 		delete game_loop;
 		delete main_menu;
