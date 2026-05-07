@@ -39,6 +39,9 @@ namespace sky {
 		socorro_sys = std::make_unique<move_all_system>();
 		socorro_sys->init();
 
+		chrono = std::make_unique<tasy::chrono>();
+		ui_mngr = std::make_unique<ui_manager>();
+
 		//engine.play_sound(player);
 		for (auto [ent, plane_tag] : engine.iter_leading<sky::plane_tag>()) {
 			engine.play_sound(ent);
@@ -65,6 +68,8 @@ namespace sky {
 		cam_sys->update(delta_time);
 		mov_sys->update(delta_time);
 		coll_sys->update(delta_time);
+
+		ui_mngr->set_time(chrono->get_time_seconds());
 	}
 
 	void state_game_loop::fixed_update(float fixed_delta_time)

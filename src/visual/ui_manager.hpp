@@ -5,7 +5,7 @@ namespace sky {
 		ui_manager();
 		~ui_manager();
 		void set_lap(int lap_number, int max_lap);
-		void set_time(int seconds_since_start);
+		void set_time(double seconds_since_start);
 		void set_ranking(int ranking);
 	private:
 		enum ui_text {

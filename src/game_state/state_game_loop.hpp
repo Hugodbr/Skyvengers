@@ -6,6 +6,8 @@
 #include "systems/plane_movement_system.hpp"
 #include "systems/collision_system.hpp"
 #include "helper_systems/move_all_system.hpp"
+#include <tasy_chrono.hpp>
+#include "../visual/ui_manager.hpp"
 
 namespace sky {
 
@@ -17,7 +19,8 @@ namespace sky {
 		std::unique_ptr<plane_movement_system> mov_sys;
 		std::unique_ptr<collision_system>      coll_sys;
 		std::unique_ptr<move_all_system> socorro_sys;
-
+		std::unique_ptr<tasy::chrono> chrono;
+		std::unique_ptr<ui_manager> ui_mngr;
 	public:
 		void init() override;
 		void update(float delta_time) override;

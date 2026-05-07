@@ -71,16 +71,14 @@ namespace sky {
 
 	void ui_manager::set_lap(int lap_number, int max_lap)
 	{
-		(void)lap_number; (void)max_lap;
 		if (lap_number > max_lap) {
 			tasy::log("WARNING: max_lap was greater than lap_number in call to ui_manager::set_lap");
 		}
 		tasy::engine::get_engine().find_component<tasy::uitext>(text_ents[ui_text::UI_LAPS]).text = std::to_string(lap_number) + "/" + std::to_string(max_lap);
 	}
 
-	void ui_manager::set_time(int seconds_since_start)
+	void ui_manager::set_time(double seconds_since_start)
 	{
-		(void)seconds_since_start;
 		if (seconds_since_start < 0) {
 			tasy::log("WARNING: seconds_since_start was less than 0 on call to ui_manager::set_time");
 		}
@@ -89,7 +87,6 @@ namespace sky {
 
 	void ui_manager::set_ranking(int ranking)
 	{
-		(void)ranking;
 		if (ranking <= 0) {
 			tasy::log("WARNING: ranking was less than 0 on call to ui_manager::set_ranking");
 		}
