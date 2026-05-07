@@ -47,4 +47,8 @@ namespace sky {
 	void state_results::set_podium(std::array<std::string, sky::PLAYER_COUNT>&& _p_names_in_podium_order) {
 		player_names_in_podium_order = _p_names_in_podium_order;
 	}
+	void state_results::set_time(double _seconds_since_start)
+	{
+		seconds_since_start = _seconds_since_start;	
+	}
 }
