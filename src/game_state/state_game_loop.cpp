@@ -26,7 +26,7 @@ namespace sky {
 		cam_sys->init();
 
 		auto cam_view = engine.iter_leading< tasy::camera, tasy::position&>();
-		assert(cam_view.begin() != cam_view.end() && "[camera_system::update_third_person_camera] NO CAMERA FOUND.");
+		assert(cam_view.begin() != cam_view.end() && "[state_game_loop::init] NO CAMERA FOUND.");
 
 		//auto player_view = engine.iter_leading<sky::player_tag, tasy::position&, tasy::orientation&, tasy::aabb>();
 		//assert(player_view.begin() != player_view.end() && "[camera_system::update_third_person_camera] NO PLAYER FOUND.");
@@ -36,11 +36,18 @@ namespace sky {
 		mov_sys->init();
 		coll_sys = std::make_unique<collision_system>();
 		coll_sys->init();
-		socorro_sys = std::make_unique<move_all_system>();
-		socorro_sys->init();
+		// socorro_sys = std::make_unique<move_all_system>();
+		// socorro_sys->init();
 
 		chrono = new tasy::chrono();
 		ui_mngr = new ui_manager();
+
+		auto fline_view = engine.iter<finish_line&>();
+		assert(fline_view.begin() != fline_view.end() && "[state_game_loop::init] NO FINISH LINE FOUND.");
+		
+		auto [fline, fl_cmp] = *fline_view.begin();
+
+		ui_mngr->set_lap(fl_cmp.curr_lap, fl_cmp.num_laps);
 
 		//engine.play_sound(player);
 		for (auto [ent, plane_tag] : engine.iter_leading<sky::plane_tag>()) {
@@ -69,7 +76,19 @@ namespace sky {
 		mov_sys->update(delta_time);
 		coll_sys->update(delta_time);
 
-		ui_mngr->set_time(chrono->get_time_seconds());
+		// ui_mngr->set_time(chrono->get_time_seconds());
+
+		auto fline_view = engine.iter<finish_line&>();
+		assert(fline_view.begin() != fline_view.end() && "[state_game_loop::init] NO FINISH LINE FOUND.");
+		
+		auto [fline, fl_cmp] = *fline_view.begin();
+		if (fl_cmp.curr_lap > 0) {
+			ui_mngr->set_time(chrono->get_time_seconds());
+			ui_mngr->set_lap(fl_cmp.curr_lap, fl_cmp.num_laps);
+		}
+		else {
+			ui_mngr->set_time(0.0);
+		}
 
 		if (engine.get_key_up(tasy::input::Key::Enter)) {
 			game_manager::get_game_manager().queue_state(sky::RESULTS);
@@ -80,10 +99,12 @@ namespace sky {
 	{
 		// tasy::log("GAME_LOOP FIXED UPDATE");
 
+
+
 		cam_sys->fixed_update(fixed_delta_time);
 		mov_sys->fixed_update(fixed_delta_time);
 		coll_sys->fixed_update(fixed_delta_time);
-		socorro_sys->fixed_update(fixed_delta_time);
+		// socorro_sys->fixed_update(fixed_delta_time);
 	}
 
 	void state_game_loop::exit()

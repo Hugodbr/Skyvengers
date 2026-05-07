@@ -47,7 +47,8 @@ namespace sky {
 		engine.register_component_with_scripting<finish_line>("FinishLine", "finish_line",
 			std::bind_front(&tasy::engine::emplace_component<finish_line, finish_line>, &engine),
 			sol::constructors<finish_line(int num_laps)>(),
-			"num_laps", &finish_line::num_laps
+			"num_laps", &finish_line::num_laps,
+			"curr_lap", &finish_line::curr_lap
 		);
 	}
 

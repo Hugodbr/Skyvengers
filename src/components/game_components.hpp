@@ -47,11 +47,13 @@ namespace sky {
 	struct plane_tag {};
 
 	struct finish_line {
-		int num_laps ;
+		int num_laps;
+		int curr_lap;
 	};
 	constexpr finish_line make_finish_line(int laps) {
 		return finish_line{
-			laps
+			laps,
+			0
 		};
 	}
 

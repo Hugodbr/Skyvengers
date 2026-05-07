@@ -60,11 +60,11 @@ namespace sky
             for (auto data : coll_cmp.data)
             {
                 if (data.contact_type == tasy::TRIGGER_EXIT) {
-                    if (fl_cmp.num_laps <= 0) {
+                    fl_cmp.curr_lap++;
+                    if (fl_cmp.curr_lap > fl_cmp.num_laps) {
                         auto& gm = sky::game_manager::get_game_manager();
                         gm.queue_state(sky::state::RESULTS);
                     }
-                    fl_cmp.num_laps--;
                 }
             }
         }

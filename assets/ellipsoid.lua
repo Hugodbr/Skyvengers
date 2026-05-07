@@ -49,7 +49,7 @@ table.insert(nivel,  {
 -- FINISH LINE
 table.insert(nivel, {
     components = {
-        finish_line = FinishLine.new(2),
+        finish_line = FinishLine.new(1),
         position = Position.new(Vec3.MakeVec3(-43.8, 16.7, 26.3)),
         orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
         scale = Scale.new(Vec3.MakeVec3(1,1,1)),
