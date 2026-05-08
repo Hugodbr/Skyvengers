@@ -49,7 +49,7 @@ table.insert(nivel,  {
 -- FINISH LINE
 table.insert(nivel, {
     components = {
-        finish_line = FinishLine.new(1),
+        finish_line = FinishLine.new(3),
         position = Position.new(Vec3.MakeVec3(-43.8, 16.7, 26.3)),
         orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
         scale = Scale.new(Vec3.MakeVec3(1,1,1)),
@@ -94,11 +94,11 @@ table.insert(nivel, {
 -- Cube.004 (floor)
 table.insert(nivel, {
     components = {
-        position = Position.new(Vec3.MakeVec3(0.5123, -17.6949, 1.9949)),
+        position = Position.new(Vec3.MakeVec3(0, -18, 0)),
         orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
         scale = Scale.new(Vec3.MakeVec3(1,1,1)),
         rigidbody_static = RigidbodyStatic.new(),
-        collider_box = ColliderBox.new(Vec3.MakeVec3(84.3593, 8.4589, 142.0597))
+        collider_box = ColliderBox.new(Vec3.MakeVec3(150, 9, 150))
     }
 })
 
@@ -632,27 +632,27 @@ table.insert(nivel, {
     }  
 })
 
--- x is Left-Right, z is forward backward
-local enemy_offsets = {
-    Vec3.MakeVec3(0,0,-2),
-    Vec3.MakeVec3(0,0,2),
-    Vec3.MakeVec3(-2,0,1),
-    Vec3.MakeVec3(2,0,1)
-}
+-- -- x is Left-Right, z is forward backward
+-- local enemy_offsets = {
+--     Vec3.MakeVec3(0,0,-2),
+--     Vec3.MakeVec3(0,0,2),
+--     Vec3.MakeVec3(-2,0,1),
+--     Vec3.MakeVec3(2,0,1)
+-- }
 
-for i=1,#enemy_offsets do
-    new_pos = Vec3.MakeVec3(
-        player_starting_pos.x + enemy_offsets[i].x,
-        player_starting_pos.y + enemy_offsets[i].y,
-        player_starting_pos.z + enemy_offsets[i].z
-    )
-    table.insert(nivel, {
-        prefab = "assets/prefabs/plane_base.lua",
-        components={
-            position = Position.new(new_pos);
-        }
-    })
-end
+-- for i=1,#enemy_offsets do
+--     new_pos = Vec3.MakeVec3(
+--         player_starting_pos.x + enemy_offsets[i].x,
+--         player_starting_pos.y + enemy_offsets[i].y,
+--         player_starting_pos.z + enemy_offsets[i].z
+--     )
+--     table.insert(nivel, {
+--         prefab = "assets/prefabs/plane_base.lua",
+--         components={
+--             position = Position.new(new_pos);
+--         }
+--     })
+-- end
 
 -- -- Se colocan a izquierda y derecha del player
 -- local enemy_list = {
