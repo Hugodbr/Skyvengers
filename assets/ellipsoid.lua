@@ -632,6 +632,18 @@ table.insert(nivel, {
     }  
 })
 
+-- música de fondo
+table.insert(nivel,{
+    components = {
+        speaker_bundle_flat = SpeakerBundleFlat.MakeSpeakerBundleFlat(
+            "funk.mp3",
+            SpeakerFlags.loop,
+            0.1
+        ),
+        speaker_tag = SpeakerTag.new()
+    }
+})
+
 -- -- x is Left-Right, z is forward backward
 -- local enemy_offsets = {
 --     Vec3.MakeVec3(0,0,-2),

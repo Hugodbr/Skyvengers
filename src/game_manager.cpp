@@ -42,6 +42,7 @@ namespace sky {
 		engine.register_component_with_scripting<ui_menu_start_button>("UIMenuStartButton", "ui_menu_start_button", std::bind_front(&tasy::engine::emplace_component<ui_menu_start_button, ui_menu_start_button>, &engine));
 		engine.register_component_with_scripting<waypoint_tag>("WaypointTag", "waypoint_tag", std::bind_front(&tasy::engine::set_component<waypoint_tag>, &engine), sol::constructors<waypoint_tag(int)>(), "idx", &waypoint_tag::index);//std::bind_front(&tasy::engine::emplace_component<waypoint_tag, waypoint_tag>, &engine));
 		engine.register_component_with_scripting<plane_tag>("PlaneTag", "plane_tag", std::bind_front(&tasy::engine::emplace_component<plane_tag, plane_tag>, &engine));
+		engine.register_component_with_scripting<speaker_tag>("SpeakerTag", "speaker_tag", std::bind_front(&tasy::engine::emplace_component<speaker_tag, speaker_tag>, &engine));
 		engine.register_component_with_scripting<race_progress>("RaceProgress", "race_progress", std::bind_front(&tasy::engine::emplace_component<race_progress, race_progress>, &engine), "MakeRaceProgressDefault", sol::factories(make_race_progress_default));
 
 		engine.register_component_with_scripting<finish_line>("FinishLine", "finish_line",

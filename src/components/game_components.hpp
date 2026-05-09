@@ -46,6 +46,8 @@ namespace sky {
 	};
 	struct plane_tag {};
 
+	struct speaker_tag {};
+
 	struct finish_line {
 		int num_laps;
 		int curr_lap;

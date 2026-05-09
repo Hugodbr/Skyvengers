@@ -53,6 +53,10 @@ namespace sky {
 		for (auto [ent, plane_tag] : engine.iter_leading<sky::plane_tag>()) {
 			engine.play_sound(ent);
 		}
+
+		for (auto [ent, speaker_tag] : engine.iter_leading<sky::speaker_tag>()) {
+			engine.play_sound(ent);
+		}
 	}
 
 	void state_game_loop::update(float delta_time)

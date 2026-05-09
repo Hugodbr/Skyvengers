@@ -27,7 +27,7 @@ local table ={
         speaker_bundle_threedimensional = SpeakerBundleThreeDimensional.MakeSpeakerBundleThreeDimensional(
             "thruster.mp3",
             SpeakerFlags.dimensional + SpeakerFlags.loop,
-            20.0,    -- volumen
+            1.0,    -- volumen
             1.0,    -- distancia mínima (volumen máximo)
             100.0   -- distancia máxima (volumen cero)
         ),
