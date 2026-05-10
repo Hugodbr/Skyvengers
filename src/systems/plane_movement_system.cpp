@@ -232,9 +232,9 @@ namespace sky
             }
             tasy::log("Point to follow idx:" + std::to_string(race.current_point));
 
-            tasy::vec3_f32 desiredDir = -toTarget.normalized();
+            tasy::vec3_f32 desiredDir = toTarget.normalized();
 
-            //engine.look_towards_direction(enemy, desiredDir);
+            engine.look_towards_direction(enemy, desiredDir);
             //accel.linear += desiredDir * enemy_speed;
             vel.linear = desiredDir * enemy_speed;
         }

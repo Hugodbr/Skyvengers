@@ -495,24 +495,26 @@ table.insert(nivel, {
 })
 
 local waypoints_pos = {
-    Vec3.MakeVec3(51.955, 14.227,58.923),--1
-    Vec3.MakeVec3(28.313,14.227,102.6),--2
-    Vec3.MakeVec3(-28.414, 14.227,99.243),--3
-    Vec3.MakeVec3(-48.524, 14.227,70.664),--4
-    Vec3.MakeVec3(-48.524, 14.227,-59.987),--5
-    Vec3.MakeVec3(-27.792,14.227,-100.45),--6
+    Vec3.MakeVec3(-48.524, 14.227,70.664),--1
+    Vec3.MakeVec3(-28.414, 14.227,99.243),--2
+    Vec3.MakeVec3(28.313,14.227,102.6),--3
+    Vec3.MakeVec3(51.955, 14.227,58.923),--4
+    Vec3.MakeVec3(51.303, 14.227,-22.191),--5
+    Vec3.MakeVec3(50.385,14.227,-82.283),--6
     Vec3.MakeVec3(19.709, 14.227,-107.67),--7
-    Vec3.MakeVec3(50.385,14.227,-82.283),--8
-    Vec3.MakeVec3(51.303, 14.227,-22.191)--9
+    Vec3.MakeVec3(-27.792,14.227,-100.45),--8
+    Vec3.MakeVec3(-48.524, 14.227,-59.987),--9
 }
 
 -- WAYPOINTS
 for i=1, #waypoints_pos,1 do
     table.insert(nivel, {
         components = {
+            world_image_descriptor = WorldImageDescriptor.MakeWorldImageDescriptor("assets/img/"..i..".png"),
             -- rendering_entity_descriptor = RenderingEntityDescriptor.MakeRenderingEntityDescriptor("assets/3D/planes/planeG.mesh"),
             -- scale = Scale.new(Vec3.MakeVec3(30,30,30)),
             position = Position.new(waypoints_pos[i]),
+            orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
             waypoint_tag = WaypointTag.new(i);
         }
     })
