@@ -8,7 +8,10 @@ namespace sky {
 
         private:
             void update_player(float fixed_delta_time);
-            void update_enemy_ai(float fixed_delta_time);
+            //void update_enemy_ai(float fixed_delta_time);
+            void update_enemy_ai_for_kinematic(float fixed_delta_time);
+            void update_enemy_ai_for_dynamic(float fixed_delta_time);
+            inline static float enemy_speed = 10.0f;
             //WAY POINTS FOR AI 
             std::vector<tasy::vec3_f32> way_points;
             float trigger_radius = 10.0f;

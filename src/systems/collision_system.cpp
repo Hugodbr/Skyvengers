@@ -59,6 +59,8 @@ namespace sky
 
             for (auto data : coll_cmp.data)
             {
+                if (!ecstasy.has_component<sky::player_tag>(data.other_entity)) continue;
+
                 if (data.contact_type == tasy::TRIGGER_EXIT) {
                     fl_cmp.curr_lap++;
                     if (fl_cmp.curr_lap > fl_cmp.num_laps) {

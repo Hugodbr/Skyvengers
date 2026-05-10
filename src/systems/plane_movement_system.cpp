@@ -10,6 +10,7 @@
 #include <tasy_acceleration.hpp>
 
 #include "components/game_components.hpp"
+#include <tasy_game_api.hpp>
 
 
 namespace sky 
@@ -38,7 +39,7 @@ namespace sky
     void plane_movement_system::fixed_update(float fixed_delta_time)
     {
         update_player(fixed_delta_time);
-        update_enemy_ai(fixed_delta_time);
+        update_enemy_ai_for_kinematic(fixed_delta_time);
     }
 
     void plane_movement_system::update_player(float fixed_delta_time)
@@ -47,9 +48,9 @@ namespace sky
 
         tasy::engine& engine = tasy::engine::get_engine();
 
-        auto player_view = engine.iter<tasy::acceleration&, tasy::velocity&, tasy::orientation, sky::movement_descriptor, sky::player_tag>();
+        auto player_view = engine.iter_leading<sky::player_tag, tasy::acceleration&, tasy::velocity&, tasy::orientation, sky::movement_descriptor>();
         assert(player_view.begin() != player_view.end() && "[plane_movement_system::update_player] NO PLAYER FOUND.");
-        auto [player, player_acc_cmp, player_vel_cmp, player_ori_cmp, player_mov_decr, player_tag] = *player_view.begin();
+        auto [player, player_tag, player_acc_cmp, player_vel_cmp, player_ori_cmp, player_mov_decr] = *player_view.begin();
 
         tasy::vec3_f32 forward = tasy::forward_world_Z<float>(tasy::versor_f32::from(player_ori_cmp.ori));
         tasy::vec3_f32 right = tasy::right_world_X<float>(tasy::versor_f32::from(player_ori_cmp.ori));
@@ -126,14 +127,17 @@ namespace sky
 
     }
 
-    void plane_movement_system::update_enemy_ai(float fixed_delta_time)
+    void plane_movement_system::update_enemy_ai_for_dynamic(float fixed_delta_time)
     {
         tasy::engine& engine = tasy::engine::get_engine();
 
         for (auto [enemy, enemy_tag, movement, pos, ori/*, acc*/] : engine.iter_leading<sky::enemy_tag, const sky::movement_descriptor&, const tasy::position&, const tasy::orientation&/*, const tasy::acceleration&*/>()) {
             auto& race = engine.find_component<race_progress>(enemy);
 
-            if (way_points.empty()) return;
+            if (way_points.empty()) {
+                tasy::log("WARNING: There is no way points defined");
+                return;
+            }
 
             // --- PARAMETROS ---
             float maxTurnForce = movement.angular_acc;  // limite de giro 
@@ -203,4 +207,39 @@ namespace sky
 
         (void)fixed_delta_time;
     }
+
+    
+    void plane_movement_system::update_enemy_ai_for_kinematic(float fixed_delta_time)
+    {
+        tasy::engine& engine = tasy::engine::get_engine();
+
+        for (auto [enemy, enemy_tag, pos, accel, vel, race] : engine.iter_leading<const sky::enemy_tag, const tasy::position&, tasy::acceleration&, tasy::velocity&, sky::race_progress&>()) {
+            if (way_points.empty()) {
+                tasy::log("WARNING: There is no way points defined");
+                return;
+            }
+
+            // --- TARGET ---
+            tasy::vec3_f32 target = way_points[race.current_point];
+            tasy::vec3_f32 toTarget = target - pos.pos;
+
+            float dist = toTarget.norm();
+
+            // Cambio de waypoint
+            if (dist < trigger_radius)
+            {
+                race.current_point = (race.current_point + 1) % way_points.size();
+            }
+            tasy::log("Point to follow idx:" + std::to_string(race.current_point));
+
+            tasy::vec3_f32 desiredDir = -toTarget.normalized();
+
+            //engine.look_towards_direction(enemy, desiredDir);
+            //accel.linear += desiredDir * enemy_speed;
+            vel.linear = desiredDir * enemy_speed;
+        }
+        (void)fixed_delta_time;
+    }
+
+
 }
