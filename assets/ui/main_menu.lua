@@ -19,7 +19,7 @@ table.insert(level,
 {
     components = {
         image_descriptor_rect_panel_bundle = ImageDescriptorRectPanelBundle.MakeImageDescriptorRectPanelBundleVisible(
-            "assets/img/SNOPI.jpg",
+            "assets/img/SNOPI.png",
             Rect.MakeRectCorner(
                 Vec2.MakeVec2(0,0),
                 Vec2.MakeVec2(1,1)
