@@ -22,6 +22,11 @@ namespace sky
         assert(player_view.begin() != player_view.end() && "[plane_movement_system::update_player] NO PLAYER FOUND.");
         auto [player, player_tag] = *player_view.begin();
 
+        way_points = std::vector<tasy::vec3_f32>(0);
+        for (auto [enemy, wypnt, position] : engine.iter_leading<sky::waypoint_tag, tasy::position>()) {
+            way_points.push_back(position.pos);
+        }
+
         (void)engine;
     }
 
@@ -121,17 +126,11 @@ namespace sky
 
     }
 
-
-    //WAY POINTS FOR AI 
-    std::vector<tasy::vec3_f32> way_points;
-    float trigger_radius = 10.0f;
-
     void plane_movement_system::update_enemy_ai(float fixed_delta_time)
     {
         tasy::engine& engine = tasy::engine::get_engine();
 
-        for (auto [enemy, movement, pos, ori, acc] : engine.iter_leading<sky::movement_descriptor, tasy::position, tasy::orientation, tasy::acceleration&>()) {
-
+        for (auto [enemy, enemy_tag, movement, pos, ori/*, acc*/] : engine.iter_leading<sky::enemy_tag, const sky::movement_descriptor&, const tasy::position&, const tasy::orientation&/*, const tasy::acceleration&*/>()) {
             auto& race = engine.find_component<race_progress>(enemy);
 
             if (way_points.empty()) return;

@@ -661,7 +661,8 @@ for i=1,#enemy_offsets do
     table.insert(nivel, {
         prefab = "assets/prefabs/plane_base.lua",
         components={
-            position = Position.new(new_pos);
+            position = Position.new(new_pos),
+            tag_enemy = TagEnemy.new();
         }
     })
 end
