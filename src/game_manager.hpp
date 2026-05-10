@@ -35,7 +35,7 @@ namespace sky {
 
 		game_state* current_state = nullptr;
 		game_state* previous_state = nullptr;
-
+	public:
 		state_game_loop* game_loop = nullptr;
 		state_main_menu* main_menu = nullptr;
 		state_level_selection* level_selection= nullptr;
@@ -76,7 +76,8 @@ namespace sky {
 		void queue_exit_state(state);
 
 		void queue_exit_state(game_state*);
-	public:
+	//public:
+		tasy::entity player;
 		static void init();
 		static void release();
 

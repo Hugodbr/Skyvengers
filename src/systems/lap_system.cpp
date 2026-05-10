@@ -8,8 +8,10 @@
 #include <tasy_position.hpp>
 #include <tasy_orientation.hpp>
 #include <tasy_acceleration.hpp>
+#include "../game_manager.hpp"
 
 #include "components/game_components.hpp"
+#include <tasy_game_api.hpp>
 
 
 namespace sky 
@@ -69,25 +71,29 @@ namespace sky
 
         // Segmento del circuito
         tasy::vec3_f32 segment = wpB - wpA;
-        float segment_length = segment.dot(segment);
-        if (segment_length < 0.0001f) return static_cast<float>(lap * numPoints + current_point);
+        //float segment_length =  segment.dot(segment);
+        //if (segment_length < 0.0001f) return static_cast<float>(lap * numPoints + current_point);
 
         tasy::vec3_f32 toPlayer = position - wpA;
 
         // Proyeccion de cuanto has avanzado en el tramo - LO DE LOS VECTORES ES UNA MIERDA...
-        float t = toPlayer.dot(segment) / segment_length;
+        //float t = toPlayer.dot(segment) / segment_length;
+        float dist_to_a = (wpA - position).norm();
+        float dist_to_b = (wpB - position).norm();
+        float percentage = (dist_to_b) / (dist_to_a + dist_to_b);
 
         // Clamp para evitar valores raros
-        t = std::clamp(t, 0.0f, 1.0f);
+        //t = std::clamp(t, 0.0f, 1.0f);
 
         // Progreso total
-        float progress = lap * numPoints + current_point + t;
+        float progress = lap * numPoints + current_point + percentage;
 
         return progress;
     }
 
     void lap_system::update_ranking()
     {
+        auto gm = game_manager::get_game_manager();
         tasy::engine& engine = tasy::engine::get_engine();
 
         if (way_points.empty()) return;
@@ -95,15 +101,30 @@ namespace sky
         std::vector<race_data> racers;
 
         for (auto [e, pos, race] :
-            engine.iter<tasy::position, race_progress>())
+            engine.iter<const tasy::position&, race_progress&>())
         {
             float progress = calculate_progress(
                 race.current_point,
                 race.lap,
                 pos.pos
             );
-
+            race.progress = progress;
+            tasy::log("progress:"+std::to_string(race.progress));
             racers.push_back({ e, race.progress });
+
+            // --- TARGET ---
+            tasy::vec3_f32 target = way_points[race.current_point];
+            tasy::vec3_f32 toTarget = target - pos.pos;
+
+            float dist = toTarget.norm();
+
+            // Cambio de waypoint
+            if (dist < trigger_radius)
+            {
+                race.current_point = (race.current_point + 1) % way_points.size();
+            }
+            tasy::log("Point to follow idx:" + std::to_string(race.current_point));
+
             (void)progress;
         }
 
@@ -120,6 +141,9 @@ namespace sky
         {
             auto& race = engine.find_component<race_progress>(r.e);
             race.rank = rank++;
+            if (r.e == gm.player) {
+                gm.game_loop->ui_mngr->set_ranking(race.rank);
+            }
         }
     }
 

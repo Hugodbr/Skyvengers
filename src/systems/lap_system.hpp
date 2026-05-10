@@ -11,7 +11,7 @@ namespace sky {
             void update_ranking();
             //Vector de waypoints
             std::vector<tasy::vec3_f32> way_points;
-
+            float trigger_radius = 20.0f;
         public:
             lap_system() = default;
             ~lap_system() = default;

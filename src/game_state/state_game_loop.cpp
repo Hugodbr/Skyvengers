@@ -28,14 +28,17 @@ namespace sky {
 		auto cam_view = engine.iter_leading< tasy::camera, tasy::position&>();
 		assert(cam_view.begin() != cam_view.end() && "[state_game_loop::init] NO CAMERA FOUND.");
 
-		//auto player_view = engine.iter_leading<sky::player_tag, tasy::position&, tasy::orientation&, tasy::aabb>();
-		//assert(player_view.begin() != player_view.end() && "[camera_system::update_third_person_camera] NO PLAYER FOUND.");
-		//auto [player, player_tag, player_pos_cmp, player_ori_cmp, aabb] = *player_view.begin();
+		auto player_view = engine.iter_leading<sky::player_tag, tasy::position&, tasy::orientation&, tasy::aabb>();
+		assert(player_view.begin() != player_view.end() && "[camera_system::update_third_person_camera] NO PLAYER FOUND.");
+		auto [player, player_tag, player_pos_cmp, player_ori_cmp, aabb] = *player_view.begin();
+		game_manager::get_game_manager().player = player;
 
 		mov_sys = std::make_unique<plane_movement_system>();
 		mov_sys->init();
 		coll_sys = std::make_unique<collision_system>();
 		coll_sys->init();
+		lap_sys = std::make_unique<lap_system>();
+		lap_sys->init();
 		// socorro_sys = std::make_unique<move_all_system>();
 		// socorro_sys->init();
 
@@ -79,6 +82,7 @@ namespace sky {
 		cam_sys->update(delta_time);
 		mov_sys->update(delta_time);
 		coll_sys->update(delta_time);
+		lap_sys->update(delta_time);
 
 		// ui_mngr->set_time(chrono->get_time_seconds());
 
@@ -108,6 +112,7 @@ namespace sky {
 		cam_sys->fixed_update(fixed_delta_time);
 		mov_sys->fixed_update(fixed_delta_time);
 		coll_sys->fixed_update(fixed_delta_time);
+		lap_sys->fixed_update(fixed_delta_time);
 		// socorro_sys->fixed_update(fixed_delta_time);
 	}
 

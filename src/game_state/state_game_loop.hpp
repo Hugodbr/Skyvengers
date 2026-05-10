@@ -5,6 +5,7 @@
 #include "systems/camera_system.hpp"
 #include "systems/plane_movement_system.hpp"
 #include "systems/collision_system.hpp"
+#include "systems/lap_system.hpp"
 #include "helper_systems/move_all_system.hpp"
 #include <tasy_chrono.hpp>
 #include "../visual/ui_manager.hpp"
@@ -18,11 +19,12 @@ namespace sky {
 		std::unique_ptr<camera_system>         cam_sys;
 		std::unique_ptr<plane_movement_system> mov_sys;
 		std::unique_ptr<collision_system>      coll_sys;
+		std::unique_ptr<lap_system> lap_sys;
 		// std::unique_ptr<move_all_system> socorro_sys;
 		tasy::chrono* chrono;
+	public:
 		ui_manager* ui_mngr;
 
-	public:
 		void init() override;
 		void update(float delta_time) override;
 		void fixed_update(float fixed_delta_time) override;

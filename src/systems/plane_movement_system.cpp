@@ -147,13 +147,13 @@ namespace sky
             tasy::vec3_f32 target = way_points[race.current_point];
             tasy::vec3_f32 toTarget = target - pos.pos;
 
-            float dist = toTarget.norm();
+            //float dist = toTarget.norm();
 
             // Cambio de waypoint
-            if (dist < trigger_radius)
-            {
-                race.current_point = (race.current_point + 1) % way_points.size();
-            }
+            //if (dist < trigger_radius)
+            //{
+            //    race.current_point = (race.current_point + 1) % way_points.size();
+            //}
 
             // --- LOOK AHEAD un poco delante del punto real, como si predijese lo que hay despues ---
             tasy::vec3_f32 desiredDir = toTarget.normalized();
@@ -223,14 +223,14 @@ namespace sky
             tasy::vec3_f32 target = way_points[race.current_point];
             tasy::vec3_f32 toTarget = target - pos.pos;
 
-            float dist = toTarget.norm();
+            //float dist = toTarget.norm();
 
             // Cambio de waypoint
-            if (dist < trigger_radius)
-            {
-                race.current_point = (race.current_point + 1) % way_points.size();
-            }
-            tasy::log("Point to follow idx:" + std::to_string(race.current_point));
+            //if (dist < trigger_radius)
+            //{
+            //    race.current_point = (race.current_point + 1) % way_points.size();
+            //}
+            //tasy::log("Point to follow idx:" + std::to_string(race.current_point));
 
             tasy::vec3_f32 desiredDir = toTarget.normalized();
 
