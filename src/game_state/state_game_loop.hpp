@@ -22,6 +22,7 @@ namespace sky {
 		std::unique_ptr<lap_system> lap_sys;
 		// std::unique_ptr<move_all_system> socorro_sys;
 		tasy::chrono* chrono;
+		void comunicate_end();
 	public:
 		ui_manager* ui_mngr;
 

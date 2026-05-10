@@ -1,5 +1,5 @@
 #pragma once
 
 namespace sky{
-    constexpr int PLAYER_COUNT = 8;
+    constexpr int PLAYER_COUNT = 5;
 }

@@ -10,7 +10,21 @@
 
 
 namespace sky {
-
+	void state_game_loop::comunicate_end()
+	{
+		auto& gm = game_manager::get_game_manager();
+		auto& eng = tasy::engine::get_engine();
+		std::array<std::string, sky::PLAYER_COUNT> podio{};
+		for (auto [ent, aviones, progress] : eng.iter<const sky::plane_tag&, const sky::race_progress&>()) {
+			if (ent == gm.player) {
+				podio[progress.rank-1] = "Player";
+			}
+			else {
+				podio[progress.rank-1] = "Enemigo" + std::to_string(ent - gm.player);
+			}
+		}
+		state_results::set_podium(std::move(podio));
+	}
 	void state_game_loop::init()
 	{
 		tasy::engine& engine = tasy::engine::get_engine();
@@ -120,6 +134,8 @@ namespace sky {
 	{
 		///Por ahora lo dejo asi
 		//if(chrono!=nullptr)
+		comunicate_end();
+		
 		state_results::set_time(chrono->get_time_milliseconds());
 		
 		delete ui_mngr;

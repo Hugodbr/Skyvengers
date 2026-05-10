@@ -72,7 +72,7 @@ table.insert(level,
 -- TEXTO POSICIONES AVIONES
 
 --tocar si quereis
-local n_players = 8.0;
+local n_players = 5.0;
 local text_proportion = Vec2.MakeVec2(0.3,0.2);
 local min_size = 0.25;
 local max_size = 1.0;
@@ -98,7 +98,7 @@ for i=0,(n_players-1),1 do
     {
         components = {
             uitext_descriptor_rect_panel_bundle = UITextDescriptorRectPanelBundle.MakeUITextDescriptorRectPanelBundle(
-                UITextDescriptor.MakeUITextDescriptor(Vec4.MakeVec4(1,1,1,1), font_size, "Player"..tostring(1+i),"assets/font/PS2P.ttf",true),
+                UITextDescriptor.MakeUITextDescriptor(Vec4.MakeVec4(0,0,0,1), font_size, "Player"..tostring(1+i),"assets/font/PS2P.ttf",true),
                 Rect.MakeRectCentered(
                     Vec2.MakeVec2(text_x_pos-(x_delta*i),text_start_y_pos+acumulated_y),
                     Vec2.MakeVec2(

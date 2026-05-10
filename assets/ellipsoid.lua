@@ -510,7 +510,7 @@ local waypoints_pos = {
 for i=1, #waypoints_pos,1 do
     table.insert(nivel, {
         components = {
-            world_image_descriptor = WorldImageDescriptor.MakeWorldImageDescriptor("assets/img/"..i..".png"),
+            -- world_image_descriptor = WorldImageDescriptor.MakeWorldImageDescriptor("assets/img/"..i..".png"),
             -- rendering_entity_descriptor = RenderingEntityDescriptor.MakeRenderingEntityDescriptor("assets/3D/planes/planeG.mesh"),
             -- scale = Scale.new(Vec3.MakeVec3(30,30,30)),
             position = Position.new(waypoints_pos[i]),
