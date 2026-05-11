@@ -211,12 +211,12 @@ local starting_position = {
     Vec3.MakeVec3(69.4385,  9.4551, 62.993-5),
     Vec3.MakeVec3(69.4385,  9.4551, 62.993+5),
     Vec3.MakeVec3(69.4385+5,  9.4551, 62.993+5),
-    Vec3.MakeVec3(69.4385+2,  9.4551, 62.993-5),
+    --Vec3.MakeVec3(69.4385+2,  9.4551, 62.993-5),
     Vec3.MakeVec3(69.4385,  9.4551, 62.993)
 }
 
 --index 1..n
-local player_starting_pos_idx = 6;
+local player_starting_pos_idx = 5;
 -- player
 table.insert(nivel, {        
     prefab = "assets/prefabs/plane_base.lua",
