@@ -28,8 +28,17 @@ table.insert(nivel,  {
 })
 
 table.insert(nivel, {
-    components = {
-        position = Position.new(Vec3.MakeVec3(-127.276, colliders_y, -153.377)),
+    components = {               
+        position = Position.new(Vec3.MakeVec3(-111.676, colliders_y, -171.377)),
+        orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
+        scale = Scale.new(Vec3.MakeVec3(1,1,1)),
+        rigidbody_static = RigidbodyStatic.new(),
+        collider_box = ColliderBox.new(Vec3.MakeVec3(25,100,250))
+    }
+})
+table.insert(nivel, {
+    components = {tag_helper = TagHelper.new(),  
+        position = Position.new(Vec3.MakeVec3(108.123, colliders_y, 125.422)),
         orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
         scale = Scale.new(Vec3.MakeVec3(1,1,1)),
         rigidbody_static = RigidbodyStatic.new(),
@@ -38,16 +47,25 @@ table.insert(nivel, {
 })
 table.insert(nivel, {
     components = {
-        position = Position.new(Vec3.MakeVec3(121.323, colliders_y, 77.4218)),
+        position = Position.new(Vec3.MakeVec3(106.523, colliders_y, -312.982)),
         orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
         scale = Scale.new(Vec3.MakeVec3(1,1,1)),
         rigidbody_static = RigidbodyStatic.new(),
-        collider_box = ColliderBox.new(Vec3.MakeVec3(25,100,250))
+        collider_box = ColliderBox.new(Vec3.MakeVec3(250,100,25))
     }
 })
 table.insert(nivel, {
     components = {
-        position = Position.new(Vec3.MakeVec3(106.523, colliders_y, -372.983)),
+        position = Position.new(Vec3.MakeVec3(-1.9237, colliders_y, -29.1781)),
+        orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
+        scale = Scale.new(Vec3.MakeVec3(1,1,1)),
+        rigidbody_static = RigidbodyStatic.new(),
+        collider_box = ColliderBox.new(Vec3.MakeVec3(44,100,220))
+    }
+})
+table.insert(nivel, {
+    components = { 
+        position = Position.new(Vec3.MakeVec3(-127.323, colliders_y, 261.621)),
         orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
         scale = Scale.new(Vec3.MakeVec3(1,1,1)),
         rigidbody_static = RigidbodyStatic.new(),
@@ -56,25 +74,7 @@ table.insert(nivel, {
 })
 table.insert(nivel, {
     components = { 
-        position = Position.new(Vec3.MakeVec3(-9.7237, colliders_y, -29.1781)),
-        orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
-        scale = Scale.new(Vec3.MakeVec3(1,1,1)),
-        rigidbody_static = RigidbodyStatic.new(),
-        collider_box = ColliderBox.new(Vec3.MakeVec3(60,100,275))
-    }
-})
-table.insert(nivel, {
-    components = { 
-        position = Position.new(Vec3.MakeVec3(-121.923, colliders_y, 312.022)),
-        orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
-        scale = Scale.new(Vec3.MakeVec3(1,1,1)),
-        rigidbody_static = RigidbodyStatic.new(),
-        collider_box = ColliderBox.new(Vec3.MakeVec3(250,100,25))
-    }
-})
-table.insert(nivel, {
-    components = { 
-        position = Position.new(Vec3.MakeVec3(-337.726, colliders_y, 185.62)),
+        position = Position.new(Vec3.MakeVec3(-278.925, colliders_y, 168.22)),
         orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
         scale = Scale.new(Vec3.MakeVec3(1,1,1)),
         rigidbody_static = RigidbodyStatic.new(),
@@ -83,7 +83,7 @@ table.insert(nivel, {
 })
 table.insert(nivel, {
     components = { 
-        position = Position.new(Vec3.MakeVec3(-242.925, colliders_y, 71.0196)),
+        position = Position.new(Vec3.MakeVec3(-212.325, colliders_y, 54.2196)),
         orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
         scale = Scale.new(Vec3.MakeVec3(1,1,1)),
         rigidbody_static = RigidbodyStatic.new(),
@@ -92,25 +92,25 @@ table.insert(nivel, {
 })
 table.insert(nivel, {
     components = {
-        position = Position.new(Vec3.MakeVec3(-165.524, colliders_y, 192.82)),
+        position = Position.new(Vec3.MakeVec3(-101.924, colliders_y, 155.62)),
         orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
         scale = Scale.new(Vec3.MakeVec3(1,1,1)),
         rigidbody_static = RigidbodyStatic.new(),
-        collider_box = ColliderBox.new(Vec3.MakeVec3(120,100,55))
-    }
-})
-table.insert(nivel, {
-    components = { tag_helper = TagHelper.new(),
-        position = Position.new(Vec3.MakeVec3(161.324, colliders_y, -255.981)),
-        orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
-        scale = Scale.new(Vec3.MakeVec3(1,1,1)),
-        rigidbody_static = RigidbodyStatic.new(),
-        collider_box = ColliderBox.new(Vec3.MakeVec3(120,100,55))
+        collider_box = ColliderBox.new(Vec3.MakeVec3(120,100,40))
     }
 })
 table.insert(nivel, {
     components = { 
-        position = Position.new(Vec3.MakeVec3(332.478, colliders_y, -251.181)),
+        position = Position.new(Vec3.MakeVec3(95.3238, colliders_y, -209.181)),
+        orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
+        scale = Scale.new(Vec3.MakeVec3(1,1,1)),
+        rigidbody_static = RigidbodyStatic.new(),
+        collider_box = ColliderBox.new(Vec3.MakeVec3(120,100,40))
+    }
+})
+table.insert(nivel, {
+    components = { 
+        position = Position.new(Vec3.MakeVec3(277.277, colliders_y, -225.381)),
         orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
         scale = Scale.new(Vec3.MakeVec3(1,1,1)),
         rigidbody_static = RigidbodyStatic.new(),
@@ -119,7 +119,7 @@ table.insert(nivel, {
 })
 table.insert(nivel, {
     components = { 
-        position = Position.new(Vec3.MakeVec3(236.477, colliders_y, -141.98)),
+        position = Position.new(Vec3.MakeVec3(207.677, colliders_y, -101.18)),
         orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
         scale = Scale.new(Vec3.MakeVec3(1,1,1)),
         rigidbody_static = RigidbodyStatic.new(),
@@ -132,7 +132,7 @@ table.insert(nivel, {
 table.insert(nivel, {
     components = {
         finish_line = FinishLine.new(3),
-        position = Position.new(Vec3.MakeVec3(113.4, colliders_y, 124.7)),
+        position = Position.new(Vec3.MakeVec3(63.001, colliders_y, 80.9001)),
         orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
         scale = Scale.new(Vec3.MakeVec3(1,1,1)),
         rigidbody_static = RigidbodyStatic.new(),
