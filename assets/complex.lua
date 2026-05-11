@@ -43,7 +43,6 @@ table.insert(nivel, {
         collider_box = ColliderBox.new(Vec3.MakeVec3(25,100,250))
     }
 })
--- HELPER
 table.insert(nivel, {
     components = {
         position = Position.new(Vec3.MakeVec3(106.523, 8.5170, -372.983)),
@@ -90,7 +89,7 @@ table.insert(nivel, {
     }
 })
 table.insert(nivel, {
-    components = { 
+    components = {
         position = Position.new(Vec3.MakeVec3(-165.524, 8.517, 192.82)),
         orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
         scale = Scale.new(Vec3.MakeVec3(1,1,1)),
@@ -99,8 +98,8 @@ table.insert(nivel, {
     }
 })
 table.insert(nivel, {
-    components = { 
-        position = Position.new(Vec3.MakeVec3(-147.676, 8.517, -255.981)),
+    components = { tag_helper = TagHelper.new(),
+        position = Position.new(Vec3.MakeVec3(161.324, 8.517, -255.981)),
         orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
         scale = Scale.new(Vec3.MakeVec3(1,1,1)),
         rigidbody_static = RigidbodyStatic.new(),
@@ -131,11 +130,11 @@ table.insert(nivel, {
 table.insert(nivel, {
     components = {
         finish_line = FinishLine.new(3),
-        position = Position.new(Vec3.MakeVec3(-43.8, 16.7, 26.3)),
+        position = Position.new(Vec3.MakeVec3(113.4, 16.7, 124.7)),
         orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
         scale = Scale.new(Vec3.MakeVec3(1,1,1)),
         rigidbody_static = RigidbodyStatic.new(),
-        sensor_box = SensorBox.new(Vec3.MakeVec3(18, 31, 3))
+        sensor_box = SensorBox.new(Vec3.MakeVec3(30, 100, 10))
     }
 })
 
