@@ -170,7 +170,7 @@ table.insert(nivel, {
 
 local waypoints_pos = {
     Vec3.MakeVec3(60.373, 14.501,208.141),--1
-    Vec3.MakeVec3(-226.324, 12.393,103.188),--2
+    Vec3.MakeVec3(-237.124, 12.393,208.189),--2
     Vec3.MakeVec3(-229.324, 12.393,89.5948),--3
     Vec3.MakeVec3(-59.5229, 20.477,86.3297),--4
     Vec3.MakeVec3(-68.1649, 12.933,-261.571),--5
@@ -192,7 +192,7 @@ local waypoints_pos = {
     -- Vec3.MakeVec3(154.52,10.996,65.102)--21
 }
 
-local currently_debugging = 8
+local currently_debugging = 2
 -- WAYPOINTS
 for i=1, #waypoints_pos,1 do
     table.insert(nivel, {
