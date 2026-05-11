@@ -26,6 +26,26 @@ table.insert(nivel,  {
         scale = Scale.new(Vec3.MakeVec3(map_scale,-map_scale,map_scale)),
     }
 })
+--suelo
+table.insert(nivel, {
+    components = {               
+        position = Position.new(Vec3.MakeVec3(-111.676, 0, -171.377)),
+        orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
+        scale = Scale.new(Vec3.MakeVec3(1,1,1)),
+        rigidbody_static = RigidbodyStatic.new(),
+        collider_box = ColliderBox.new(Vec3.MakeVec3(500,1,500))
+    }
+})
+--techo
+table.insert(nivel, {
+    components = {               
+        position = Position.new(Vec3.MakeVec3(-111.676, colliders_y/2, -171.377)),
+        orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
+        scale = Scale.new(Vec3.MakeVec3(1,1,1)),
+        rigidbody_static = RigidbodyStatic.new(),
+        collider_box = ColliderBox.new(Vec3.MakeVec3(500,1,500))
+    }
+})
 
 table.insert(nivel, {
     components = {               
