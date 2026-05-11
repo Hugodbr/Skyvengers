@@ -233,6 +233,7 @@ for i=1,#starting_position,1 do
         prefab = "assets/prefabs/plane_base.lua",
         components = {
             position = Position.new(starting_position[i]),
+            tag_enemy = TagEnemy.new();
         }  
     })
 end
