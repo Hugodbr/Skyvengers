@@ -15,7 +15,7 @@ namespace sky {
         tasy::entity savior_entity;
 
         //Move speed
-        float ms = 12.0f;
+        float ms = 36.0f;
 
         public:
             move_all_system() = default;
