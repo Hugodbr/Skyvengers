@@ -15,7 +15,15 @@ table.insert(nivel,
 })
 
 local colliders_y = 100;
-
+-- throw here the helper pa q no moleste
+-- table.insert(nivel,{
+--     components = {
+--         position = Position.new(Vec3.MakeVec3(0, 0, 0)),
+--         orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
+--         scale = Scale.new(Vec3.MakeVec3(map_scale,-map_scale,map_scale)),
+--         tag_helper = TagHelper.new()
+--     }
+-- })
 local map_scale = 500;
 -- SUELO GIGANTE
 table.insert(nivel,  {
@@ -57,7 +65,7 @@ table.insert(nivel, {
     }
 })
 table.insert(nivel, {
-    components = {tag_helper = TagHelper.new(),  
+    components = { 
         position = Position.new(Vec3.MakeVec3(108.123, colliders_y, 125.422)),
         orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
         scale = Scale.new(Vec3.MakeVec3(1,1,1)),
@@ -161,46 +169,50 @@ table.insert(nivel, {
 })
 
 local waypoints_pos = {
-    Vec3.MakeVec3(48.973, 14.501,56.94),--1
-    Vec3.MakeVec3(47.877, 12.393,5.1873),--2
-    Vec3.MakeVec3(47.877, 12.393,-77.805),--3
-    Vec3.MakeVec3(47.877, 20.477,-135.67),--4
-    Vec3.MakeVec3(33.835, 12.933,-178.17),--5
-    Vec3.MakeVec3(-35.496,12.862,-180.35),--6
-    Vec3.MakeVec3(-98.274,12.862,-187.07),--7
-    Vec3.MakeVec3(-160.25,12.862,-182.13),--8
-    Vec3.MakeVec3(-160.35, 6.987, -111.35),--9
-    Vec3.MakeVec3(-111.38,11.041,-103.02),--10
-    Vec3.MakeVec3(-51.85,11.041, -100.02),--11
-    Vec3.MakeVec3(-51.85,11.041, -43.707),--12
-    Vec3.MakeVec3(-51.85, 11.041, 7.4668),--13
-    Vec3.MakeVec3(-51.85, 11.041, 79.268),--14
-    Vec3.MakeVec3(-51.85,11.041,132.69),--15
-    Vec3.MakeVec3(-2.84,15.463,144.05),--16
-    Vec3.MakeVec3(16.895,20.707,150.22),--17
-    Vec3.MakeVec3(57.72,10.996,149.25),--18
-    Vec3.MakeVec3(134.17,10.996,149.25),--19
-    Vec3.MakeVec3(153.63,10.996,134.89),--20
-    Vec3.MakeVec3(154.52,10.996,65.102)--21
+    Vec3.MakeVec3(60.373, 14.501,208.141),--1
+    Vec3.MakeVec3(-226.324, 12.393,103.188),--2
+    Vec3.MakeVec3(-229.324, 12.393,89.5948),--3
+    Vec3.MakeVec3(-59.5229, 20.477,86.3297),--4
+    Vec3.MakeVec3(-68.1649, 12.933,-261.571),--5
+    Vec3.MakeVec3(208.705,12.862,-263.151),--6
+    Vec3.MakeVec3(-230.527,12.862,-143.87),--7
+    Vec3.MakeVec3(55.15,12.862,-138.93),--8
+    -- Vec3.MakeVec3(-160.35, 6.987, -111.35),--9
+    -- Vec3.MakeVec3(-111.38,11.041,-103.02),--10
+    -- Vec3.MakeVec3(-51.85,11.041, -100.02),--11
+    -- Vec3.MakeVec3(-51.85,11.041, -43.707),--12
+    -- Vec3.MakeVec3(-51.85, 11.041, 7.4668),--13
+    -- Vec3.MakeVec3(-51.85, 11.041, 79.268),--14
+    -- Vec3.MakeVec3(-51.85,11.041,132.69),--15
+    -- Vec3.MakeVec3(-2.84,15.463,144.05),--16
+    -- Vec3.MakeVec3(16.895,20.707,150.22),--17
+    -- Vec3.MakeVec3(57.72,10.996,149.25),--18
+    -- Vec3.MakeVec3(134.17,10.996,149.25),--19
+    -- Vec3.MakeVec3(153.63,10.996,134.89),--20
+    -- Vec3.MakeVec3(154.52,10.996,65.102)--21
 }
 
+local currently_debugging = 8
 -- WAYPOINTS
 for i=1, #waypoints_pos,1 do
     table.insert(nivel, {
         components = {
+            world_image_descriptor = WorldImageDescriptor.MakeWorldImageDescriptor("assets/img/"..i..".png"),
             position = Position.new(waypoints_pos[i]),
+            scale = Scale.new(Vec3.MakeVec3(20,20,20)),
+            orientation = Orientation.new(Quaternion.LookZUpLH(Vec3.MakeVec3(0,-1,0), Vec3.MakeVec3(1,0,0))),
             waypoint_tag = WaypointTag.new(i);
         }
     })
 end
 
 local starting_position = {
-    Vec3.MakeVec3(89.307, 9.4551, 54.508),
-    Vec3.MakeVec3(93.962, 9.4551, 64.993),
-    Vec3.MakeVec3(99.042, 9.4551, 54.508),
-    Vec3.MakeVec3(102.7,  9.4551, 64.993),
-    Vec3.MakeVec3(107.94, 9.4551, 54.508),
-    Vec3.MakeVec3(112.6,  9.4551, 64.993)
+    Vec3.MakeVec3(69.4385-5,  9.4551, 62.993),
+    Vec3.MakeVec3(69.4385,  9.4551, 62.993-5),
+    Vec3.MakeVec3(69.4385,  9.4551, 62.993+5),
+    Vec3.MakeVec3(69.4385+5,  9.4551, 62.993+5),
+    Vec3.MakeVec3(69.4385+2,  9.4551, 62.993-5),
+    Vec3.MakeVec3(69.4385,  9.4551, 62.993)
 }
 
 --index 1..n
