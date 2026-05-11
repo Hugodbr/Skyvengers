@@ -25,13 +25,13 @@ namespace sky {
         (void)delta_time;
     }
 
-    void move_all_system::fixed_update(float fixed_delta_time)
+    void move_all_system::fixed_update(float dt)
     {
-        (void)fixed_delta_time;
 
         tasy::engine& engine = tasy::engine::get_engine();
 
         auto& c = engine.find_component<tasy::position>(savior_entity);
+        auto& scale = engine.find_component<tasy::scale>(savior_entity);
 
         if (engine.get_key(tasy::input::R)) {
             record_and_print();
@@ -39,21 +39,51 @@ namespace sky {
         if (engine.get_key(tasy::input::I)) {
             print_delta_recorded();
         }
-        if (engine.get_key(tasy::input::O)) {
+        if (engine.get_key(tasy::input::P)) {
             print_current();
         }
 
+        if (engine.get_key(tasy::input::U)) {
+            c.pos.y() += ms*dt;
+        }
+        if (engine.get_key(tasy::input::D)) {
+            c.pos.y() -= ms*dt;
+        }
+        if (engine.get_key(tasy::input::Left)) {
+            c.pos.z() += ms * dt;
+        }
+        if (engine.get_key(tasy::input::Right)) {
+            c.pos.z() -= ms * dt;
+        }
         if (engine.get_key(tasy::input::Up)) {
-            c.pos.y() += 0.1f;
+            c.pos.x() += ms * dt;
         }
         if (engine.get_key(tasy::input::Down)) {
-            c.pos.y() -= 0.1f;
+            c.pos.x() -= ms * dt;
         }
-        if (engine.get_key(tasy::input::N)) {
-            c.pos.z() += 0.1f;
+        if (engine.get_key(tasy::input::X)) {
+            if (engine.get_key(tasy::input::LControl)) {
+                scale.scale.x() += ms * dt;
+            }
+            else {
+                scale.scale.x() -= ms * dt;
+            }
         }
-        if (engine.get_key(tasy::input::M)) {
-            c.pos.z() -= 0.1f;
+        if (engine.get_key(tasy::input::Y)) {
+            if (engine.get_key(tasy::input::LControl)) {
+                scale.scale.y() += ms * dt;
+            }
+            else {
+                scale.scale.y() -= ms * dt;
+            }
+        }
+        if (engine.get_key(tasy::input::Z)) {
+            if (engine.get_key(tasy::input::LControl)) {
+                scale.scale.z() += ms * dt;
+            }
+            else {
+                scale.scale.z() -= ms * dt;
+            }
         }
 
 
@@ -64,9 +94,11 @@ namespace sky {
         tasy::engine& engine = tasy::engine::get_engine();
 
         auto c = engine.find_component<tasy::position>(savior_entity);
+        auto s = engine.find_component<tasy::scale>(savior_entity);
         recorded_pos = c.pos;
+        recorded_scale = s.scale;
 
-        std::cout << "pos= " << recorded_pos << std::endl;
+        std::cout << "pos= " << recorded_pos << " scale=" << recorded_scale << std::endl;
     }
 
     void move_all_system::print_delta_recorded()
@@ -81,5 +113,9 @@ namespace sky {
         auto c = engine.find_component<tasy::position>(savior_entity);
 
         std::cout << "curr pos= " << c.pos << std::endl;
+
+        auto s = engine.find_component<tasy::scale>(savior_entity);
+
+        std::cout << "curr scale= " << s.scale << std::endl;
     }
 }

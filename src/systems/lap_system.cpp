@@ -109,7 +109,7 @@ namespace sky
                 pos.pos
             );
             race.progress = progress;
-            tasy::log("progress:"+std::to_string(race.progress));
+            //tasy::log("progress:"+std::to_string(race.progress));
             racers.push_back({ e, race.progress });
 
             // --- TARGET ---
@@ -123,7 +123,7 @@ namespace sky
             {
                 race.current_point = (race.current_point + 1) % way_points.size();
             }
-            tasy::log("Point to follow idx:" + std::to_string(race.current_point));
+            //tasy::log("Point to follow idx:" + std::to_string(race.current_point));
 
             (void)progress;
         }

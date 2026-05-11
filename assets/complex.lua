@@ -13,28 +13,52 @@ table.insert(nivel,
         -- camera_descriptor = CameraDescriptor.new(90, 0.1, 10000.0),
     }
 })
+
+local map_scale = 500;
 -- SUELO GIGANTE
 table.insert(nivel,  {
     components = {
         rendering_entity_descriptor = RenderingEntityDescriptor.MakeRenderingEntityDescriptor("assets/3D/map2/map2.mesh"),
         position = Position.new(Vec3.MakeVec3(0, 0, 0)),
         orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
-        scale = Scale.new(Vec3.MakeVec3(10.0, 10.0, 10.0)),
+        scale = Scale.new(Vec3.MakeVec3(map_scale,-map_scale,map_scale)),
     }
 })
 
 -- HELPER
 table.insert(nivel, {
     components = {
-        tag_helper = TagHelper.new(); 
-        position = Position.new(Vec3.MakeVec3(-43.8764, 8.5170, -19.7781)),
+        position = Position.new(Vec3.MakeVec3(-77.6763, 8.5170, -72.7781)),
         orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
         scale = Scale.new(Vec3.MakeVec3(1,1,1)),
         rigidbody_static = RigidbodyStatic.new(),
-        collider_capsule = ColliderCapsule.new(1.6992, 17.4508)
+        collider_box = ColliderBox.new(Vec3.MakeVec3(50,100,250))
     }
 })
--- WILL EXPLODE OTHERWISE
+-- HELPER
+table.insert(nivel, {
+    components = {
+        tag_helper = TagHelper.new(); 
+        position = Position.new(Vec3.MakeVec3(-75.9237, 8.5170, 25.822)),
+        orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
+        scale = Scale.new(Vec3.MakeVec3(1,1,1)),
+        rigidbody_static = RigidbodyStatic.new(),
+        collider_box = ColliderBox.new(Vec3.MakeVec3(50,100,250))
+    }
+})
+-- (UP) WILL EXPLODE OTHERWISE
+
+-- FINISH LINE
+table.insert(nivel, {
+    components = {
+        finish_line = FinishLine.new(3),
+        position = Position.new(Vec3.MakeVec3(-43.8, 16.7, 26.3)),
+        orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
+        scale = Scale.new(Vec3.MakeVec3(1,1,1)),
+        rigidbody_static = RigidbodyStatic.new(),
+        sensor_box = SensorBox.new(Vec3.MakeVec3(18, 31, 3))
+    }
+})
 
 local waypoints_pos = {
     Vec3.MakeVec3(48.973, 14.501,56.94),--1
