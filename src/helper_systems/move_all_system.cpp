@@ -22,7 +22,15 @@ namespace sky {
 
     void move_all_system::update(float delta_time)
     {
+        tasy::engine& engine = tasy::engine::get_engine();
+
+        //if (!engine.get_key(tasy::input::Key::L)) return;
+
         (void)delta_time;
+        auto [cam_ent, cam] = *engine.iter_leading<tasy::camera>().begin();
+        for (auto [ent, wi] : engine.iter_leading<tasy::world_image>()) {
+            engine.look_towards_entity(ent, cam_ent);
+        }
     }
 
     void move_all_system::fixed_update(float dt)
