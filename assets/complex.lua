@@ -16,14 +16,14 @@ table.insert(nivel,
 
 local colliders_y = 100;
 -- throw here the helper pa q no moleste
--- table.insert(nivel,{
---     components = {
---         position = Position.new(Vec3.MakeVec3(0, 0, 0)),
---         orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
---         scale = Scale.new(Vec3.MakeVec3(map_scale,-map_scale,map_scale)),
---         tag_helper = TagHelper.new()
---     }
--- })
+table.insert(nivel,{
+    components = {
+        position = Position.new(Vec3.MakeVec3(0, 0, 0)),
+        orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
+        scale = Scale.new(Vec3.MakeVec3(1,1,1)),
+        tag_helper = TagHelper.new()
+    }
+})
 local map_scale = 500;
 -- SUELO GIGANTE
 table.insert(nivel,  {
