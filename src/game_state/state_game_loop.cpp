@@ -139,6 +139,17 @@ namespace sky {
 		
 		state_results::set_time(chrono->get_time_milliseconds());
 		
+
+		tasy::engine& engine = tasy::engine::get_engine();
+		//engine.play_sound(player);
+		for (auto [ent, plane_tag] : engine.iter_leading<sky::plane_tag>()) {
+			engine.stop_sound(ent);
+		}
+
+		for (auto [ent, speaker_tag] : engine.iter_leading<sky::speaker_tag>()) {
+			engine.stop_sound(ent);
+		}
+
 		delete ui_mngr;
 		delete chrono;
 	}
