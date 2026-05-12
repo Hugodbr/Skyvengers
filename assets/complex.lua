@@ -238,4 +238,16 @@ for i=1,#starting_position,1 do
     })
 end
 
+-- música de fondo
+table.insert(nivel,{
+    components = {
+        speaker_bundle_flat = SpeakerBundleFlat.MakeSpeakerBundleFlat(
+            "funk_2.mp3",
+            SpeakerFlags.loop,
+            0.1
+        ),
+        speaker_tag = SpeakerTag.new()
+    }
+})
+
 return nivel;

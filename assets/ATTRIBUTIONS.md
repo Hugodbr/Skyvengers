@@ -6,6 +6,7 @@ Los recursos utilizados en este juego son de creación propia, a menos que se in
 
 - Efecto de sonido "thruster.mp3" - [Maxx222 via Pixabay](https://pixabay.com/sound-effects/film-special-effects-rocketthrustmaxx-100019/).
 - Banda sonora "funk.mp3" - [LightBeatsMusic via Pixabay](https://pixabay.com/music/funk-joyful-rhythm-walk-funk-513936/)
+- Banda sonora "funk_2.mp3" - [prettyjohn1 via Pixabay](https://pixabay.com/music/funk-funk-503900/)
 
 ## Modelos
 
