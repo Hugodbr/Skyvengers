@@ -115,6 +115,7 @@ namespace sky
             // --- TARGET ---
             tasy::vec3_f32 target = way_points[race.current_point];
             tasy::vec3_f32 toTarget = target - pos.pos;
+            toTarget.y() = 0;
 
             float dist = toTarget.norm();
 

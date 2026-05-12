@@ -24,7 +24,7 @@ namespace sky
     {
         tasy::engine& engine = tasy::engine::get_engine();
 
-        auto player_view = engine.iter<tasy::position&, tasy::orientation&, sky::player_tag>();
+        auto player_view = engine.iter<tasy::position&, tasy::orientation&, sky::player_tag&>();
         assert(player_view.begin() != player_view.end() && "[camera_system::update_third_person_camera] NO PLAYER FOUND.");
         auto [player, player_pos_cmp, player_ori_cmp, player_tag] = *player_view.begin();
         std::cout << "player= " << player << std::endl;
@@ -61,7 +61,9 @@ namespace sky
             {
                 if (!ecstasy.has_component<sky::player_tag>(data.other_entity)) continue;
 
-                if (data.contact_type == tasy::TRIGGER_EXIT) {
+                race_progress r_p = ecstasy.find_component<sky::race_progress>(data.other_entity);
+                if ( r_p.current_point == 0 && data.contact_type == tasy::TRIGGER_EXIT) {
+
                     fl_cmp.curr_lap++;
                     if (fl_cmp.curr_lap > fl_cmp.num_laps) {
                         auto& gm = sky::game_manager::get_game_manager();
