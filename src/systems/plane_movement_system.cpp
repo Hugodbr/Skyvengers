@@ -38,7 +38,7 @@ namespace sky
 
     void plane_movement_system::fixed_update(float fixed_delta_time)
     {
-        //update_player(fixed_delta_time);
+        update_player(fixed_delta_time);
         update_enemy_ai_for_kinematic(fixed_delta_time);
     }
 

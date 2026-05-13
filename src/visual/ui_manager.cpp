@@ -1,6 +1,7 @@
 #include "ui_manager.hpp"
 #include <tasy_game_api.hpp>
 #include "components/game_components.hpp"
+#include "../components/constants.hpp"
 
 namespace sky {
 	ui_manager::ui_manager()
@@ -82,7 +83,7 @@ namespace sky {
 		if (seconds_since_start < 0) {
 			tasy::log("WARNING: seconds_since_start was less than 0 on call to ui_manager::set_time");
 		}
-		tasy::engine::get_engine().find_component<tasy::uitext>(text_ents[ui_text::UI_TIME]).text = std::to_string(seconds_since_start) + " s";
+		tasy::engine::get_engine().find_component<tasy::uitext>(text_ents[ui_text::UI_TIME]).text = sky::get_number_with_n_decimals(seconds_since_start, 2) + " s";
 	}
 
 	void ui_manager::set_ranking(int ranking)
