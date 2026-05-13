@@ -38,7 +38,7 @@ namespace sky
 
     void plane_movement_system::fixed_update(float fixed_delta_time)
     {
-        update_player(fixed_delta_time);
+        //update_player(fixed_delta_time);
         update_enemy_ai_for_kinematic(fixed_delta_time);
     }
 
@@ -214,6 +214,7 @@ namespace sky
         tasy::engine& engine = tasy::engine::get_engine();
 
         for (auto [enemy, enemy_tag, pos, accel, vel, race] : engine.iter_leading<const sky::enemy_tag, const tasy::position&, tasy::acceleration&, tasy::velocity&, sky::race_progress&>()) {
+            
             if (way_points.empty()) {
                 tasy::log("WARNING: There is no way points defined");
                 return;
@@ -223,22 +224,46 @@ namespace sky
             tasy::vec3_f32 target = way_points[race.current_point];
             tasy::vec3_f32 toTarget = target - pos.pos;
 
-            //float dist = toTarget.norm();
-
-            // Cambio de waypoint
-            //if (dist < trigger_radius)
-            //{
-            //    race.current_point = (race.current_point + 1) % way_points.size();
-            //}
-            //tasy::log("Point to follow idx:" + std::to_string(race.current_point));
+            float dist = toTarget.norm();
+            if (dist < 0.001f) continue;
 
             tasy::vec3_f32 desiredDir = toTarget.normalized();
             //tasy::log("Point_to_follow: " + std::to_string(desiredDir.x()) + "," + std::to_string(desiredDir.y()) + "," + std::to_string(desiredDir.z())+"\n");
+            
+            // --- FORWARD ACTUAL ---
+            tasy::vec3_f32 currentDir;
 
-            engine.look_towards_direction(enemy, desiredDir);
+            if (vel.linear.norm() > 0.01f)
+            {
+                currentDir = vel.linear.normalized();
+            }
+            else
+            {
+                currentDir = desiredDir;
+            }
+
+            // --- GIRO SUAVE ---
+            float turnSpeed = 2.5f; 
+            tasy::vec3_f32 newDir = (currentDir + (desiredDir - currentDir) * turnSpeed * fixed_delta_time).normalized();
+
+            engine.look_towards_direction(enemy, newDir);
+
+            // --- VELOCIDAD SUAVIZADA ---
+            float targetSpeed = enemy_speed;
+            float accelerationRate = 5.0f;
+
+            float currentSpeed = vel.linear.norm();
+            float newSpeed = currentSpeed + (targetSpeed - currentSpeed) * accelerationRate * fixed_delta_time;
+
+            // --- NUEVO MOVIMIENTO ---
+            vel.linear = newDir * newSpeed;
+             
+        
+            //engine.look_towards_direction(enemy, desiredDir);
             //accel.linear += desiredDir * enemy_speed;
-            vel.linear = desiredDir * enemy_speed;
+            //vel.linear = desiredDir * enemy_speed;
         }
+
         (void)fixed_delta_time;
     }
 
