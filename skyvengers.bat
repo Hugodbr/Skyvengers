@@ -2,18 +2,21 @@
 setlocal
 
 echo Skyvengers solution script
-echo Enter the target architecture: 
-echo   available: x64,   x86  
-set /p architecture_input=":"
-set architecture=x%architecture_input:~-2%
+@REM echo Enter the target architecture: 
+@REM echo   available: x64,   x86  
+@REM set /p architecture_input=":"
+@REM set architecture=x%architecture_input:~-2%
+set architecture=x64
 
 set SOURCE_DIRECTORY="%~dp0"
 cd %SOURCE_DIRECTORY%
-if "%architecture_input%" == "" (
-    call .\script\validate.bat
-) else (
-    call .\script\configure.bat %SOURCE_DIRECTORY% %architecture%
-)
+@REM if "%architecture_input%" == "" (
+@REM     call .\script\validate.bat
+@REM ) else (
+@REM     call .\script\configure.bat %SOURCE_DIRECTORY% %architecture%
+@REM )
+
+call .\script\configure.bat %SOURCE_DIRECTORY% %architecture%
 
 cd %SOURCE_DIRECTORY%
 start .\cbuild\msvc-%architecture%\skyvengers.sln
