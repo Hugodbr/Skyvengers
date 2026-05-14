@@ -7,6 +7,20 @@ project(
     DESCRIPTION "Skyvengers"
     LANGUAGES C CXX
 )
+
+    option(ENABLE_ASAN "Enable AddressSanitizer" ON)
+
+    if (ENABLE_ASAN AND MSVC)
+        add_compile_options(
+            /fsanitize=address
+            /Zi
+        )
+
+        add_link_options(
+            /DEBUG
+        )
+    endif()
+
     include(FetchContent)
     set(FETCHCONTENT_UPDATES_DISCONNECTED OFF)
     FetchContent_Declare(
