@@ -66,7 +66,7 @@ namespace sky
         // up projection into world y
         tasy::vec3_f32 proj_uy = up.dot(tasy::UP) * tasy::UP;
 
-        if ((proj_fx + proj_fz).norm() > 0.8f) {
+        if ((proj_fx + proj_fz).norm() > 0.5f) {
             if (engine.get_key(tasy::input::Key::W)) {
                  player_vel_cmp.angular_body.x() = -player_mov_decr.angular_vel;
             }

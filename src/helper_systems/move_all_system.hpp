@@ -14,8 +14,11 @@ namespace sky {
 
         tasy::entity savior_entity;
 
+        tasy::vec3_f32 init_half_size;
+        //tasy::vec3_f32 recorded_pos;
+
         //Move speed
-        float ms = 36.0f;
+        float ms = 34.0f;
 
         public:
             move_all_system() = default;

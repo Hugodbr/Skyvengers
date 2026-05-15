@@ -632,7 +632,9 @@ table.insert(nivel, {
     prefab = "assets/prefabs/plane_base.lua",
     components = {
         position = Position.new(player_starting_pos),
-        tag_player = TagPlayer.new();  
+        orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
+        tag_player = TagPlayer.new(),
+        movement_descriptor = MovementDescriptor.new(40, 1, 10, 1, 15)
     }  
 })
 
@@ -666,7 +668,9 @@ for i=1,#enemy_offsets do
         prefab = "assets/prefabs/plane_base.lua",
         components={
             position = Position.new(new_pos),
-            tag_enemy = TagEnemy.new();
+            tag_enemy = TagEnemy.new(),
+            orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
+            movement_descriptor = MovementDescriptor.new(40, 1, 10, 1, 15)
         }
     })
 end

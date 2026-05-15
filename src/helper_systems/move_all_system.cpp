@@ -18,6 +18,9 @@ namespace sky {
 
         savior_entity = saveme;
         init_pos = pos_cmp.pos;
+
+        //auto& coll = engine.find_component<tasy::collider_box>(savior_entity);
+        //init_half_size = coll.half_extends;
     }
 
     void move_all_system::update(float delta_time)
@@ -35,11 +38,20 @@ namespace sky {
 
     void move_all_system::fixed_update(float dt)
     {
-
         tasy::engine& engine = tasy::engine::get_engine();
+
+        auto player_view = engine.iter_leading<sky::player_tag>();
+        assert(player_view.begin() != player_view.end() && "[plane_movement_system::update_player] NO PLAYER FOUND.");
+        auto [player, player_tag] = *player_view.begin();
+
+        engine.find_component<tasy::aabb>(player).box;
+
+        //std::cout << "size= " << engine.find_component<tasy::aabb>(player).box * engine.find_component<tasy::collider_box>(player).half_extends << std::endl;
+        //std::cout << "sizeBOX= " << engine.find_component<tasy::collider_box>(player).half_extends << std::endl;
 
         auto& c = engine.find_component<tasy::position>(savior_entity);
         auto& scale = engine.find_component<tasy::scale>(savior_entity);
+        //auto& coll = engine.find_component<tasy::collider_box>(savior_entity);
 
         if (engine.get_key(tasy::input::R)) {
             record_and_print();
@@ -51,10 +63,10 @@ namespace sky {
             print_current();
         }
 
-        if (engine.get_key(tasy::input::U)) {
+        if (engine.get_key(tasy::input::N)) {
             c.pos.y() += ms*dt;
         }
-        if (engine.get_key(tasy::input::D)) {
+        if (engine.get_key(tasy::input::M)) {
             c.pos.y() -= ms*dt;
         }
         if (engine.get_key(tasy::input::Left)) {
@@ -94,6 +106,25 @@ namespace sky {
             }
         }
 
+        //if (engine.get_key_up(tasy::input::T)) {
+        //    coll.half_extends += tasy::vec3_f32{ 1.0f, 0.0f, 0.0f } * 0.1f;
+        //}
+        //if (engine.get_key_up(tasy::input::Y)) {
+        //    coll.half_extends -= tasy::vec3_f32{ 1.0f, 0.0f, 0.0f } * 0.1f;
+        //}
+        //if (engine.get_key_up(tasy::input::G)) {
+        //    coll.half_extends += tasy::vec3_f32{ 0.0f, 1.0f, 0.0f } * 0.1f;
+        //}
+        //if (engine.get_key_up(tasy::input::H)) {
+        //    coll.half_extends -= tasy::vec3_f32{ 0.0f, 1.0f, 0.0f } * 0.1f;
+        //}
+        //if (engine.get_key_up(tasy::input::V)) {
+        //    coll.half_extends += tasy::vec3_f32{ 0.0f, 0.0f, 1.0f } * 0.1f;
+        //}
+        //if (engine.get_key_up(tasy::input::B)) {
+        //    coll.half_extends -= tasy::vec3_f32{ 0.0f, 0.0f, 1.0f } * 0.1f;
+        //}
+
 
     }
 
@@ -112,6 +143,12 @@ namespace sky {
     void move_all_system::print_delta_recorded()
     {
         std::cout << "deltapos= " << (recorded_pos - init_pos) << std::endl;
+
+        tasy::engine& engine = tasy::engine::get_engine();
+        auto& coll = engine.find_component<tasy::collider_box>(savior_entity);
+
+        std::cout << "deltacol= " << (coll.half_extends - init_half_size) << std::endl;
+
     }
 
     void move_all_system::print_current()
@@ -124,6 +161,6 @@ namespace sky {
 
         auto s = engine.find_component<tasy::scale>(savior_entity);
 
-        std::cout << "curr scale= " << s.scale << std::endl;
+        std::cout << "curr scalec= " << s.scale << std::endl;
     }
 }
