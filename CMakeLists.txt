@@ -8,9 +8,14 @@ project(
     LANGUAGES C CXX
 )
 
-    option(ENABLE_ASAN "Enable AddressSanitizer" ON)
+    # option(ENABLE_ASAN "Enable AddressSanitizer" ON)
+
+    set(ENABLE_ASAN ON CACHE BOOL "Enable AddressSanitizer" FORCE)
+
+    message(STATUS "ENABLE_ASAN=${ENABLE_ASAN}")
 
     if (ENABLE_ASAN AND MSVC)
+        message(WARNING "Activating ASAN")
         add_compile_options(
             /fsanitize=address
             /Zi
