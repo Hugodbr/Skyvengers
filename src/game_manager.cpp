@@ -2,6 +2,15 @@
 
 #include <tasy_engine.hpp>
 #include "components/game_components.hpp"
+#include <crtdbg.h>
+
+//#ifdef _DEBUG
+//// Redefine new en este TU para que registre fichero/linea
+//#define DEBUG_NEW new(_NORMAL_BLOCK, __FILE__, __LINE__)
+//#else
+//#define DEBUG_NEW new
+//#endif
+//#define new DEBUG_NEW
 
 namespace sky {
 
@@ -12,13 +21,13 @@ namespace sky {
 		return *_singleton;
 	}
 
-    void game_manager::register_components(tasy::engine &engine)
-    {
+	void game_manager::register_components(tasy::engine& engine)
+	{
 		tasy::debugbreak_fail_if(components_has_been_registered, "This function must only be called once");
 		components_has_been_registered = true;
 
 		engine.register_component_with_scripting<player_tag>("TagPlayer", "tag_player", std::bind_front(&tasy::engine::emplace_component<player_tag, player_tag>, &engine));
-		engine.register_component_with_scripting<enemy_tag>("TagEnemy", "tag_enemy",std::bind_front(&tasy::engine::emplace_component<enemy_tag, enemy_tag>, &engine));
+		engine.register_component_with_scripting<enemy_tag>("TagEnemy", "tag_enemy", std::bind_front(&tasy::engine::emplace_component<enemy_tag, enemy_tag>, &engine));
 		engine.register_component_with_scripting<ui_time_tag>("TagUITime", "tag_ui_time", std::bind_front(&tasy::engine::emplace_component<ui_time_tag, ui_time_tag>, &engine));
 		engine.register_component_with_scripting<ui_laps_tag>("TagUILaps", "tag_ui_laps", std::bind_front(&tasy::engine::emplace_component<ui_laps_tag, ui_laps_tag>, &engine));
 		engine.register_component_with_scripting<ui_ranking_tag>("TagUIRanking", "tag_ui_ranking", std::bind_front(&tasy::engine::emplace_component<ui_ranking_tag, ui_ranking_tag>, &engine));
@@ -53,8 +62,8 @@ namespace sky {
 		);
 	}
 
-    void game_manager::update_state()
-    {
+	void game_manager::update_state()
+	{
 		if (queued_state != nullptr) {
 			// switch to queued state
 			previous_state = current_state;
@@ -206,7 +215,7 @@ namespace sky {
 	{
 		assert(!_singleton);
 		_singleton = new game_manager();
-		
+
 		_singleton->register_components(tasy::engine::get_engine());
 
 		_singleton->start();
@@ -262,6 +271,7 @@ namespace sky {
 		delete main_menu;
 		delete pause;
 		delete results;
+		delete level_selection;
 	}
 
 
