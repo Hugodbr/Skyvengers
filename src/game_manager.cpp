@@ -3,6 +3,7 @@
 #include <tasy_engine.hpp>
 #include "components/game_components.hpp"
 #include <crtdbg.h>
+#include "leak_detection.hpp"
 
 //#ifdef _DEBUG
 //// Redefine new en este TU para que registre fichero/linea

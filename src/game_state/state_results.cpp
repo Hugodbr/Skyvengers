@@ -7,6 +7,7 @@
 
 
 #include "../game_manager.hpp"
+#include "../leak_detection.hpp"
 namespace sky {
 	void state_results::init()
 	{

@@ -2,6 +2,7 @@
 #include <tasy_game_api.hpp>
 
 #include <filesystem>
+#include <crtdbg.h>
 
 
 #include "game_manager.hpp"
@@ -11,6 +12,7 @@
 //ERASE THIS
 #include "visual/ui_manager.hpp"
 //END ERASE THIS
+#include "leak_detection.hpp"
 
 namespace sky {
 
@@ -31,8 +33,16 @@ namespace sky {
 
 	extern "C" {
 		//ui_manager my_ui;
-		__declspec(dllexport) bool init_game(tasy::engine* eng) 
+		__declspec(dllexport) bool init_game(tasy::engine* eng)
 		{
+#ifdef _DEBUG
+			_CrtSetDbgFlag(_CRTDBG_ALLOC_MEM_DF | _CRTDBG_LEAK_CHECK_DF);
+			_CrtSetReportMode(_CRT_WARN,  _CRTDBG_MODE_FILE);
+			_CrtSetReportFile(_CRT_WARN,  _CRTDBG_FILE_STDERR);
+			_CrtSetReportMode(_CRT_ERROR, _CRTDBG_MODE_FILE);
+			_CrtSetReportFile(_CRT_ERROR, _CRTDBG_FILE_STDERR);
+			//_CrtSetBreakAlloc(0); // set allocation number here to break on it in the debugger
+#endif
 			//tasy::engine& engine = tasy::engine::get_engine();
 
 			std::cout << std::filesystem::current_path() << std::endl;

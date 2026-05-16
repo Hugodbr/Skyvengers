@@ -4,6 +4,7 @@
 #include <tasy_game_api.hpp>
 
 #include "components/game_components.hpp"
+#include "../leak_detection.hpp"
 
 
 namespace sky {

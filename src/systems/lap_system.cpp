@@ -12,6 +12,7 @@
 
 #include "components/game_components.hpp"
 #include <tasy_game_api.hpp>
+#include "../leak_detection.hpp"
 
 
 namespace sky 
@@ -47,6 +48,11 @@ namespace sky
         }
 
         (void)engine;
+    }
+
+    void lap_system::exit()
+    {
+        way_points.clear();
     }
 
     void lap_system::update(float delta_time)
@@ -93,7 +99,7 @@ namespace sky
 
     void lap_system::update_ranking()
     {
-        auto gm = game_manager::get_game_manager();
+        auto& gm = game_manager::get_game_manager();
         tasy::engine& engine = tasy::engine::get_engine();
 
         if (way_points.empty()) return;

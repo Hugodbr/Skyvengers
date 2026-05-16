@@ -3,6 +3,7 @@
 #include "state_main_menu.hpp"
 #include "game_manager.hpp"
 #include "../systems/main_menu_system.hpp"
+#include "../leak_detection.hpp"
 
 
 namespace sky 

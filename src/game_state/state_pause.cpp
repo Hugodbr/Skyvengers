@@ -1,5 +1,6 @@
 #include "state_pause.hpp"
 #include "../game_manager.hpp"
+#include "../leak_detection.hpp"
 namespace sky {
 	void state_pause::init()
 	{

@@ -7,6 +7,7 @@
 
 #include "game_manager.hpp"
 #include "components/game_components.hpp"
+#include "../leak_detection.hpp"
 
 
 namespace sky {
@@ -135,6 +136,8 @@ namespace sky {
 		///Por ahora lo dejo asi
 		//if(chrono!=nullptr)
 		comunicate_end();
+
+		cam_sys.reset(); mov_sys.reset(); coll_sys.reset(); lap_sys.reset();
 		
 		state_results::set_time(chrono->get_time_milliseconds());
 		

@@ -5,6 +5,7 @@
 #include <hamilton/tasy_spatial.hpp>
 
 #include "components/game_components.hpp"
+#include "../leak_detection.hpp"
 
 
 namespace sky {

@@ -2,6 +2,7 @@
 #include <tasy_game_api.hpp>
 #include "components/game_components.hpp"
 #include "../components/constants.hpp"
+#include "../leak_detection.hpp"
 
 namespace sky {
 	ui_manager::ui_manager()

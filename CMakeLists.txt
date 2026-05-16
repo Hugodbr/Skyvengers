@@ -91,6 +91,7 @@ project(
 
             src/skyvengers_sample.hpp # temporary
 
+            src/leak_detection.hpp
             src/game_manager.hpp
 
             src/visual/ui_manager.hpp

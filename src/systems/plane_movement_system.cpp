@@ -11,6 +11,7 @@
 
 #include "components/game_components.hpp"
 #include <tasy_game_api.hpp>
+#include "../leak_detection.hpp"
 
 
 namespace sky 
@@ -29,6 +30,11 @@ namespace sky
         }
 
         (void)engine;
+    }
+
+    void plane_movement_system::exit()
+    {
+        way_points.clear();
     }
 
     void plane_movement_system::update(float delta_time)

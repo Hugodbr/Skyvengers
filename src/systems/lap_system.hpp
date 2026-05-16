@@ -17,6 +17,7 @@ namespace sky {
             ~lap_system() = default;
 
             void init();
+            void exit();
             void update(float delta_time);
             void fixed_update(float fixed_delta_time);
     };

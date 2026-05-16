@@ -1,6 +1,7 @@
 #include "level_selection.hpp"
 #include "state_game_loop.hpp"
 #include "../game_manager.hpp"
+#include "../leak_detection.hpp"
 
 void sky::state_level_selection::init()
 {
