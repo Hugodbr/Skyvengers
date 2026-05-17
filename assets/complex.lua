@@ -246,7 +246,7 @@ local waypoints_pos = {
 for i=1, #waypoints_pos,1 do
     table.insert(nivel, {
         components = {
-            world_image_descriptor = WorldImageDescriptor.MakeWorldImageDescriptor("assets/img/"..i..".png"),
+            --world_image_descriptor = WorldImageDescriptor.MakeWorldImageDescriptor("assets/img/"..i..".png"),
             position = Position.new(waypoints_pos[i]),
             scale = Scale.new(Vec3.MakeVec3(20,20,20)),
             orientation = Orientation.new(Quaternion.LookZUpLH(Vec3.MakeVec3(0,-1,0), Vec3.MakeVec3(1,0,0))),
