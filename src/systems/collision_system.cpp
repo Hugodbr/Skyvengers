@@ -71,8 +71,8 @@ namespace sky
             {
                 if (!ecstasy.has_component<sky::race_progress>(data.other_entity)) continue;
 
-                race_progress r_p = ecstasy.find_component<sky::race_progress>(data.other_entity);
-                if (data.contact_type == tasy::TRIGGER_ENTER && r_p.current_point == wp_tag.index) {
+                race_progress& r_p = ecstasy.find_component<sky::race_progress>(data.other_entity);
+                if (data.contact_type == tasy::TRIGGER_ENTER && r_p.current_point + 1 == wp_tag.index) {
                     {
                         r_p.current_point = (r_p.current_point + 1) % r_p.total_points;
                     }
