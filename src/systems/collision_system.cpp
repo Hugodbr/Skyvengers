@@ -27,6 +27,20 @@ namespace sky
         auto player_view = engine.iter<tasy::position&, tasy::orientation&, sky::player_tag&>();
         assert(player_view.begin() != player_view.end() && "[camera_system::update_third_person_camera] NO PLAYER FOUND.");
         auto [player, player_pos_cmp, player_ori_cmp, player_tag] = *player_view.begin();
+
+        int waypoint_count = 0;
+        for (auto [e, tag] :
+            engine.iter_leading<waypoint_tag>())
+        {
+            ++waypoint_count;
+        }
+
+        for (auto [e, r_p] :
+            engine.iter_leading<race_progress&>())
+        {
+            r_p.total_points = waypoint_count;
+        }
+
         std::cout << "player= " << player << std::endl;
     }
 
@@ -47,6 +61,21 @@ namespace sky
                 if (data.contact_type == tasy::CONTACT) {
                     vel_cmp.linear = data.normal * mv_cmp.bounce_vel;
                     acc_cmp.linear = tasy::vec3_f32::zero;
+                }
+            }
+        }
+
+        for (auto [entity, wp_tag,coll_cmp]: ecstasy.iter<waypoint_tag&, const tasy::collision>())
+        {
+            for (auto data : coll_cmp.data)
+            {
+                if (!ecstasy.has_component<sky::race_progress>(data.other_entity)) continue;
+
+                race_progress r_p = ecstasy.find_component<sky::race_progress&>(data.other_entity);
+                if (data.contact_type == tasy::TRIGGER_ENTER && r_p.current_point == wp_tag.index) {
+                    {
+                        r_p.current_point = (r_p.current_point + 1) % r_p.total_points;
+                    }
                 }
             }
         }

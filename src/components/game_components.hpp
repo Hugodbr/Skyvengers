@@ -18,13 +18,14 @@ namespace sky {
 	struct race_progress
 	{
 		int current_point;
+		int total_points;
 		int lap;
 		int rank;
 		float progress;
 	};
 	constexpr race_progress make_race_progress_default() {
 		return race_progress{
-			0,0,0,0.0f
+			0,0,0,0,0.0f
 		};
 	}
 
