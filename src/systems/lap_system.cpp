@@ -80,13 +80,14 @@ namespace sky
         //float t = toPlayer.dot(segment) / segment_length;
         float dist_to_a = (wpA - position).norm();
         float dist_to_b = (wpB - position).norm();
-        float percentage = (dist_to_b) / (dist_to_a + dist_to_b);
+        float percentage = (dist_to_a) / (dist_to_a + dist_to_b);
 
         // Clamp para evitar valores raros
         //t = std::clamp(t, 0.0f, 1.0f);
 
         // Progreso total
         float progress = lap * numPoints + current_point + percentage;
+        std::cout << "lap: " << lap << "numPoints: " << numPoints << "current: " << current_point <<"percentage:" <<percentage << '\n';
 
         return progress;
     }
