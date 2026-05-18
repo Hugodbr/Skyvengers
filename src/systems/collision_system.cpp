@@ -83,6 +83,7 @@ namespace sky
                             }
                         }
                         r_p.current_point = (r_p.current_point + 1) % r_p.total_points;
+                        if (r_p.current_point == 0) ++r_p.lap;
                     }
                 }
             }
