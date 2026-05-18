@@ -72,35 +72,43 @@ namespace sky
                 if (!ecstasy.has_component<sky::race_progress>(data.other_entity)) continue;
 
                 race_progress& r_p = ecstasy.find_component<sky::race_progress>(data.other_entity);
-                if (data.contact_type == tasy::TRIGGER_ENTER && r_p.current_point + 1 == wp_tag.index) {
+                if (data.contact_type == tasy::TRIGGER_ENTER && r_p.current_point == wp_tag.index) {
                     {
+                        if (ecstasy.has_component<finish_line>(entity) && ecstasy.has_component<player_tag>(data.other_entity)) {
+                            finish_line& fl_cmp = ecstasy.find_component<sky::finish_line>(entity);
+                            fl_cmp.curr_lap++;
+                            if (fl_cmp.curr_lap > fl_cmp.num_laps) {
+                                auto& gm = sky::game_manager::get_game_manager();
+                                gm.queue_state(sky::state::RESULTS);
+                            }
+                        }
                         r_p.current_point = (r_p.current_point + 1) % r_p.total_points;
                     }
                 }
             }
         }
 
-        auto fline_view = ecstasy.iter<finish_line&, const tasy::collision>();
+        //auto fline_view = ecstasy.iter<finish_line&, const tasy::collision>();
 
-        if (fline_view.begin() != fline_view.end()) 
-        {
-            auto [fline, fl_cmp, coll_cmp] = *fline_view.begin();
+        //if (fline_view.begin() != fline_view.end()) 
+        //{
+        //    auto [fline, fl_cmp, coll_cmp] = *fline_view.begin();
 
-            for (auto data : coll_cmp.data)
-            {
-                if (!ecstasy.has_component<sky::player_tag>(data.other_entity)) continue;
+        //    for (auto data : coll_cmp.data)
+        //    {
+        //        if (!ecstasy.has_component<sky::player_tag>(data.other_entity)) continue;
 
-                race_progress r_p = ecstasy.find_component<sky::race_progress>(data.other_entity);
-                if ( r_p.current_point == 0 && data.contact_type == tasy::TRIGGER_EXIT) {
+        //        race_progress r_p = ecstasy.find_component<sky::race_progress>(data.other_entity);
+        //        if ( r_p.current_point == 0 && data.contact_type == tasy::TRIGGER_EXIT) {
 
-                    fl_cmp.curr_lap++;
-                    if (fl_cmp.curr_lap > fl_cmp.num_laps) {
-                        auto& gm = sky::game_manager::get_game_manager();
-                        gm.queue_state(sky::state::RESULTS);
-                    }
-                }
-            }
-        }
+        //            fl_cmp.curr_lap++;
+        //            if (fl_cmp.curr_lap > fl_cmp.num_laps) {
+        //                auto& gm = sky::game_manager::get_game_manager();
+        //                gm.queue_state(sky::state::RESULTS);
+        //            }
+        //        }
+        //    }
+        //}
 
     }
 

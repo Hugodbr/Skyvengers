@@ -50,8 +50,9 @@ table.insert(nivel,  {
 -- FINISH LINE
 table.insert(nivel, {
     components = {
+        waypoint_tag = WaypointTag.new(0);
         finish_line = FinishLine.new(3),
-        position = Position.new(Vec3.MakeVec3(-43.8, 16.7, 26.3)),
+        position = Position.new(Vec3.MakeVec3(-48.524, 16.7, 26.3)),
         orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
         scale = Scale.new(Vec3.MakeVec3(1,1,1)),
         rigidbody_static = RigidbodyStatic.new(),
