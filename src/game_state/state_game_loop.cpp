@@ -53,8 +53,6 @@ namespace sky {
 		coll_sys->init();
 		lap_sys = std::make_unique<lap_system>();
 		lap_sys->init();
-		// socorro_sys = std::make_unique<move_all_system>();
-		// socorro_sys->init();
 
 		chrono = new tasy::chrono();
 		ui_mngr = new ui_manager();
@@ -98,8 +96,6 @@ namespace sky {
 		coll_sys->update(delta_time);
 		lap_sys->update(delta_time);
 
-		// socorro_sys->update(delta_time);
-
 		// ui_mngr->set_time(chrono->get_time_seconds());
 
 		auto fline_view = engine.iter<finish_line&>();
@@ -127,7 +123,6 @@ namespace sky {
 		mov_sys->fixed_update(fixed_delta_time);
 		coll_sys->fixed_update(fixed_delta_time);
 		lap_sys->fixed_update(fixed_delta_time);
-		// socorro_sys->fixed_update(fixed_delta_time);
 	}
 
 	void state_game_loop::exit()
