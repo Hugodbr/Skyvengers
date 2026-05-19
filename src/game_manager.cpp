@@ -32,20 +32,35 @@ namespace sky {
 		engine.register_component_with_scripting<ui_laps_tag>("TagUILaps", "tag_ui_laps", std::bind_front(&tasy::engine::emplace_component<ui_laps_tag, ui_laps_tag>, &engine));
 		engine.register_component_with_scripting<ui_ranking_tag>("TagUIRanking", "tag_ui_ranking", std::bind_front(&tasy::engine::emplace_component<ui_ranking_tag, ui_ranking_tag>, &engine));
 
-		engine.register_component_with_scripting<movement_descriptor>("MovementDescriptor", "movement_descriptor",
-			std::bind_front(&tasy::engine::emplace_component<movement_descriptor, movement_descriptor>, &engine),
-			sol::constructors<movement_descriptor(float linear_acc, float angular_acc, float linear_vel, float angular_vel, float bounce_vel)>(),
-			"linear_acc", &movement_descriptor::linear_acc,
-			"angular_acc", &movement_descriptor::angular_acc,
-			"linear_vel", &movement_descriptor::linear_vel,
-			"angular_vel", &movement_descriptor::angular_vel,
-			"bounce_vel", &movement_descriptor::bounce_vel
+		engine.register_component_with_scripting<movement_descriptor_player>("MovementDescriptorPlayer", "movement_descriptor_player",
+			std::bind_front(&tasy::engine::emplace_component<movement_descriptor_player, movement_descriptor_player>, &engine),
+			sol::constructors<movement_descriptor_player(float linear_acc, float angular_acc_x, float angular_acc_y, float angular_acc_z, float linear_vel, float angular_vel_x, float angular_vel_z)>(),
+			"linear_acc", &movement_descriptor_player::linear_acc,
+			"angular_acc_x", &movement_descriptor_player::angular_acc_x,
+			"angular_acc_y", &movement_descriptor_player::angular_acc_y,
+			"angular_acc_z", &movement_descriptor_player::angular_acc_z,
+			"linear_vel", &movement_descriptor_player::linear_vel,
+			"angular_vel_x", &movement_descriptor_player::angular_vel_x,
+			"angular_vel_z", &movement_descriptor_player::angular_vel_z
+		);
+
+		engine.register_component_with_scripting<movement_descriptor_enemy>("MovementDescriptorEnemy", "movement_descriptor_enemy",
+			std::bind_front(&tasy::engine::emplace_component<movement_descriptor_enemy, movement_descriptor_enemy>, &engine),
+			sol::constructors<movement_descriptor_enemy(float linear_acc, float angular_acc, float linear_vel, float angular_vel)>(),
+			"linear_acc", &movement_descriptor_enemy::linear_acc,
+			"angular_acc", &movement_descriptor_enemy::angular_acc,
+			"linear_vel", &movement_descriptor_enemy::linear_vel,
+			"angular_vel", &movement_descriptor_enemy::angular_vel
+		);
+
+		engine.register_component_with_scripting<bounce>("Bounce", "bounce",
+			std::bind_front(&tasy::engine::emplace_component<bounce, bounce>, &engine),
+			sol::constructors<bounce(float vel)>(),
+			"vel", &bounce::vel
 		);
 
 		engine.register_component_with_scripting<menu_tag>("MenuTag", "menu_tag", std::bind_front(&tasy::engine::emplace_component<menu_tag, menu_tag>, &engine));
 		engine.register_component_with_scripting<game_tag>("GameTag", "game_tag", std::bind_front(&tasy::engine::emplace_component<game_tag, game_tag>, &engine));
-
-		engine.register_component_with_scripting<helper_tag>("TagHelper", "tag_helper", std::bind_front(&tasy::engine::emplace_component<helper_tag, helper_tag>, &engine));
 
 		engine.register_component_with_scripting<ui_menu_exit_button>("UIMenuExitButton", "ui_menu_exit_button", std::bind_front(&tasy::engine::emplace_component<ui_menu_exit_button, ui_menu_exit_button>, &engine));
 		engine.register_component_with_scripting<ui_menu_start_button>("UIMenuStartButton", "ui_menu_start_button", std::bind_front(&tasy::engine::emplace_component<ui_menu_start_button, ui_menu_start_button>, &engine));

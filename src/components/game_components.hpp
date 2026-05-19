@@ -6,12 +6,24 @@ namespace sky {
 	struct enemy_tag {};
 
 	// Used to set the linear and angular acceleration magnitudes for airplanes (both player and enemy)
-	struct movement_descriptor {
+	struct movement_descriptor_player {
+		float linear_acc;
+		float angular_acc_x;
+		float angular_acc_y;
+		float angular_acc_z;
+		float linear_vel;
+		float angular_vel_x;
+		float angular_vel_z;
+	};
+	struct movement_descriptor_enemy {
 		float linear_acc;
 		float angular_acc;
 		float linear_vel;
 		float angular_vel;
-		float bounce_vel;
+	};
+
+	struct bounce {
+		float vel;
 	};
 
 	//Used to know the progress of each plane
@@ -35,8 +47,6 @@ namespace sky {
 	struct ui_time_tag {};
 	struct ui_laps_tag {};
 	struct ui_ranking_tag {};
-
-	struct helper_tag{};
 
 	struct ui_menu_exit_button {};
 	struct ui_menu_start_button {};

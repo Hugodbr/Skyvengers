@@ -443,7 +443,6 @@ table.insert(nivel, {
 -- Cylinder.021
 table.insert(nivel, {
     components = {
-        tag_helper = TagHelper.new(); 
         position = Position.new(Vec3.MakeVec3(-43.8764, 8.5170, -19.7781)),
         orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
         scale = Scale.new(Vec3.MakeVec3(1,1,1)),
@@ -639,7 +638,16 @@ table.insert(nivel, {
         position = Position.new(player_starting_pos),
         orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
         tag_player = TagPlayer.new(),
-        movement_descriptor = MovementDescriptor.new(40, 1, 10, 1, 15)
+        bounce = Bounce.new(15),
+        movement_descriptor_player = MovementDescriptorPlayer.new(
+                40, -- linear_acc
+                2,  -- angular_acc_x
+                2,  -- angular_acc_y
+                8,  -- angular_acc_z
+                10, -- linear_vel
+                1,  -- angular_vel_x
+                2  -- angular_vel_z
+            )
     }  
 })
 
@@ -675,93 +683,10 @@ for i=1,#enemy_offsets do
             position = Position.new(new_pos),
             tag_enemy = TagEnemy.new(),
             orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
-            movement_descriptor = MovementDescriptor.new(40, 1, 10, 1, 15)
+            bounce = Bounce.new(15),
+            movement_descriptor_enemy = MovementDescriptorEnemy.new(40, 1, 10, 1)
         }
     })
 end
 
--- -- Se colocan a izquierda y derecha del player
--- local enemy_list = {
---     Vec3.MakeVec3(-20 , 0, 0),
---     Vec3.MakeVec3(-10 , 0, 0),
---     Vec3.MakeVec3(10 , 0, 0),
---     Vec3.MakeVec3(20 , 0, 0),
--- }
-
--- for i=1,#enemy_list do
---     table.insert(nivel, {
---         prefab = "assets/prefabs/plane_base.lua",
---         components = {};
---     })
--- end
-
-
 return nivel
-
--------------------------------------------------------------------------------------------------------------------------------------------
---[[ CODIGO ANTIGUO (NO OS LO BORROR POR SI ACASO)
-local nivel = {}
-
--- Configuración general
-nivel["Configuracion"] = {
-    
-    -- sky_dome = { 
-    --     textura = "assets/2D/towers.jpg", 
-    --     curvatura = 30.0, 
-    --     repeticion = 1.0 
-    -- }
-    --     
-    sky_plane = {
-        curvatura = 1.0,
-        textura = "assets/2D/towers.jpg",
-        repeticion = 1000,
-        segmentos_en_y = 100,
-        segmentos_en_x = 100,
-        dibujar_primero = true,
-        escala = 1000
-    }
-}
-
--- Camara con su tag
-nivel["CamaraPrincipal"] = {
-    -- prefab = "assets/prefabs/camera.lua"
-    components = {
-        position = Position.new(Vec3(12.0, 12.0, 12.0)),
-        orientation = Orientation.make_orientation_default(),
-        scale = Scale.new(Vec3(1.0, 1.0, 1.0)),
-        camera = Camera.new(),
-        light = Light.new(0, Vec3(1,1,1), 10000.0)
-    }
-}
-
--- jugador en la coordenada X=500
-nivel["Plane"] = {
-    components = {
-        -- posicion, usa el Vec3 que le enseñamos
-        position = Position.new(Vec3(0.0, 2.0, 0.0)),
-        orientation = Orientation.make_orientation_default(),
-        scale = Scale.new(Vec3(1.0, 1.0, 1.0)),
-        -- world_image = Image2d.new("assets/2D/stone_bricks.png"),
-        -- prueba de audio
-        -- speaker = Speaker.new("sound.wav")
-        rendering_entity = RenderingEntity.new("assets/3D/plane.mesh"),
-        rigidbody_kinematic = Rigidbody_kinematic.new(),
-
-        collider_box = Collider_box.new()
-    }
-}
-nivel["Plane"].components.rigidbody_kinematic.linear_damping_coef = 0.1
-nivel["Plane"].components.rigidbody_kinematic.angular_damping_coef = 0.1
-
-nivel["Floor"] = {
-    components = {
-        rendering_entity = RenderingEntity.new("cube.mesh");
-        position = Position.new(Vec3(0.0, -0.5, 0.0)),
-        orientation = Orientation.make_orientation_default(),
-        scale = Scale.new(Vec3(100.0, 1.0, 100.0)),
-        rigidbody_static = Rigidbody_static.new(),
-        collider_box = Collider_box.new()
-    }
-}
-return nivel
---]]

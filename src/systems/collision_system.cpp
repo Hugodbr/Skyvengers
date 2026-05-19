@@ -55,11 +55,11 @@ namespace sky
 
         auto& ecstasy = tasy::engine::get_engine();
 
-        for (auto [entity, p_tag, coll_cmp, acc_cmp, vel_cmp, mv_cmp] : ecstasy.iter_leading<const plane_tag&, const tasy::collision&, tasy::acceleration&, tasy::velocity&, sky::movement_descriptor>()) 
+        for (auto [entity, p_tag, coll_cmp, acc_cmp, vel_cmp, bounce_cmp] : ecstasy.iter_leading<const plane_tag&, const tasy::collision&, tasy::acceleration&, tasy::velocity&, sky::bounce>()) 
         {
             for (auto data : coll_cmp.data) {
                 if (data.contact_type == tasy::CONTACT) {
-                    vel_cmp.linear = data.normal * mv_cmp.bounce_vel;
+                    vel_cmp.linear = data.normal * bounce_cmp.vel;
                     acc_cmp.linear = tasy::vec3_f32::zero;
                 }
             }

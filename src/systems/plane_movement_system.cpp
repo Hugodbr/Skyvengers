@@ -48,7 +48,7 @@ namespace sky
 
         tasy::engine& engine = tasy::engine::get_engine();
 
-        auto player_view = engine.iter_leading<sky::player_tag, tasy::acceleration&, tasy::velocity&, tasy::orientation, sky::movement_descriptor>();
+        auto player_view = engine.iter_leading<sky::player_tag, tasy::acceleration&, tasy::velocity&, tasy::orientation, sky::movement_descriptor_player>();
         assert(player_view.begin() != player_view.end() && "[plane_movement_system::update_player] NO PLAYER FOUND.");
         auto [player, player_tag, player_acc_cmp, player_vel_cmp, player_ori_cmp, player_mov_decr] = *player_view.begin();
 
@@ -66,63 +66,47 @@ namespace sky
         // up projection into world y
         tasy::vec3_f32 proj_uy = up.dot(tasy::UP) * tasy::UP;
 
+        // Acceleration in forward direction
+        if (engine.get_key(tasy::input::Key::Space)) {
+            player_acc_cmp.linear += forward * player_mov_decr.linear_acc;
+        }
+
+        // Angular acceleration in local x
         if ((proj_fx + proj_fz).norm() > 0.5f) {
-            if (engine.get_key(tasy::input::Key::W)) {
-                 player_vel_cmp.angular_body.x() = -player_mov_decr.angular_vel;
-            }
-            if (engine.get_key(tasy::input::Key::S)) {
-                 player_vel_cmp.angular_body.x() = player_mov_decr.angular_vel;
-            }
+            if (engine.get_key(tasy::input::Key::W))
+                 player_vel_cmp.angular_body.x() = -player_mov_decr.angular_vel_x;
+            if (engine.get_key(tasy::input::Key::S))
+                 player_vel_cmp.angular_body.x() = player_mov_decr.angular_vel_x;
         }
 
 
         if (engine.get_key(tasy::input::Key::A)) {
-            player_acc_cmp.angular_world.y() = +player_mov_decr.angular_acc * 2.0f;
+            player_acc_cmp.angular_world.y() = +player_mov_decr.angular_acc_y;
 
-            if (proj_uy.y() > 0.2f) {
-                player_vel_cmp.angular_body.z() = -player_mov_decr.angular_vel * 2.0f;
-            }
-            //else {
-            //    player_vel_cmp.angular_body.z() = 0.0f;
-            //}
-            
+            if (proj_uy.y() > 0.2f)
+                player_vel_cmp.angular_body.z() = -player_mov_decr.angular_vel_z;        
         }
         else {
-            if (proj_uy.y() < 0.95f && forward.cross(up).y() > 0.0f) {
-                player_acc_cmp.angular_body.z() += player_mov_decr.angular_acc * 8.0f;
-            }
+            if (proj_uy.y() < 0.95f && forward.cross(up).y() > 0.0f)
+                player_acc_cmp.angular_body.z() += player_mov_decr.angular_acc_z;
         }
 
         if (engine.get_key(tasy::input::Key::D)) {
-            player_acc_cmp.angular_world.y() = -player_mov_decr.angular_acc * 2.0f;
+            player_acc_cmp.angular_world.y() = -player_mov_decr.angular_acc_y;
 
             if (proj_uy.y() > 0.2f)
-                player_vel_cmp.angular_body.z() = +player_mov_decr.angular_vel * 2.0f;
-            //else {
-            //    player_vel_cmp.angular_body.z() = 0.0f;
-            //}
-            
+                player_vel_cmp.angular_body.z() = +player_mov_decr.angular_vel_z;            
         }
         else {
-            if (proj_uy.y() < 0.95f && forward.cross(up).y() < 0.0f) {
-                player_acc_cmp.angular_body.z() -= player_mov_decr.angular_acc * 8.0f;
-            }
+            if (proj_uy.y() < 0.95f && forward.cross(up).y() < 0.0f)
+                player_acc_cmp.angular_body.z() -= player_mov_decr.angular_acc_z;
         }
 
-        //if (engine.get_key(tasy::input::Key::Space)) {
-        //}
-        player_acc_cmp.linear += forward * player_mov_decr.linear_acc;
-
-
-
         if ((proj_fx + proj_fz).norm() < 0.99f) {
-            if (proj_fy.y() > 0.0f) {
-                player_acc_cmp.angular_body.x() = player_mov_decr.angular_acc * 2.0f;
-
-            }
-            else if (proj_fy.y() < 0.0f) {
-                player_acc_cmp.angular_body.x() = -player_mov_decr.angular_acc * 2.0f;
-            }
+            if (proj_fy.y() > 0.0f)
+                player_acc_cmp.angular_body.x() = player_mov_decr.angular_acc_x;
+            else if (proj_fy.y() < 0.0f)
+                player_acc_cmp.angular_body.x() = -player_mov_decr.angular_acc_x;
         }
 
     }
@@ -131,7 +115,7 @@ namespace sky
     {
         tasy::engine& engine = tasy::engine::get_engine();
 
-        for (auto [enemy, enemy_tag, movement, pos, ori/*, acc*/] : engine.iter_leading<sky::enemy_tag, const sky::movement_descriptor&, const tasy::position&, const tasy::orientation&/*, const tasy::acceleration&*/>()) {
+        for (auto [enemy, enemy_tag, movement, pos, ori/*, acc*/] : engine.iter_leading<sky::enemy_tag, const sky::movement_descriptor_enemy&, const tasy::position&, const tasy::orientation&/*, const tasy::acceleration&*/>()) {
             auto& race = engine.find_component<race_progress>(enemy);
 
             if (way_points.empty()) {

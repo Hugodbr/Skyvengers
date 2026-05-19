@@ -281,7 +281,8 @@ for _, o in ipairs(nivel_enemy_starting_positions) do
             position = Position.new(o.pos),
             orientation = Orientation.new(o.orient),
             tag_enemy = TagEnemy.new(),
-            movement_descriptor = MovementDescriptor.new(40, 1, 10, 1, 15)
+            bounce = Bounce.new(15),
+            movement_descriptor_enemy = MovementDescriptorEnemy.new(40, 1, 10, 1)
         }
     })
 end
@@ -293,7 +294,16 @@ table.insert(nivel, {
         position = Position.new(Vec3.MakeVec3(-24.897270, 7.686156, 61.227093)),
         orientation = Orientation.new(Quaternion.MakeQuaternion(0.000000, 0.881523, 0.000000, -0.472141)),
         tag_player = TagPlayer.new(),
-        movement_descriptor = MovementDescriptor.new(80, 1, 10, 1, 15)
+        bounce = Bounce.new(15),
+        movement_descriptor_player = MovementDescriptorPlayer.new(
+                40, -- linear_acc
+                2,  -- angular_acc_x
+                2,  -- angular_acc_y
+                8,  -- angular_acc_z
+                10, -- linear_vel
+                1,  -- angular_vel_x
+                2  -- angular_vel_z
+            )
     }  
 })
 
