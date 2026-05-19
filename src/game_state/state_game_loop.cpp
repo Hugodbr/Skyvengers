@@ -28,7 +28,6 @@ namespace sky {
 	void state_game_loop::init()
 	{
 		tasy::engine& engine = tasy::engine::get_engine();
-
 		try {
 			engine.load_level_n_unload_prior(level_name);
 		}
@@ -72,6 +71,11 @@ namespace sky {
 		for (auto [ent, speaker_tag] : engine.iter_leading<sky::speaker_tag>()) {
 			engine.play_sound(ent);
 		}
+
+		if (engine.instantiate_ok("assets/ui/tutorial_image.lua", learn_how_to_play_image)) {
+			learn_htp_image_is_active = true;
+		}else learn_htp_image_is_active = false;
+		//engine.set_physics_enable(false);
 	}
 
 	void state_game_loop::update(float delta_time)
@@ -117,6 +121,11 @@ namespace sky {
 
 	void state_game_loop::fixed_update(float fixed_delta_time)
 	{
+		if (chrono->get_time_seconds() > time_to_show_tutorial_image && learn_htp_image_is_active) {
+			tasy::engine::get_engine().erase_entity(learn_how_to_play_image);
+			learn_htp_image_is_active = false;
+			//tasy::engine::get_engine().set_physics_enable(true);
+		}
 		// tasy::log("GAME_LOOP FIXED UPDATE");
 
 		cam_sys->fixed_update(fixed_delta_time);

@@ -20,6 +20,9 @@ namespace sky {
 		std::unique_ptr<collision_system>      coll_sys;
 		std::unique_ptr<lap_system> lap_sys;
 		tasy::chrono* chrono;
+		tasy::entity learn_how_to_play_image;
+		bool learn_htp_image_is_active;//how to play image
+		inline static float time_to_show_tutorial_image = 5;
 
 		void comunicate_end();
 	public:
