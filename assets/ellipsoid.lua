@@ -15,6 +15,7 @@ collider_offset = Vec3.MakeVec3(0,0,200)
 map_scale = 1;
 map_base_pos = Vec3.MakeVec3(0,0,0)
 
+local pi = 3.14159265359
 --DO NOT MODIFY (Just readjusting)
 collider_scale = collider_scale*map_scale;
 --collider_offset = Vec3.MakeVec3(collider_offset.x*collider_scale, collider_offset.y*collider_scale, collider_offset.z*collider_scale);
@@ -49,8 +50,9 @@ table.insert(nivel,  {
 -- FINISH LINE
 table.insert(nivel, {
     components = {
+        waypoint_tag = WaypointTag.new(0);
         finish_line = FinishLine.new(3),
-        position = Position.new(Vec3.MakeVec3(-43.8, 16.7, 26.3)),
+        position = Position.new(Vec3.MakeVec3(-48.524, 16.7, 26.3)),
         orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
         scale = Scale.new(Vec3.MakeVec3(1,1,1)),
         rigidbody_static = RigidbodyStatic.new(),
@@ -494,28 +496,31 @@ table.insert(nivel, {
     }
 })
 
-local waypoints_pos = {
-    Vec3.MakeVec3(-48.524, 14.227,70.664),--1
-    Vec3.MakeVec3(-28.414, 14.227,99.243),--2
-    Vec3.MakeVec3(28.313,14.227,102.6),--3
-    Vec3.MakeVec3(51.955, 14.227,58.923),--4
-    Vec3.MakeVec3(51.303, 14.227,-22.191),--5
-    Vec3.MakeVec3(50.385,14.227,-82.283),--6
-    Vec3.MakeVec3(19.709, 14.227,-107.67),--7
-    Vec3.MakeVec3(-27.792,14.227,-100.45),--8
-    Vec3.MakeVec3(-48.524, 14.227,-59.987),--9
+local waypoints_data = {
+    {pos = Vec3.MakeVec3(-48.524, 14.227,70.664), ori = Quaternion.MakeQuaternionIdentity()},--1
+    {pos = Vec3.MakeVec3(-28.414, 14.227,99.243), ori = Quaternion.FromAxisAngle(Vec3.MakeVec3(0, 1, 0),pi/6)},--2 (C1)
+    {pos = Vec3.MakeVec3(28.313,14.227,102.6), ori = Quaternion.FromAxisAngle(Vec3.MakeVec3(0, 1, 0),-pi/6)},--3 (C2)
+    {pos = Vec3.MakeVec3(51.955, 14.227,58.923), ori = Quaternion.MakeQuaternionIdentity()},--4
+    {pos = Vec3.MakeVec3(51.303, 14.227,-22.191), ori = Quaternion.MakeQuaternionIdentity()},--5
+    {pos = Vec3.MakeVec3(50.385,14.227,-82.283), ori = Quaternion.MakeQuaternionIdentity()},--6
+    {pos = Vec3.MakeVec3(19.709, 14.227,-107.67), ori = Quaternion.FromAxisAngle(Vec3.MakeVec3(0, 1, 0),pi/6)},--7 (C3)
+    {pos = Vec3.MakeVec3(-27.792,14.227,-100.45), ori = Quaternion.FromAxisAngle(Vec3.MakeVec3(0, 1, 0),-pi/6)},--8 (C4)
+    {pos = Vec3.MakeVec3(-48.524, 14.227,-59.987), ori = Quaternion.MakeQuaternionIdentity()},--9
 }
 
 -- WAYPOINTS
-for i=1, #waypoints_pos,1 do
+for i=1, #waypoints_data,1 do
     table.insert(nivel, {
         components = {
             -- world_image_descriptor = WorldImageDescriptor.MakeWorldImageDescriptor("assets/img/"..i..".png"),
             -- rendering_entity_descriptor = RenderingEntityDescriptor.MakeRenderingEntityDescriptor("assets/3D/planes/planeG.mesh"),
             -- scale = Scale.new(Vec3.MakeVec3(30,30,30)),
-            position = Position.new(waypoints_pos[i]),
-            orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
+            sensor_box = SensorBox.new(Vec3.MakeVec3(25, 32, 5)),
+            position = Position.new(waypoints_data[i].pos),
+            orientation = Orientation.new(waypoints_data[i].ori),
+            scale = Scale.new(Vec3.MakeVec3(1,1,1)),
             waypoint_tag = WaypointTag.new(i);
+            rigidbody_static = RigidbodyStatic.new(),
         }
     })
 end

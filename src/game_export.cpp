@@ -77,7 +77,7 @@ namespace sky {
 
 		__declspec(dllexport) bool end_game(tasy::engine* eng) {
 			(void)eng;
-			game_manager::get_game_manager().exit();
+			game_manager::release();
 
 			tasy::log("Goodbye world!");
 			return true;

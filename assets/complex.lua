@@ -1,4 +1,5 @@
 local nivel = {};
+local pi = 3.14159265359
 
 -- LUZ PRINCIPAL
 table.insert(nivel, 
@@ -56,12 +57,13 @@ table.insert(nivel,  {
 -- FINISH LINE
 table.insert(nivel, {
     components = {
+        waypoint_tag = WaypointTag.new(0);
         finish_line = FinishLine.new(3),
-        position = Position.new(Vec3.MakeVec3(-78.213089, 48.976744, -45.071388)),
-        orientation = Orientation.new(Quaternion.MakeQuaternion(0.000000, 0.707107, 0.707107, 0.000000)),
+        position = Position.new(Vec3.MakeVec3(-33.4162, -43.7905, 33.910110)),
+        orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
         scale = Scale.new(Vec3.MakeVec3(1,1,1)),
         rigidbody_static = RigidbodyStatic.new(),
-        sensor_box = SensorBox.new(Vec3.MakeVec3(3.061256, 121.961982, 64.344927))
+        sensor_box = SensorBox.new(Vec3.MakeVec3(3.061256, 121.961982, 240.344927))
     }
 })
 
@@ -228,29 +230,34 @@ end
 -------------------
 -------------------
 
-local waypoints_pos = {
-    Vec3.MakeVec3(-54.814308, 11.997778, 33.910110),
-    Vec3.MakeVec3(-95.963730, 11.997778, 33.910110),
-    Vec3.MakeVec3(-163.719498, 11.997778, 41.634819),
-    Vec3.MakeVec3(-293.705383, 14.561553, 41.634819),
-    Vec3.MakeVec3(-355.910034, 14.561553, 51.594917),
-    Vec3.MakeVec3(-355.910034, 20.477989, 154.728516),
-    Vec3.MakeVec3(-302.003723, 27.308178, 164.042831),
-    Vec3.MakeVec3(-202.133820, 28.444620, 170.152878),
-    Vec3.MakeVec3(-91.653633, 27.399666, 182.018372),
-    Vec3.MakeVec3(-14.614249, 27.399666, 159.953384),
-    Vec3.MakeVec3(-14.614249, 27.399666, 92.205360)
+local waypoints_data = {
+    {pos = Vec3.MakeVec3(-54.814308, 11.997778, 33.910110), ori = Quaternion.FromAxisAngle(Vec3.MakeVec3(0, 1, 0),pi/2)},
+    {pos = Vec3.MakeVec3(-95.963730, 11.997778, 33.910110), ori = Quaternion.FromAxisAngle(Vec3.MakeVec3(0, 1, 0),pi/2)},
+    {pos = Vec3.MakeVec3(-163.719498, 11.997778, 41.634819), ori = Quaternion.FromAxisAngle(Vec3.MakeVec3(0, 1, 0),pi/2)},
+    {pos = Vec3.MakeVec3(-293.705383, 14.561553, 41.634819),  ori = Quaternion.FromAxisAngle(Vec3.MakeVec3(0, 1, 0),pi/2)},
+    {pos = Vec3.MakeVec3(-355.910034, 14.561553, 51.594917), ori = Quaternion.FromAxisAngle(Vec3.MakeVec3(0, 1, 0),-pi/4)},
+    {pos = Vec3.MakeVec3(-355.910034, 20.477989, 154.728516), ori = Quaternion.FromAxisAngle(Vec3.MakeVec3(0, 1, 0),pi/4)},
+    {pos = Vec3.MakeVec3(-302.003723, 27.308178, 164.042831), ori = Quaternion.FromAxisAngle(Vec3.MakeVec3(0, 1, 0),pi/2)},
+    {pos = Vec3.MakeVec3(-202.133820, 28.444620, 170.152878), ori = Quaternion.FromAxisAngle(Vec3.MakeVec3(0, 1, 0),pi/2)},
+    {pos = Vec3.MakeVec3(-91.653633, 27.399666, 182.018372), ori = Quaternion.FromAxisAngle(Vec3.MakeVec3(0, 1, 0),pi/2)},
+    {pos = Vec3.MakeVec3(-14.614249, 27.399666, 159.953384), ori = Quaternion.FromAxisAngle(Vec3.MakeVec3(0, 1, 0),-pi/4)},
+    {pos = Vec3.MakeVec3(-14.614249, 27.399666, 92.205360), ori = Quaternion.MakeQuaternionIdentity()}
 }
 
 -- WAYPOINTS
-for i=1, #waypoints_pos,1 do
+-- WAYPOINTS
+for i=1, #waypoints_data,1 do
     table.insert(nivel, {
         components = {
-            world_image_descriptor = WorldImageDescriptor.MakeWorldImageDescriptor("assets/img/"..i..".png"),
-            position = Position.new(waypoints_pos[i]),
-            scale = Scale.new(Vec3.MakeVec3(20,20,20)),
-            orientation = Orientation.new(Quaternion.LookZUpLH(Vec3.MakeVec3(0,-1,0), Vec3.MakeVec3(1,0,0))),
+            -- world_image_descriptor = WorldImageDescriptor.MakeWorldImageDescriptor("assets/img/"..i..".png"),
+            -- rendering_entity_descriptor = RenderingEntityDescriptor.MakeRenderingEntityDescriptor("assets/3D/planes/planeG.mesh"),
+            -- scale = Scale.new(Vec3.MakeVec3(30,30,30)),
+            sensor_box = SensorBox.new(Vec3.MakeVec3(240, 60, 5)),
+            position = Position.new(waypoints_data[i].pos),
+            orientation = Orientation.new(waypoints_data[i].ori),
+            scale = Scale.new(Vec3.MakeVec3(1,1,1)),
             waypoint_tag = WaypointTag.new(i);
+            rigidbody_static = RigidbodyStatic.new(),
         }
     })
 end

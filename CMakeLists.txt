@@ -10,7 +10,7 @@ project(
 
     # option(ENABLE_ASAN "Enable AddressSanitizer" ON)
 
-    set(ENABLE_ASAN ON CACHE BOOL "Enable AddressSanitizer" FORCE)
+    set(ENABLE_ASAN OFF CACHE BOOL "Enable AddressSanitizer" FORCE)
 
     message(STATUS "ENABLE_ASAN=${ENABLE_ASAN}")
 

@@ -80,13 +80,14 @@ namespace sky
         //float t = toPlayer.dot(segment) / segment_length;
         float dist_to_a = (wpA - position).norm();
         float dist_to_b = (wpB - position).norm();
-        float percentage = (dist_to_b) / (dist_to_a + dist_to_b);
+        float percentage = (dist_to_a) / (dist_to_a + dist_to_b);
 
         // Clamp para evitar valores raros
         //t = std::clamp(t, 0.0f, 1.0f);
 
         // Progreso total
         float progress = lap * numPoints + current_point + percentage;
+        std::cout << "lap: " << lap << "numPoints: " << numPoints << "current: " << current_point <<"percentage:" <<percentage << '\n';
 
         return progress;
     }
@@ -112,18 +113,18 @@ namespace sky
             //tasy::log("progress:"+std::to_string(race.progress));
             racers.push_back({ e, race.progress });
 
-            // --- TARGET ---
-            tasy::vec3_f32 target = way_points[race.current_point];
-            tasy::vec3_f32 toTarget = target - pos.pos;
-            toTarget.y() = 0;
+            // --- TARGET (DEPRECATED) ---
+            //tasy::vec3_f32 target = way_points[race.current_point];
+            //tasy::vec3_f32 toTarget = target - pos.pos;
+            //toTarget.y() = 0;
 
-            float dist = toTarget.norm();
+            //float dist = toTarget.norm();
 
-            // Cambio de waypoint
-            if (dist < trigger_radius)
-            {
-                race.current_point = (race.current_point + 1) % way_points.size();
-            }
+            //// Cambio de waypoint
+            //if (dist < trigger_radius)
+            //{
+            //    race.current_point = (race.current_point + 1) % way_points.size();
+            //}
             //tasy::log("Point to follow idx:" + std::to_string(race.current_point));
 
             (void)progress;

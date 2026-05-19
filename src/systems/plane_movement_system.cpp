@@ -246,7 +246,7 @@ namespace sky
             float turnSpeed = 2.5f; 
             tasy::vec3_f32 newDir = (currentDir + (desiredDir - currentDir) * turnSpeed * fixed_delta_time).normalized();
 
-            engine.look_towards_direction(enemy, newDir);
+            engine.look_towards_direction(enemy, -newDir);
 
             // --- VELOCIDAD SUAVIZADA ---
             float targetSpeed = enemy_speed;
