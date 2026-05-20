@@ -54,7 +54,7 @@ table.insert(nivel,  {
     }
 })
 
-local finish_line_pos = Vec3.MakeVec3(-33.4162, -43.7905, 33.910110)
+local finish_line_pos = Vec3.MakeVec3(-33.4162, 11.997778, 33.910110)
 
 -- FINISH LINE
 table.insert(nivel, {
@@ -265,10 +265,10 @@ local waypoints_data = {
     {pos = Vec3.MakeVec3(-54.814308, 11.997778, 33.910110), ori = Quaternion.FromAxisAngle(Vec3.MakeVec3(0, 1, 0),pi/2)},
     {pos = Vec3.MakeVec3(-95.963730, 11.997778, 33.910110), ori = Quaternion.FromAxisAngle(Vec3.MakeVec3(0, 1, 0),pi/2)},
     {pos = Vec3.MakeVec3(-163.719498, 11.997778, 41.634819), ori = Quaternion.FromAxisAngle(Vec3.MakeVec3(0, 1, 0),pi/2)},
-    {pos = Vec3.MakeVec3(-293.705383, 14.561553, 41.634819),  ori = Quaternion.FromAxisAngle(Vec3.MakeVec3(0, 1, 0),pi/2)},
-    {pos = Vec3.MakeVec3(-355.910034, 14.561553, 51.594917), ori = Quaternion.FromAxisAngle(Vec3.MakeVec3(0, 1, 0),-pi/4)},
-    {pos = Vec3.MakeVec3(-355.910034, 20.477989, 154.728516), ori = Quaternion.FromAxisAngle(Vec3.MakeVec3(0, 1, 0),pi/4)},
-    {pos = Vec3.MakeVec3(-302.003723, 27.308178, 164.042831), ori = Quaternion.FromAxisAngle(Vec3.MakeVec3(0, 1, 0),pi/2)},
+    {pos = Vec3.MakeVec3(-233.705383, 14.561553, 41.634819),  ori = Quaternion.FromAxisAngle(Vec3.MakeVec3(0, 1, 0),pi/2)},
+    {pos = Vec3.MakeVec3(-355.910034, 14.561553, 51.594917), ori = Quaternion.FromAxisAngle(Vec3.MakeVec3(0, 1, 0),-pi/8)},
+    {pos = Vec3.MakeVec3(-355.910034, 20.477989, 154.728516), ori = Quaternion.FromAxisAngle(Vec3.MakeVec3(0, 1, 0),pi/8)},
+    {pos = Vec3.MakeVec3(-252.003723, 27.308178, 164.042831), ori = Quaternion.FromAxisAngle(Vec3.MakeVec3(0, 1, 0),pi/2)},
     {pos = Vec3.MakeVec3(-202.133820, 28.444620, 170.152878), ori = Quaternion.FromAxisAngle(Vec3.MakeVec3(0, 1, 0),pi/2)},
     {pos = Vec3.MakeVec3(-91.653633, 27.399666, 182.018372), ori = Quaternion.FromAxisAngle(Vec3.MakeVec3(0, 1, 0),pi/2)},
     {pos = Vec3.MakeVec3(-14.614249, 27.399666, 159.953384), ori = Quaternion.FromAxisAngle(Vec3.MakeVec3(0, 1, 0),-pi/4)},
