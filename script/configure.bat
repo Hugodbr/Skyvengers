@@ -3,6 +3,7 @@ setlocal
 
 set SOURCE_DIRECTORY="%~1"
 set PLATFORM=%~2
+set CONFIG=Debug
 
 :: Ensure cmake is on PATH; try the two most common Windows install locations
 where cmake >nul 2>&1
@@ -19,7 +20,7 @@ if errorlevel 1 (
 )
 
 cd "%~dp0"
-call .\validate.bat %PLATFORM%
+call .\validate.bat %PLATFORM% %CONFIG%
 
 cd %SOURCE_DIRECTORY%
 cmake --preset msvc-%PLATFORM%

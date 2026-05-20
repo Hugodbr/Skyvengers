@@ -8,4 +8,4 @@ call .\script\configure.bat %SOURCE_DIRECTORY% x64
 
 :: TODO: specify Debug or Release build
 cd %SOURCE_DIRECTORY%
-call .\script\build.bat %SOURCE_DIRECTORY% x64
+call .\script\build.bat %SOURCE_DIRECTORY% x64 Release
