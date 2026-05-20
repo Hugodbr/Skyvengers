@@ -41,7 +41,16 @@ table.insert(nivel,
     }
 })
 
-
+-- TECHO INVISIBLE
+table.insert(nivel, {
+    components = {
+        position = Position.new(Vec3.MakeVec3(0, 100, 0)),
+        orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
+        scale = Scale.new(Vec3.MakeVec3(1,1,1)),
+        rigidbody_static = RigidbodyStatic.new(),
+        collider_box = ColliderBox.new(Vec3.MakeVec3(600,50,600)),
+    }
+})
 
 local map_scale = 500;
 -- SUELO GIGANTE
@@ -65,7 +74,7 @@ table.insert(nivel, {
         orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
         scale = Scale.new(Vec3.MakeVec3(1,1,1)),
         rigidbody_static = RigidbodyStatic.new(),
-        sensor_box = SensorBox.new(Vec3.MakeVec3(3.061256, 121.961982, 240.344927))
+        sensor_box = SensorBox.new(Vec3.MakeVec3(3.061256, 160, 240.344927))
     }
 })
 
@@ -73,13 +82,14 @@ local min_dancing_sinbad_x = -20;
 local max_dancing_sinbad_x = 20;
 local sinbad_x_delta = 5;
 
-finish_line_pos.y = 10
+finish_line_pos.y = 3
 
 for i=min_dancing_sinbad_x,max_dancing_sinbad_x,sinbad_x_delta do
     table.insert(nivel, {
         components = {
+            scale = Scale.new(Vec3.MakeVec3(0.5,0.5,0.5)),
             position = Position.new(Vec3.MakeVec3(finish_line_pos.x+i, finish_line_pos.y, finish_line_pos.z-i)),
-            orientation = Orientation.new(Quaternion.FromAxisAngle(Vec3.MakeVec3(0, 1, 0),pi)),
+            orientation = Orientation.new(Quaternion.FromAxisAngle(Vec3.MakeVec3(0, 1, 0),pi/3)),
             rendering_entity_descriptor = RenderingEntityDescriptor.MakeRenderingEntityDescriptor("Sinbad.mesh"),
             dancing_sinbad_tag = DancingSinbadTag.new();
         }
@@ -283,7 +293,7 @@ for i=1, #waypoints_data,1 do
             -- world_image_descriptor = WorldImageDescriptor.MakeWorldImageDescriptor("assets/img/"..i..".png"),
             -- rendering_entity_descriptor = RenderingEntityDescriptor.MakeRenderingEntityDescriptor("assets/3D/planes/planeG.mesh"),
             -- scale = Scale.new(Vec3.MakeVec3(30,30,30)),
-            sensor_box = SensorBox.new(Vec3.MakeVec3(240, 60, 5)),
+            sensor_box = SensorBox.new(Vec3.MakeVec3(240, 160, 5)),
             position = Position.new(waypoints_data[i].pos),
             orientation = Orientation.new(waypoints_data[i].ori),
             scale = Scale.new(Vec3.MakeVec3(1,1,1)),
