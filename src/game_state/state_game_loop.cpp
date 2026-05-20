@@ -76,6 +76,11 @@ namespace sky {
 			learn_htp_image_is_active = true;
 		}else learn_htp_image_is_active = false;
 		//engine.set_physics_enable(false);
+
+		for (auto [ent, the_dancing_sinbad_tag] : engine.iter_leading<sky::dancing_sinbad_tag>()) {
+			//engine.get_all_entity_animations(ent);
+			engine.play_animation(ent, "Dance");
+		}
 	}
 
 	void state_game_loop::update(float delta_time)

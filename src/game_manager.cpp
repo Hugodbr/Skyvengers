@@ -32,6 +32,8 @@ namespace sky {
 		engine.register_component_with_scripting<ui_laps_tag>("TagUILaps", "tag_ui_laps", std::bind_front(&tasy::engine::emplace_component<ui_laps_tag, ui_laps_tag>, &engine));
 		engine.register_component_with_scripting<ui_ranking_tag>("TagUIRanking", "tag_ui_ranking", std::bind_front(&tasy::engine::emplace_component<ui_ranking_tag, ui_ranking_tag>, &engine));
 
+		engine.register_component_with_scripting<dancing_sinbad_tag>("DancingSinbadTag", "dancing_sinbad_tag", std::bind_front(&tasy::engine::emplace_component<dancing_sinbad_tag, dancing_sinbad_tag>, &engine));
+
 		engine.register_component_with_scripting<movement_descriptor_player>("MovementDescriptorPlayer", "movement_descriptor_player",
 			std::bind_front(&tasy::engine::emplace_component<movement_descriptor_player, movement_descriptor_player>, &engine),
 			sol::constructors<movement_descriptor_player(float linear_acc, float angular_acc_x, float angular_acc_y, float angular_acc_z, float linear_vel, float angular_vel_x, float angular_vel_z)>(),

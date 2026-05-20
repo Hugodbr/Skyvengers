@@ -43,6 +43,7 @@ namespace sky {
 
 	struct menu_tag {};
 	struct game_tag {};
+	struct dancing_sinbad_tag {};
 
 	struct ui_time_tag {};
 	struct ui_laps_tag {};
