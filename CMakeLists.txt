@@ -71,7 +71,6 @@ project(
 
             src/game_state/state_game_loop.cpp
             src/game_state/state_main_menu.cpp
-            src/game_state/state_pause.cpp
             src/game_state/state_results.cpp
             src/game_state/level_selection.cpp
 
@@ -79,15 +78,13 @@ project(
             src/systems/camera_system.cpp
             src/systems/plane_movement_system.cpp
             src/systems/main_menu_system.cpp
-	        src/systems/lap_system.cpp
+	    src/systems/lap_system.cpp
 
         PUBLIC
             FILE_SET game_plugin_headers
             TYPE HEADERS
             BASE_DIRS ${CMAKE_CURRENT_SOURCE_DIR}/src
             FILES
-
-            src/skyvengers_sample.hpp # temporary
 
             src/game_manager.hpp
 
@@ -96,7 +93,6 @@ project(
             src/game_state/game_state.hpp
             src/game_state/state_game_loop.hpp
             src/game_state/state_main_menu.hpp
-            src/game_state/state_pause.hpp
             src/game_state/state_results.hpp
             src/game_state/level_selection.hpp
 
@@ -107,14 +103,12 @@ project(
             src/systems/camera_system.hpp
             src/systems/plane_movement_system.hpp
             src/systems/main_menu_system.hpp
-	        src/systems/lap_system.hpp
+	    src/systems/lap_system.hpp
 
     )
     source_group(
         TREE ${CMAKE_CURRENT_SOURCE_DIR}/src
         FILES
-
-            src/skyvengers_sample.hpp # temporary
 
             src/game_export.cpp
 
@@ -129,8 +123,6 @@ project(
             src/game_state/state_game_loop.cpp
             src/game_state/state_main_menu.hpp
             src/game_state/state_main_menu.cpp
-            src/game_state/state_pause.hpp
-            src/game_state/state_pause.cpp
             src/game_state/state_results.hpp
             src/game_state/state_results.cpp
 

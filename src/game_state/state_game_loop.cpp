@@ -85,27 +85,13 @@ namespace sky {
 
 	void state_game_loop::update(float delta_time)
 	{
-		//Cosas
-
-		///Para hacer esto hay que hacerlo con un mensaje o algo por el estilo
-		//if (ecstasy.get_key_down(tasy::input::Esc)) {
-		//	manager.queue_init_state(game::MENU);
-		//}
-		// tasy::log("GAME_LOOP UPDATE");
-
 		tasy::engine& engine = tasy::engine::get_engine();
-		//auto player_view = engine.iter<tasy::position&, tasy::orientation&, sky::player_tag, tasy::aabb>();
-		//assert(player_view.begin() != player_view.end() && "[camera_system::update_third_person_camera] NO PLAYER FOUND.");
-		//auto [player, player_pos_cmp, player_ori_cmp, player_tag, aabb] = *player_view.begin();
-		//engine.play_sound(player);
 
 		engine.audio_update();
 		cam_sys->update(delta_time);
 		mov_sys->update(delta_time);
 		coll_sys->update(delta_time);
 		lap_sys->update(delta_time);
-
-		// ui_mngr->set_time(chrono->get_time_seconds());
 
 		auto fline_view = engine.iter<finish_line&>();
 		assert(fline_view.begin() != fline_view.end() && "[state_game_loop::init] NO FINISH LINE FOUND.");
@@ -129,9 +115,7 @@ namespace sky {
 		if (chrono->get_time_seconds() > time_to_show_tutorial_image && learn_htp_image_is_active) {
 			tasy::engine::get_engine().erase_entity(learn_how_to_play_image);
 			learn_htp_image_is_active = false;
-			//tasy::engine::get_engine().set_physics_enable(true);
 		}
-		// tasy::log("GAME_LOOP FIXED UPDATE");
 
 		cam_sys->fixed_update(fixed_delta_time);
 		mov_sys->fixed_update(fixed_delta_time);
@@ -149,7 +133,6 @@ namespace sky {
 		
 
 		tasy::engine& engine = tasy::engine::get_engine();
-		//engine.play_sound(player);
 		for (auto [ent, plane_tag] : engine.iter_leading<sky::plane_tag>()) {
 			engine.stop_sound(ent);
 		}

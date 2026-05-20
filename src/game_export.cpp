@@ -3,14 +3,8 @@
 
 #include <filesystem>
 
-
 #include "game_manager.hpp"
-#include "skyvengers_sample.hpp"
 #include "game_manager.hpp"
-
-//ERASE THIS
-#include "visual/ui_manager.hpp"
-//END ERASE THIS
 
 namespace sky {
 
@@ -30,11 +24,9 @@ namespace sky {
 
 
 	extern "C" {
-		//ui_manager my_ui;
 		__declspec(dllexport) bool init_game(tasy::engine* eng) 
 		{
 			game_manager::init();
-			//set_up_cenital_camera_for_debugging(eng);
 			(void)eng;
 
 			return true;
@@ -45,8 +37,7 @@ namespace sky {
 			tasy::engine& engine = tasy::engine::get_engine();
 			(void) engine;
 			game_manager::get_game_manager().update(engine.get_current_delta_time());
-			
-			//tasy::log("Updating game...");
+
 			return true;
 		}
 

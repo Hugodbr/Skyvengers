@@ -4,14 +4,6 @@
 #include "components/game_components.hpp"
 #include <crtdbg.h>
 
-//#ifdef _DEBUG
-//// Redefine new en este TU para que registre fichero/linea
-//#define DEBUG_NEW new(_NORMAL_BLOCK, __FILE__, __LINE__)
-//#else
-//#define DEBUG_NEW new
-//#endif
-//#define new DEBUG_NEW
-
 namespace sky {
 
 	game_manager* game_manager::_singleton = nullptr;
@@ -101,9 +93,6 @@ namespace sky {
 		case LEVEL_SELECTION:
 			queued_state = level_selection;
 			break;
-		case PAUSE:
-			queued_state = pause;
-			break;
 		case RESULTS:
 			queued_state = results;
 			break;
@@ -125,9 +114,6 @@ namespace sky {
 			break;
 		case LEVEL_SELECTION:
 			states_to_init.push(level_selection);
-			break;
-		case PAUSE:
-			states_to_init.push(pause);
 			break;
 		case RESULTS:
 			states_to_init.push(results);
@@ -154,9 +140,6 @@ namespace sky {
 			break;
 		case LEVEL_SELECTION:
 			states_to_exit.push(level_selection);
-			break;
-		case PAUSE:
-			states_to_exit.push(pause);
 			break;
 		case RESULTS:
 			states_to_exit.push(results);
@@ -186,10 +169,6 @@ namespace sky {
 		case LEVEL_SELECTION:
 			states_to_init.push(level_selection);
 			states_to_exit.push(level_selection);
-			break;
-		case PAUSE:
-			states_to_init.push(pause);
-			states_to_exit.push(pause);
 			break;
 		case RESULTS:
 			states_to_init.push(results);
@@ -248,7 +227,6 @@ namespace sky {
 
 		game_loop = new state_game_loop();
 		main_menu = new state_main_menu();
-		pause = new state_pause();
 		results = new state_results();
 		level_selection = new state_level_selection();
 
@@ -258,8 +236,6 @@ namespace sky {
 
 		init_states();
 		update_state();
-		// queue_state(MENU);
-		//update_state();
 	}
 
 	void game_manager::update(float delta_time)
@@ -278,15 +254,10 @@ namespace sky {
 
 	void game_manager::exit()
 	{
-		//game_loop->exit();
-		//main_menu->exit();
-		//pause->exit();
-		//results->exit();
 		current_state->exit();
 
 		delete game_loop;
 		delete main_menu;
-		delete pause;
 		delete results;
 		delete level_selection;
 	}
@@ -303,9 +274,6 @@ namespace sky {
 			break;
 		case LEVEL_SELECTION:
 			level_selection->set_enabled(enabled);
-			break;
-		case PAUSE:
-			pause->set_enabled(enabled);
 			break;
 		case RESULTS:
 			results->set_enabled(enabled);

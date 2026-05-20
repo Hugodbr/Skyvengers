@@ -8,7 +8,6 @@ namespace sky {
 
         private:
             void update_player(float fixed_delta_time);
-            //void update_enemy_ai(float fixed_delta_time);
             void update_enemy_ai_for_kinematic(float fixed_delta_time);
             void update_enemy_ai_for_dynamic(float fixed_delta_time);
             inline static float enemy_speed = 15.0f;

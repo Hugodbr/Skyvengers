@@ -6,21 +6,6 @@
 namespace sky {
 	ui_manager::ui_manager()
 	{
-		/*
-		tasy::uitext plantilla{};
-		plantilla.char_size = 32;
-		plantilla.text = "Default Text";
-		plantilla.text_colour = tasy::vec4_f32{ 1,0,0,1 };
-		plantilla.font_path = "assets/font/PS2P.ttf";
-		plantilla.visible = true;
-		for (int i = 0; i < ui_text::UI_ELEMS_COUNT; ++i) {
-			text_ents[i] = engine.create_entity();
-			engine.add_component<tasy::uitext>(text_ents[i], text_panel, plantilla, tasy::vec2_f32{ 0,0 }, tasy::vec2_f32{ 0.2f,0.2f }, true, false);
-		}
-		initialize_laps();
-		initialize_ranking();
-		initialize_time();
-		*/
 		auto& eng = tasy::engine::get_engine();
 		try {
 			eng.instantiate("assets/ui/laps.lua");

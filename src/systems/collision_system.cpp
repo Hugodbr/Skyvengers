@@ -15,7 +15,6 @@
 
 namespace sky 
 {
-
     collision_system::collision_system() 
     {
     }
@@ -88,29 +87,5 @@ namespace sky
                 }
             }
         }
-
-        //auto fline_view = ecstasy.iter<finish_line&, const tasy::collision>();
-
-        //if (fline_view.begin() != fline_view.end()) 
-        //{
-        //    auto [fline, fl_cmp, coll_cmp] = *fline_view.begin();
-
-        //    for (auto data : coll_cmp.data)
-        //    {
-        //        if (!ecstasy.has_component<sky::player_tag>(data.other_entity)) continue;
-
-        //        race_progress r_p = ecstasy.find_component<sky::race_progress>(data.other_entity);
-        //        if ( r_p.current_point == 0 && data.contact_type == tasy::TRIGGER_EXIT) {
-
-        //            fl_cmp.curr_lap++;
-        //            if (fl_cmp.curr_lap > fl_cmp.num_laps) {
-        //                auto& gm = sky::game_manager::get_game_manager();
-        //                gm.queue_state(sky::state::RESULTS);
-        //            }
-        //        }
-        //    }
-        //}
-
     }
-
 }

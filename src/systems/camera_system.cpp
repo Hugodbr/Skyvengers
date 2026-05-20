@@ -15,16 +15,6 @@ namespace sky {
 
         auto cam_view = engine.iter_leading<tasy::camera>();
         assert(cam_view.begin() != cam_view.end() && "[camera_system::create_camera] NO CAMERA FOUND.");
-        //auto [camera, cam_cmp] = *cam_view.begin();
-
-        //engine.set_as_main_camera(camera);
-        
-
-        //camera_ent = engine.create_entity();
-        //engine.add_component<tasy::position>(camera_ent, tasy::position{ tasy::vec3_f32{0,0,0} });
-        //engine.add_component<tasy::orientation>(camera_ent, tasy::make_orientation_default());
-        //engine.add_component_bundle_camera(camera_ent, tasy::make_camera_descriptor_default());
-        //engine.set_as_main_camera(camera_ent);
     }
 
     void camera_system::update_third_person_camera()

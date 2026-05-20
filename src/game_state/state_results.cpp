@@ -15,12 +15,6 @@ namespace sky {
 
 		eng.load_level_n_unload_prior("assets/ui/results_ui_menu.lua");
 
-		//DO THIS BEFORE CALLING THIS FUNCTION:
-		//set_podium(std::array<std::string, sky::PLAYER_COUNT>{
-		//	"a", "b", "c", "d", "e", "f", "g", "h"
-		//});
-		//END DO THIS
-
 		//Hacer que cuadre el texto de cada botón con las posiciones finales
 		int i = 0;
 		for (auto [ent, txt] : eng.iter_leading<tasy::uitext&>()) {
@@ -51,11 +45,12 @@ namespace sky {
 
 	void state_results::exit()
 	{
-		//manager.queue_exit_state(game::CURRENT_STATE);
 	}
+
 	void state_results::set_podium(std::array<std::string, sky::PLAYER_COUNT>&& _p_names_in_podium_order) {
 		player_names_in_podium_order = _p_names_in_podium_order;
 	}
+
 	void state_results::set_time(long long _seconds_since_start)
 	{
 		seconds_since_start = _seconds_since_start;	
