@@ -1,6 +1,4 @@
 # Skyvengers
-***Subtítulo Página Web*** 🌐 **[Página web del juego](https://www.youtube.com/watch?v=dQw4w9WgXcQ)**  
-
 
 ---
 # *Game Design Document*
@@ -12,7 +10,6 @@
 - Denisa Juarranz Berindea  
 - José Narciso Robles Durán
 - Izan de Vega López   
-- David Palacios Daza
 - Amiel Ramos Juez  
 - Álvaro Piña Sánchez-Sierra
 - Hugo de Brito Rocha
@@ -49,11 +46,6 @@
 
 8. [Referencias](#8-referencias)  
 
-9. [Testing](#9-testing)  
-   9.1. [Plan de Pruebas](#91-plan-de-pruebas)  
-   9.2. [Conclusiones](#92-conclusiones)  
-
-
 ## 1. Resumen  
 
 ### 1.1. Descripción  
@@ -63,7 +55,7 @@ Juego de carreras de aviones en el que el jugador compite contra pilotos control
 Carreras
 
 ### 1.3. Público objetivo
-Cualquier persona que disfrute que los juegos de carreras
+Cualquier persona que disfrute que los juegos de carreras.
 
 ### 1.4. Ambientación y tono
 Circuitos pequeños y cerrados en entornos estilizados, combinando zonas abiertas con secciones de alta densidad de giros y obstáculos dificultarán el paso.  
@@ -71,7 +63,7 @@ Circuitos pequeños y cerrados en entornos estilizados, combinando zonas abierta
 ### 1.5. Características principales  
 - Un jugador
 - Colisiones con el entorno
-- Aceleración gradual hasta un límite
+- Varios agentes controlados por ia
 
 ## 2. Gameplay  
 
@@ -79,7 +71,23 @@ Circuitos pequeños y cerrados en entornos estilizados, combinando zonas abierta
 Completar un número determinado de vueltas antes que los contrincantes. Para ello, el jugador debe atravesar todo el circuito y pasar la línea de salida y meta tantas veces como vueltas haya.
 
 ### 2.2. Ciclo de juego
-![Diagrama de flujo](SkyvengerImages/GameLoop.png)
+```mermaid
+flowchart TD
+
+Start[Menú Principal]
+
+Start --> LevelSel[Seleccionar nivel]
+LevelSel --> RaceStart[Inicio de carrera]
+
+RaceStart --> Racing[Bucle de carrera]
+
+Racing --> CheckLap{¿Vueltas completadas?}
+CheckLap -->|No| Racing
+CheckLap -->|Sí| EndRace[Fin de carrera]
+
+EndRace --> Results[Mostrar resultados]
+Results --> Start
+```
 
 1. Menú principal
 2. Comenzar carrera
@@ -99,14 +107,15 @@ Completar un número determinado de vueltas antes que los contrincantes. Para el
 Cada avión se propulsará hacia delante automáticamente, acumulando velocidad sin necesitar ninguna intervención por parte del jugador. Este únicamente será capaz de rotar y modificar la altura de su propio avión dentro de unos límites verticales y horizontales, cambiando la dirección en la que se propulsa continuamente.
 
 ### 3.2. Colisiones
-En el caso de chocarse contra un obstáculo o una pared, el avión será frenado a 0 y deberá acumular velocidad de nuevo.
+En el caso de chocarse contra un obstáculo o una pared, el avión rebotará, se frenará y deberá acumular velocidad de nuevo.
 
 En caso de chocarse contra otro avión, ambos se frenarán y deberán acumular la velocidad de nuevo.
 
 ## 4. Interfaz  
 
 ### 4.1. Controles  
-- Movimiento: WASD / LS.  
+- Movimiento: WASD.
+- Aceleración: Space  
 
 ### 4.2. Cámara  
 -	Cámara en tercera persona
@@ -118,7 +127,7 @@ La interfaz del juego mostrará tres elementos de interés:
 - El número de vueltas actual del jugador.
 - El número de vueltas total.
 - El tiempo total transcurrido.
-- (Opcional) Su posición en el ranking.
+- Su posición en el ranking.
 
 <img src="SkyvengerImages/HUD.png" alt="HUD" />
 
@@ -129,12 +138,12 @@ La interfaz del juego mostrará tres elementos de interés:
 
 <img src="SkyvengerImages/MenuInicio.png" alt="Menú Principal" />
 
-
-- **Menú de pausa**
-   - Continuar.
+- **Menú selección de nivel**
+   - Nivel 1.
+   - Nivel 2.
    - Menú principal.
 
-<img src="SkyvengerImages/MenuPausa.png" alt="Menú de Pausa" />
+<img src="SkyvengerImages/MenuNiveles.png" alt="Menú Niveles" />
 
 - **Menú de fin de Juego**
    - Ranking
@@ -146,15 +155,7 @@ La interfaz del juego mostrará tres elementos de interés:
 ## 5. Mundo del juego  
 
 ### 5.1. Personajes  
-- **Jugador:** 
-Aviones con diferente gama cromática.
-
-  //imágenes próximamente
-
-- **Enemigos:**
-Aviones con diferente gama cromática.
-
-  //imágenes próximamente
+Los personajes serán diferentes aviones.
 
 ### 5.2. Niveles  
 Circuitos cerrados, con obstáculos y diferentes caminos a superar. Como inspiración tomaremos los circuitos de la saga Mario Kart y de la Fórmula 1.
@@ -163,23 +164,15 @@ Circuitos cerrados, con obstáculos y diferentes caminos a superar. Como inspira
 
 <img src="SkyvengerImages/InspirationLevels.jpg" alt="Circuitos F1 2025" />
 
+Los niveles finales son asi:
+
+<img src="SkyvengerImages/llpsd_lvl.png" alt="Nivel 1" />
+
+<img src="SkyvengerImages/cmplx_lvl.png" alt="Nivel 2" />
+
 #### Formato de mapas para Skyvengers
 
-> N // Número de giros (`uint`) <br>
-A1 // Separación desde el último giro (`uint`) <br>
-&nbsp;&nbsp;&nbsp;&nbsp;B1 // Dirección del giro (`char` - L o R) <br>
-A2 B2 <br>
-A3 B3 <br>
-... <br>
-AN BN <br>
-M // Número de obstáculos (`uint`) <br>
-X1 Y1 // Coordenadas del obstáculo (`std::pair<int,int>`) <br>
-X2 Y2 <br>
-X3 Y3 <br>
-... <br>
-XM BM <br>```
-
-Los mapas serán generados a partir de documentos que sigan este formato, interpolando las distancias entre cada giro y situando los obstáculos a lo largo del circuito.
+Los mapas se han creado en blender, y posteriormente importado al proyecto, para que lua los cargue debidamente.
 
 ## 6. Experiencia de juego  
 **Dinámicas Buscadas**
@@ -196,13 +189,10 @@ Los aviones comienzan cada carrera desde la línea de salida y meta. A lo largo 
 -	Estilo low poly
 -	Paleta de colores contrastada
 -	Música dinámica
--	SFX para colisiones
--	SFX para derrota
--	SFX para victoria
--	SFX para selección de botones
 
 **Contenido:**  
-- Varios circuitos generados en archivos de Lua
+- Varios circuitos generados en blender
+- Aviones
  
 ## 8. Referencias  
 - Later Skater - Minijuego de Mario Party 5 (2003)
@@ -213,12 +203,3 @@ Los aviones comienzan cada carrera desde la línea de salida y meta. A lo largo 
 - Alan Walker – The Aviation Game (2019)
 - Saga Mario Kart (Nintendo)
 - Fórmula 1
-
-
-##  9. Testing
-
-### 9.1. Plan de pruebas  
-**Próximamente**  
-
-### 9.2. Conclusiones
-**Próximamente**  
