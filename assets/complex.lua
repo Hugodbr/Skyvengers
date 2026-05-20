@@ -82,14 +82,14 @@ local min_dancing_sinbad_x = -20;
 local max_dancing_sinbad_x = 20;
 local sinbad_x_delta = 5;
 
-finish_line_pos.y = 3
+finish_line_pos.y = 3.5
 
 for i=min_dancing_sinbad_x,max_dancing_sinbad_x,sinbad_x_delta do
     table.insert(nivel, {
         components = {
             scale = Scale.new(Vec3.MakeVec3(0.5,0.5,0.5)),
             position = Position.new(Vec3.MakeVec3(finish_line_pos.x+i, finish_line_pos.y, finish_line_pos.z-i)),
-            orientation = Orientation.new(Quaternion.FromAxisAngle(Vec3.MakeVec3(0, 1, 0),pi/3)),
+            orientation = Orientation.new(Quaternion.FromAxisAngle(Vec3.MakeVec3(0, 1, 0),pi/6)),
             rendering_entity_descriptor = RenderingEntityDescriptor.MakeRenderingEntityDescriptor("Sinbad.mesh"),
             dancing_sinbad_tag = DancingSinbadTag.new();
         }
