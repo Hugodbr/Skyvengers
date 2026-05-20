@@ -32,7 +32,7 @@ project(
         ecstasy
         # SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/dependencies/tasy_engine
         GIT_REPOSITORY https://github.com/Proyecto3-FDI-UCM/2526-Grupo04-ECStasy.git
-        GIT_TAG cdev
+        GIT_TAG v0.1.2-tasy
         GIT_SHALLOW TRUE
         GIT_PROGRESS TRUE
         GIT_REMOTE_UPDATE_STRATEGY CHECKOUT
@@ -41,16 +41,16 @@ project(
     FetchContent_GetProperties(ecstasy)
     message(STATUS "ecstasy source dir: ${ecstasy_SOURCE_DIR}")
 
-    execute_process(
-        COMMAND git switch cdev
-        WORKING_DIRECTORY ${ecstasy_SOURCE_DIR}
-        COMMAND_ERROR_IS_FATAL ANY
-    )
-    execute_process(
-        COMMAND git pull
-        WORKING_DIRECTORY ${ecstasy_SOURCE_DIR}
-        COMMAND_ERROR_IS_FATAL ANY
-    )
+    # execute_process(
+    #     COMMAND git switch cdev
+    #     WORKING_DIRECTORY ${ecstasy_SOURCE_DIR}
+    #     COMMAND_ERROR_IS_FATAL ANY
+    # )
+    # execute_process(
+    #     COMMAND git pull
+    #     WORKING_DIRECTORY ${ecstasy_SOURCE_DIR}
+    #     COMMAND_ERROR_IS_FATAL ANY
+    # )
 
     add_library(${PROJECT_NAME} MODULE)
     set_target_properties(
