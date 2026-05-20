@@ -54,18 +54,49 @@ table.insert(nivel,  {
     }
 })
 
+local finish_line_pos = Vec3.MakeVec3(-33.4162, -43.7905, 33.910110)
+
 -- FINISH LINE
 table.insert(nivel, {
     components = {
         waypoint_tag = WaypointTag.new(0);
         finish_line = FinishLine.new(3),
-        position = Position.new(Vec3.MakeVec3(-33.4162, -43.7905, 33.910110)),
+        position = Position.new(finish_line_pos),
         orientation = Orientation.new(Quaternion.MakeQuaternionIdentity()),
         scale = Scale.new(Vec3.MakeVec3(1,1,1)),
         rigidbody_static = RigidbodyStatic.new(),
         sensor_box = SensorBox.new(Vec3.MakeVec3(3.061256, 121.961982, 240.344927))
     }
 })
+
+local min_dancing_sinbad_x = -20;
+local max_dancing_sinbad_x = 20;
+local sinbad_x_delta = 5;
+
+finish_line_pos.y = 10
+
+for i=min_dancing_sinbad_x,max_dancing_sinbad_x,sinbad_x_delta do
+    table.insert(nivel, {
+        components = {
+            position = Position.new(Vec3.MakeVec3(finish_line_pos.x+i, finish_line_pos.y, finish_line_pos.z-i)),
+            orientation = Orientation.new(Quaternion.FromAxisAngle(Vec3.MakeVec3(0, 1, 0),pi)),
+            rendering_entity_descriptor = RenderingEntityDescriptor.MakeRenderingEntityDescriptor("Sinbad.mesh"),
+            dancing_sinbad_tag = DancingSinbadTag.new();
+        }
+    })
+end
+-- finish_line_pos.y = 20
+
+-- for i=min_dancing_sinbad_x,max_dancing_sinbad_x,sinbad_x_delta do
+--     table.insert(nivel, {
+--         components = {
+--             position = Position.new(Vec3.MakeVec3(finish_line_pos.x+i, finish_line_pos.y, finish_line_pos.z)),
+--             orientation = Orientation.new(Quaternion.FromAxisAngle(Vec3.MakeVec3(1, 0, 0),pi)),
+--             rendering_entity_descriptor = RenderingEntityDescriptor.MakeRenderingEntityDescriptor("Sinbad.mesh"),
+--             dancing_sinbad_tag = DancingSinbadTag.new();
+--         }
+--     })
+-- end
 
 ---------------------------
 ---------------------------
