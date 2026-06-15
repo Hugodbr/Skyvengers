@@ -32,7 +32,7 @@ project(
         ecstasy
         # SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/dependencies/tasy_engine
         GIT_REPOSITORY https://github.com/Proyecto3-FDI-UCM/2526-Grupo04-ECStasy.git
-        GIT_TAG v0.1.2-tasy
+        GIT_TAG cdev
         GIT_SHALLOW TRUE
         GIT_PROGRESS TRUE
         GIT_REMOTE_UPDATE_STRATEGY CHECKOUT
