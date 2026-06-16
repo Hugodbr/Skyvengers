@@ -69,6 +69,47 @@ After building, the engine runtime (exe, DLLs, base assets) is copied into the g
 
 ---
 
+## Engine submodule
+
+The ECStasy engine lives at `deps/ecstasy/` and tracks the [`salvaguardia`](https://github.com/Proyecto3-FDI-UCM/2526-Grupo04-ECStasy) branch (for now).
+
+### Initialize after cloning
+
+If you cloned without `--recurse-submodules`, initialize the submodule manually:
+
+```bat
+git submodule update --init --recursive
+```
+
+### Update the engine to the latest commit on its branch
+
+```bat
+git submodule update --remote deps/ecstasy
+```
+
+Then commit the updated pointer so everyone gets the same version:
+
+```bat
+git add deps/ecstasy
+git commit -m "chore: bump ecstasy submodule"
+```
+
+### Pull engine changes someone else already bumped
+
+A regular `git pull` updates the pointer in the parent repo but leaves the submodule checkout behind. Run this after pulling:
+
+```bat
+git submodule update --recursive
+```
+
+Or pull and sync in one command:
+
+```bat
+git pull --recurse-submodules
+```
+
+---
+
 ## Project structure
 
 ```
