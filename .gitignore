@@ -14,7 +14,6 @@
 *.lib
 *.dll
 *.exe
-/dependencies/tasy_engine
 **/tmp
 
 **/x64
@@ -23,6 +22,3 @@
 **/fmod/**/examples/*
 
 **/CMakeUserPresets.json
-# FIXME: ignoring cbuild/ instead of build/ for compatibility with old build scripts in build/ directory 
-# **/build/*
-**/cbuild/*

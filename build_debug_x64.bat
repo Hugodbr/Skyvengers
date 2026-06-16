@@ -2,10 +2,38 @@
 setlocal
 
 set SOURCE_DIRECTORY="%~dp0"
+set ENGINE_DIRECTORY=%~dp0deps\ecstasy
 
-cd %SOURCE_DIRECTORY%
+:: Ensure engine submodule is present
+git -C "%~dp0." submodule update --init --recursive
+if errorlevel 1 ( echo ERROR: Failed to initialize engine submodule. & goto :end )
+
+:: Configure engine if not already configured
+if not exist "%ENGINE_DIRECTORY%\tmp\msvc-x64\ecstasy.sln" (
+    echo [skyvengers] Configuring ECStasy engine...
+    pushd "%ENGINE_DIRECTORY%"
+    cmake --preset msvc-x64
+    if errorlevel 1 ( echo ERROR: Engine configure failed. & popd & goto :end )
+    popd
+)
+
+:: Build engine Debug if not already built
+if not exist "%ENGINE_DIRECTORY%\lib\x64\Debug\tasy_engine.lib" (
+    echo [skyvengers] Building ECStasy engine ^(Debug^)...
+    pushd "%ENGINE_DIRECTORY%"
+    cmake --build tmp\msvc-x64 --config Debug
+    if errorlevel 1 ( echo ERROR: Engine build failed. & popd & goto :end )
+    popd
+)
+
+cd "%~dp0"
 call .\script\configure.bat %SOURCE_DIRECTORY% x64
+if errorlevel 1 goto :end
 
-:: TODO: specify Debug or Release build
-cd %SOURCE_DIRECTORY%
+cd "%~dp0"
 call .\script\build.bat %SOURCE_DIRECTORY% x64 Debug
+
+:end
+echo.
+echo Press any key to exit...
+pause >nul

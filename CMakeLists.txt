@@ -1,6 +1,5 @@
 cmake_minimum_required(VERSION 3.30)
 
-# TODO: this project should invoke scr/Skyvengers/CMakeLists.txt
 project(
     skyvengers
     VERSION 0.1.0
@@ -26,31 +25,19 @@ project(
         )
     endif()
 
-    include(FetchContent)
-    set(FETCHCONTENT_UPDATES_DISCONNECTED OFF)
-    FetchContent_Declare(
-        ecstasy
-        # SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/dependencies/tasy_engine
-        GIT_REPOSITORY https://github.com/Proyecto3-FDI-UCM/2526-Grupo04-ECStasy.git
-        GIT_TAG cdev
-        GIT_SHALLOW TRUE
-        GIT_PROGRESS TRUE
-        GIT_REMOTE_UPDATE_STRATEGY CHECKOUT
-    )
-    FetchContent_MakeAvailable(ecstasy)
-    FetchContent_GetProperties(ecstasy)
-    message(STATUS "ecstasy source dir: ${ecstasy_SOURCE_DIR}")
+    set(ECSTASY_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/deps/ecstasy" CACHE PATH "ECStasy engine root directory")
 
-    # execute_process(
-    #     COMMAND git switch cdev
-    #     WORKING_DIRECTORY ${ecstasy_SOURCE_DIR}
-    #     COMMAND_ERROR_IS_FATAL ANY
-    # )
-    # execute_process(
-    #     COMMAND git pull
-    #     WORKING_DIRECTORY ${ecstasy_SOURCE_DIR}
-    #     COMMAND_ERROR_IS_FATAL ANY
-    # )
+    if(NOT EXISTS "${ECSTASY_ROOT}/sdk/cmake/ECStasyConfig.cmake")
+        message(FATAL_ERROR
+            "ECStasy engine is not built yet. Build it first:\n"
+            "  cd ${ECSTASY_ROOT}\n"
+            "  cmake --preset msvc-x64\n"
+            "  cmake --build tmp/msvc-x64 --config Debug\n"
+            "Then re-run cmake for this project."
+        )
+    endif()
+
+    find_package(ECStasy REQUIRED PATHS "${ECSTASY_ROOT}/sdk/cmake" NO_DEFAULT_PATH)
 
     add_library(${PROJECT_NAME} MODULE)
     set_target_properties(
@@ -59,7 +46,13 @@ project(
             OUTPUT_NAME "game_plugin"
     )
     target_compile_definitions(${PROJECT_NAME} PRIVATE TASY_API_IMPORT=true)
-    target_link_libraries(${PROJECT_NAME} PRIVATE tasy_engine)
+    target_link_libraries(${PROJECT_NAME} PRIVATE ECStasy::tasy_engine)
+    # sol2 is header-only so the game's object files call Lua C API directly.
+    # Lua is statically linked into the engine EXE, not exported, so the game DLL must also link it.
+    target_link_libraries(${PROJECT_NAME} PRIVATE
+        "$<$<CONFIG:Debug>:${ECSTASY_ROOT}/lib/x64/Debug/lua-5.4.4_d.lib>"
+        "$<$<CONFIG:Release>:${ECSTASY_ROOT}/lib/x64/Release/lua-5.4.4.lib>"
+    )
 
     target_sources(${PROJECT_NAME}
         PUBLIC
@@ -140,33 +133,29 @@ project(
     )
 
 
-    install(
-        TARGETS ${PROJECT_NAME}
-        LIBRARY DESTINATION ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}
-        COMPONENT ${PROJECT_NAME}_shared_lib
-    )
-    install(
-        FILES $<TARGET_PDB_FILE:${PROJECT_NAME}> 
-        DESTINATION ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}
-        OPTIONAL
-        COMPONENT ${PROJECT_NAME}_pdb
-    )
-
+    # Copy engine runtime (exe, DLLs, base assets) into the game's bin dir
     add_custom_command(
         TARGET ${PROJECT_NAME}
         POST_BUILD
-        COMMAND ${CMAKE_COMMAND} --install ${CMAKE_BINARY_DIR} --config $<CONFIG> --component ${PROJECT_NAME}_shared_lib
-        COMMAND ${CMAKE_COMMAND} --install ${CMAKE_BINARY_DIR} --config $<CONFIG> --component ${PROJECT_NAME}_pdb
-        COMMENT "Installing ${PROJECT_NAME} dynamic library and PDB files"
+        COMMAND ${CMAKE_COMMAND} -E copy_directory_if_different
+            "${ECSTASY_ROOT}/bin/x64/$<CONFIG>"
+            "$<TARGET_FILE_DIR:${PROJECT_NAME}>"
+        COMMENT "Syncing engine runtime to game bin"
         USES_TERMINAL
     )
-
 
     # ASSETS---------------------------------------------------------------------
 
     install(
         DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/assets
-        DESTINATION ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}
+        DESTINATION "${CMAKE_RUNTIME_OUTPUT_DIRECTORY_DEBUG}"
+        CONFIGURATIONS Debug
+        COMPONENT game_assets
+    )
+    install(
+        DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/assets
+        DESTINATION "${CMAKE_RUNTIME_OUTPUT_DIRECTORY_RELEASE}"
+        CONFIGURATIONS Release
         COMPONENT game_assets
     )
 
@@ -174,6 +163,6 @@ project(
         TARGET ${PROJECT_NAME}
         POST_BUILD
         COMMAND ${CMAKE_COMMAND} --install ${CMAKE_BINARY_DIR} --config $<CONFIG> --component game_assets
-        COMMENT "Installing assets folder"
+        COMMENT "Installing game assets"
         USES_TERMINAL
     )
