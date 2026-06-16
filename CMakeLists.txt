@@ -39,11 +39,15 @@ project(
 
     find_package(ECStasy REQUIRED PATHS "${ECSTASY_ROOT}/sdk/cmake" NO_DEFAULT_PATH)
 
+    set_property(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR} PROPERTY VS_STARTUP_PROJECT ${PROJECT_NAME})
+
     add_library(${PROJECT_NAME} MODULE)
     set_target_properties(
         ${PROJECT_NAME}
         PROPERTIES
             OUTPUT_NAME "game_plugin"
+            VS_DEBUGGER_COMMAND             "$<TARGET_FILE_DIR:${PROJECT_NAME}>/tasy_engine.exe"
+            VS_DEBUGGER_WORKING_DIRECTORY   "$<TARGET_FILE_DIR:${PROJECT_NAME}>"
     )
     target_compile_definitions(${PROJECT_NAME} PRIVATE TASY_API_IMPORT=true)
     target_link_libraries(${PROJECT_NAME} PRIVATE ECStasy::tasy_engine)
