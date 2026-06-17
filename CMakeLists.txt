@@ -7,21 +7,22 @@ project(
     LANGUAGES C CXX
 )
 
-    # option(ENABLE_ASAN "Enable AddressSanitizer" ON)
-
-    set(ENABLE_ASAN OFF CACHE BOOL "Enable AddressSanitizer" FORCE)
+    # TO DEACTIVATE ASAN! 
+    option(ENABLE_ASAN "Enable AddressSanitizer" ON) # <--- OFF
 
     message(STATUS "ENABLE_ASAN=${ENABLE_ASAN}")
 
     if (ENABLE_ASAN AND MSVC)
         message(WARNING "Activating ASAN")
         add_compile_options(
-            /fsanitize=address
-            /Zi
+            $<$<CONFIG:Debug>:/fsanitize=address>
+            $<$<CONFIG:Debug>:/Zi>
+            # /RTC- disables MSVC runtime checks, which are incompatible with /fsanitize=address (error D8016)
+            $<$<CONFIG:Debug>:/RTC->
         )
 
         add_link_options(
-            /DEBUG
+            $<$<CONFIG:Debug>:/DEBUG>
         )
     endif()
 
