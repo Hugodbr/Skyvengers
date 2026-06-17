@@ -34,6 +34,7 @@ cd "%~dp0"
 call .\script\build.bat %SOURCE_DIRECTORY% x64 Release
 
 :end
+if /I "%~1"=="nopause" goto :eof
 echo.
 echo Press any key to exit...
 pause >nul
