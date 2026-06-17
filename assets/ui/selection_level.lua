@@ -63,7 +63,7 @@ table.insert(level,
             ),
             PanelAuto.new(true)
         ),
-        button = Button.MakeButton("assets/img/back_idle.png","assets/img/back_hover.png","assets/img/back_pressed.png"),
+        button = Button.MakeButton("assets/img/back_idle.png","assets/img/back_hover.png","assets/img/back_idle.png"),
     }
 })
 
