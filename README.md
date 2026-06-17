@@ -31,7 +31,7 @@ Then build:
 skyvengers.bat
 ```
 
-Pulls the engine, builds it if needed, configures the game, and opens the Visual Studio solution. Press **Ctrl+Shift+B** to build.
+Pulls the engine submodule, builds it in both Debug and Release, configures the game, and opens the Visual Studio solution.
 
 ### Option B — Command line
 
@@ -65,7 +65,11 @@ All options pull the engine submodule and build it on first run automatically. S
 | Debug | `bin/x64/Debug/` |
 | Release | `bin/x64/Release/` |
 
-After building, the engine runtime (exe, DLLs, base assets) is copied into the game's `bin/x64/` folder alongside `game_plugin.dll`. Run `tasy_engine.exe` from that folder to launch the game.
+After building, the engine runtime (exe, DLLs, assets) is copied into the configuration folder alongside `game_plugin.dll`.
+
+To run the game:
+- Debug: `bin/x64/Debug/tasy_engine.exe`
+- Release: `bin/x64/Release/tasy_engine.exe`
 
 ---
 
