@@ -81,7 +81,7 @@ namespace sky
 
         // Progreso total
         float progress = lap * numPoints + current_point + percentage;
-        std::cout << "lap: " << lap << "numPoints: " << numPoints << "current: " << current_point <<"percentage:" <<percentage << '\n';
+        // std::cout << "lap: " << lap << "numPoints: " << numPoints << "current: " << current_point <<"percentage:" <<percentage << '\n';
 
         return progress;
     }
