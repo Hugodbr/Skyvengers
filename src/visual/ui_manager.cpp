@@ -4,30 +4,29 @@
 #include "../components/constants.hpp"
 
 namespace sky {
-	ui_manager::ui_manager()
+
+	ui_manager::~ui_manager()
+	{
+		if (entities_were_created) {
+			auto& engine = tasy::engine::get_engine();
+			for (int i = 0; i < UI_ELEMS_COUNT; ++i) {
+				engine.erase_entity(text_ents[i]);
+			}
+		}
+	}
+
+	bool ui_manager::init()
 	{
 		auto& eng = tasy::engine::get_engine();
-		try {
-			eng.instantiate("assets/ui/laps.lua");
-		}
-		catch (const std::exception& e) {
-			tasy::log(std::string("ERROR FATAL DE LUA: ") + e.what());
-		}
-		try {
-			eng.instantiate("assets/ui/ranking.lua");
-		}
-		catch (const std::exception& e) {
-			tasy::log(std::string("ERROR FATAL DE LUA: ") + e.what());
-		}
-		try {
-			eng.instantiate("assets/ui/time.lua");
-		}
-		catch (const std::exception& e) {
-			tasy::log(std::string("ERROR FATAL DE LUA: ") + e.what());
+		entities_were_created = false;
+		if (!eng.instantiate_ok("assets/ui/laps.lua") || !eng.instantiate_ok("assets/ui/ranking.lua") || !eng.instantiate_ok("assets/ui/time.lua")) {
+			tasy::log("A prefab from ui_manager could not be loaded succesfully. The game will close now");
+			eng.demand_exit();
+			return false;
 		}
 
 		bool only_one = true;
-		for (auto[ent,ui_time_tag] : eng.iter<ui_time_tag>()) {
+		for (auto [ent, ui_time_tag] : eng.iter<ui_time_tag>()) {
 			text_ents[UI_TIME] = ent;
 			if (!only_one)tasy::debugbreak_fail_message("There was more than one entity with ui_time_tag");
 			only_one = false;
@@ -45,14 +44,8 @@ namespace sky {
 			if (!only_one)tasy::debugbreak_fail_message("There was more than one entity with ui_time_tag");
 			only_one = false;
 		}
-	}
-
-	ui_manager::~ui_manager()
-	{
-		auto& engine = tasy::engine::get_engine();
-		for (int i = 0; i < UI_ELEMS_COUNT; ++i) {
-			engine.erase_entity(text_ents[i]);
-		}
+		entities_were_created = true;
+		return true;
 	}
 
 	void ui_manager::set_lap(int lap_number, int max_lap)

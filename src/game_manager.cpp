@@ -252,12 +252,12 @@ namespace sky {
 		current_state->update(delta_time);
 
 		exit_states();
-		if (!init_states()) {
+		bool value = init_states();
+		if (!value) {
 			tasy::log("Failed to init state");
-			return false;
 		}
 		update_state();
-		return true;
+		return value;
 	}
 
 	void game_manager::fixed_update(float fixed_delta_time)

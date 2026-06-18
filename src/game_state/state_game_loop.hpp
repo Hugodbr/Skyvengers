@@ -38,6 +38,7 @@ namespace sky {
 			complex
 		};
 		static void set_level(level m);
+		bool correctly_initialized = false;
 	};
 }
 
