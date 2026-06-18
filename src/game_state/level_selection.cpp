@@ -1,11 +1,19 @@
 #include "level_selection.hpp"
 #include "state_game_loop.hpp"
 #include "../game_manager.hpp"
+#include <tasy_game_api.hpp>
 
-void sky::state_level_selection::init()
+bool sky::state_level_selection::init()
 {
 	auto& eng = tasy::engine::get_engine();
-	eng.load_level_n_unload_prior("assets/ui/selection_level.lua");
+
+	const std::string level_name = "assets/ui/selection_level.lua";
+	if (!eng.load_level_n_unload_prior_ok(level_name)) {
+		tasy::log("Level "+ level_name+ " Could not be loaded. Game will not continue.");
+		eng.demand_exit();
+		return false;
+	}
+	return true;
 }
 
 void sky::state_level_selection::update(float delta_time)

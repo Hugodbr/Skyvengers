@@ -49,7 +49,7 @@ namespace sky {
 		/// <summary>
 		/// Initializes the previously queued states.
 		/// </summary>
-		void init_states();
+		bool init_states();
 
 		void init_camera();
 
@@ -75,11 +75,11 @@ namespace sky {
 		void queue_exit_state(game_state*);
 
 		tasy::entity player;
-		static void init();
+		static bool init();
 		static void release();
 
-		void start();
-		void update(float delta_time);
+		bool start();
+		bool update(float delta_time);
 		void fixed_update(float fixed_delta_time);
 		void exit();
 

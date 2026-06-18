@@ -26,19 +26,15 @@ namespace sky {
 	extern "C" {
 		__declspec(dllexport) bool init_game(tasy::engine* eng) 
 		{
-			game_manager::init();
+			return game_manager::init();
 			(void)eng;
-
-			return true;
 		}
 		
 		__declspec(dllexport) bool update_game(tasy::engine* eng) {
 			(void)eng;
 			tasy::engine& engine = tasy::engine::get_engine();
 			(void) engine;
-			game_manager::get_game_manager().update(engine.get_current_delta_time());
-
-			return true;
+			return game_manager::get_game_manager().update(engine.get_current_delta_time());
 		}
 
 		__declspec(dllexport) bool fixed_update_game(tasy::engine* eng) {

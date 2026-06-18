@@ -3,6 +3,7 @@
 #include <tasy_engine.hpp>
 #include "components/game_components.hpp"
 #include <crtdbg.h>
+#include <tasy_game_api.hpp>
 
 namespace sky {
 
@@ -181,12 +182,16 @@ namespace sky {
 		}
 	}
 
-	void game_manager::init_states()
+	bool game_manager::init_states()
 	{
 		while (!states_to_init.empty()) {
-			states_to_init.front()->init();
+			auto* state = states_to_init.front();
 			states_to_init.pop();
+			if (!state->init()) {
+				return false;
+			}
 		}
+		return true;
 	}
 
 	void game_manager::init_camera()
@@ -207,14 +212,14 @@ namespace sky {
 		}
 	}
 
-	void game_manager::init()
+	bool game_manager::init()
 	{
 		assert(!_singleton);
 		_singleton = new game_manager();
 
 		_singleton->register_components(tasy::engine::get_engine());
 
-		_singleton->start();
+		return _singleton->start();
 	}
 
 	void game_manager::release() {
@@ -223,7 +228,7 @@ namespace sky {
 		delete _singleton;
 	}
 
-	void game_manager::start() {
+	bool game_manager::start() {
 
 		game_loop = new state_game_loop();
 		main_menu = new state_main_menu();
@@ -234,17 +239,25 @@ namespace sky {
 
 		queue_state(MENU);
 
-		init_states();
+		if (!init_states()) {
+			tasy::log("Failed to init state");
+			return false;
+		}
 		update_state();
+		return true;
 	}
 
-	void game_manager::update(float delta_time)
+	bool game_manager::update(float delta_time)
 	{
 		current_state->update(delta_time);
 
 		exit_states();
-		init_states();
+		if (!init_states()) {
+			tasy::log("Failed to init state");
+			return false;
+		}
 		update_state();
+		return true;
 	}
 
 	void game_manager::fixed_update(float fixed_delta_time)

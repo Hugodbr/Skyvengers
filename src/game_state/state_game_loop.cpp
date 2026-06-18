@@ -25,14 +25,13 @@ namespace sky {
 		}
 		state_results::set_podium(std::move(podio));
 	}
-	void state_game_loop::init()
+	bool state_game_loop::init()
 	{
 		tasy::engine& engine = tasy::engine::get_engine();
-		try {
-			engine.load_level_n_unload_prior(level_name);
-		}
-		catch (const std::exception& e) {
-			tasy::log(std::string("LUA FATAL ERROR: ") + e.what());
+		if (!engine.load_level_n_unload_prior_ok(level_name)) {
+			tasy::log("Could not load succesfully " + level_name + ". The game will not continue"); 
+			engine.demand_exit();
+			return false;
 		}
 
 		cam_sys = std::make_unique<camera_system>();
@@ -81,6 +80,8 @@ namespace sky {
 			//engine.get_all_entity_animations(ent);
 			engine.play_animation(ent, "Dance");
 		}
+
+		return true;
 	}
 
 	void state_game_loop::update(float delta_time)

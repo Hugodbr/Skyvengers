@@ -28,7 +28,7 @@ namespace sky {
 	public:
 		ui_manager* ui_mngr;
 
-		void init() override;
+		bool init() override;
 		void update(float delta_time) override;
 		void fixed_update(float fixed_delta_time) override;
 		void exit() override;
