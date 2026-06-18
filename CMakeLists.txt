@@ -7,24 +7,23 @@ project(
     LANGUAGES C CXX
 )
 
-    # TO DEACTIVATE ASAN! 
-    option(ENABLE_ASAN "Enable AddressSanitizer" OFF) # <--- OFF
+    # option(ENABLE_ASAN "Enable AddressSanitizer" ON)
 
-    message(STATUS "ENABLE_ASAN=${ENABLE_ASAN}")
+    # message(STATUS "ENABLE_ASAN=${ENABLE_ASAN}")
 
-    if (ENABLE_ASAN AND MSVC)
-        message(WARNING "Activating ASAN")
-        add_compile_options(
-            $<$<CONFIG:Debug>:/fsanitize=address>
-            $<$<CONFIG:Debug>:/Zi>
-            # /RTC- disables MSVC runtime checks, which are incompatible with /fsanitize=address (error D8016)
-            $<$<CONFIG:Debug>:/RTC->
-        )
+    # if (ENABLE_ASAN AND MSVC)
+    #     message(WARNING "Activating ASAN")
+    #     add_compile_options(
+    #         $<$<CONFIG:Debug>:/fsanitize=address>
+    #         $<$<CONFIG:Debug>:/Zi>
+    #         # /RTC- disables MSVC runtime checks, which are incompatible with /fsanitize=address (error D8016)
+    #         $<$<CONFIG:Debug>:/RTC->
+    #     )
 
-        add_link_options(
-            $<$<CONFIG:Debug>:/DEBUG>
-        )
-    endif()
+    #     add_link_options(
+    #         $<$<CONFIG:Debug>:/DEBUG>
+    #     )
+    # endif()
 
     set(ECSTASY_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/deps/ecstasy" CACHE PATH "ECStasy engine root directory")
 
