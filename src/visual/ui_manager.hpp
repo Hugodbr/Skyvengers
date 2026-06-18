@@ -2,8 +2,8 @@
 #include <tasy_engine.hpp>
 namespace sky {
 	struct ui_manager {
-		ui_manager();
 		~ui_manager();
+		bool init();
 		void set_lap(int lap_number, int max_lap);
 		void set_time(double seconds_since_start);
 		void set_ranking(int ranking);
@@ -15,5 +15,7 @@ namespace sky {
 			UI_ELEMS_COUNT
 		};
 		tasy::entity text_ents[UI_ELEMS_COUNT];
+
+		bool entities_were_created = false;
 	};
 }
