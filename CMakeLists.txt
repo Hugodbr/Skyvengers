@@ -47,7 +47,7 @@ project(
         ${PROJECT_NAME}
         PROPERTIES
             OUTPUT_NAME "game_plugin"
-            VS_DEBUGGER_COMMAND             "$<TARGET_FILE_DIR:${PROJECT_NAME}>/tasy_engine.exe"
+            VS_DEBUGGER_COMMAND             "$<TARGET_FILE_DIR:${PROJECT_NAME}>/tasy_engine$<$<CONFIG:Debug>:_d>.exe"
             VS_DEBUGGER_WORKING_DIRECTORY   "$<TARGET_FILE_DIR:${PROJECT_NAME}>"
     )
     target_compile_definitions(${PROJECT_NAME} PRIVATE TASY_API_IMPORT=true)
