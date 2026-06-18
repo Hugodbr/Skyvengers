@@ -8,7 +8,7 @@ project(
 )
 
     # TO DEACTIVATE ASAN! 
-    option(ENABLE_ASAN "Enable AddressSanitizer" ON) # <--- OFF
+    option(ENABLE_ASAN "Enable AddressSanitizer" OFF) # <--- OFF
 
     message(STATUS "ENABLE_ASAN=${ENABLE_ASAN}")
 
