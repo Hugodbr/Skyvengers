@@ -8,12 +8,17 @@
 
 #include "../game_manager.hpp"
 namespace sky {
-	void state_results::init()
+	bool state_results::init()
 	{
 		tasy::log("RESULTS_MENU");
 		auto &eng = tasy::engine::get_engine();
 
-		eng.load_level_n_unload_prior("assets/ui/results_ui_menu.lua");
+		const std::string level_name = "assets/ui/results_ui_menu.lua";
+		if (!eng.load_level_n_unload_prior_ok(level_name)) {
+			tasy::log("Level " + level_name + " Could not be loaded. Game will not continue.");
+			eng.demand_exit();
+			return false;
+		}
 
 		//Hacer que cuadre el texto de cada botón con las posiciones finales
 		int i = 0;
@@ -30,6 +35,8 @@ namespace sky {
 		}
 		assert(idx == 1 && "None or More than one time counter were found on this scene. There should be exactly 1");
 		(void)idx;
+
+		return true;
 	}
 
 	void state_results::update(float delta_time)
