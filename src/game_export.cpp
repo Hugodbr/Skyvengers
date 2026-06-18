@@ -52,6 +52,10 @@ namespace sky {
 			(void)eng;
 			game_manager::release();
 
+			// Leak test
+			//int *i = new int();
+			//(void)i;
+
 			tasy::log("Goodbye world!");
 			return true;
 		}
