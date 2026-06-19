@@ -129,28 +129,28 @@ La interfaz del juego mostrará tres elementos de interés:
 - El tiempo total transcurrido.
 - Su posición en el ranking.
 
-<img src="./docs/SkyvengerImages/HUD.png" alt="HUD" />
+<img src="/docs/SkyvengerImages/HUD.png" alt="HUD" />
 
 ### 4.4. Menús  
 - **Menú principal**
    - Jugar.
    - Salir.
 
-<img src="./docs/SkyvengerImages/MenuInicio.png" alt="Menú Principal" />
+<img src="/docs/SkyvengerImages/MenuInicio.png" alt="Menú Principal" />
 
 - **Menú selección de nivel**
    - Nivel 1.
    - Nivel 2.
    - Menú principal.
 
-<img src="./docs/SkyvengerImages/MenuNiveles.png" alt="Menú Niveles" />
+<img src="/docs/SkyvengerImages/MenuNiveles.png" alt="Menú Niveles" />
 
 - **Menú de fin de Juego**
    - Ranking
    - Volver a jugar.
    - Menú principal.
 
-<img src="./docs/SkyvengerImages/MenuFin.png" alt="Menú de Fin de juego" />
+<img src="/docs/SkyvengerImages/MenuFin.png" alt="Menú de Fin de juego" />
 
 ## 5. Mundo del juego  
 
@@ -160,15 +160,15 @@ Los personajes serán diferentes aviones.
 ### 5.2. Niveles  
 Circuitos cerrados, con obstáculos y diferentes caminos a superar. Como inspiración tomaremos los circuitos de la saga Mario Kart y de la Fórmula 1.
 
-<img src="./docs/SkyvengerImages/InspiracionMarioKart.webp" alt="Circuito MK" />
+<img src="/docs/SkyvengerImages/InspiracionMarioKart.webp" alt="Circuito MK" />
 
-<img src="./docs/SkyvengerImages/InspirationLevels.jpg" alt="Circuitos F1 2025" />
+<img src="/docs/SkyvengerImages/InspirationLevels.jpg" alt="Circuitos F1 2025" />
 
 Los niveles finales son asi:
 
-<img src="./docs/SkyvengerImages/llpsd_lvl.png" alt="Nivel 1" />
+<img src="/docs/SkyvengerImages/llpsd_lvl.png" alt="Nivel 1" />
 
-<img src="./docs/SkyvengerImages/cmplx_lvl.png" alt="Nivel 2" />
+<img src="/docs/SkyvengerImages/cmplx_lvl.png" alt="Nivel 2" />
 
 #### Formato de mapas para Skyvengers
 
