@@ -65,17 +65,17 @@ All options pull the engine submodule and build it on first run automatically. S
 | Debug | `bin/x64/Debug/` |
 | Release | `bin/x64/Release/` |
 
-After building, the engine runtime (exe, DLLs, assets) is copied into the configuration folder alongside `game_plugin.dll`.
+After building, the engine runtime (exe, DLLs, assets) is copied into the configuration folder alongside `game_plugin.dll` (`game_plugin_d.dll` for Debug).
 
 To run the game:
-- Debug: `bin/x64/Debug/tasy_engine.exe`
+- Debug: `bin/x64/Debug/tasy_engine_d.exe`
 - Release: `bin/x64/Release/tasy_engine.exe`
 
 ---
 
 ## Engine submodule
 
-The ECStasy engine lives at `deps/ecstasy/` and tracks the [`salvaguardia`](https://github.com/Proyecto3-FDI-UCM/2526-Grupo04-ECStasy) branch (for now).
+The ECStasy engine lives at `deps/ecstasy/` and tracks the [`main`](https://github.com/Proyecto3-FDI-UCM/2526-Grupo04-ECStasy) branch.
 
 ### Initialize after cloning
 
