@@ -6,7 +6,6 @@
 
 #include "components/game_components.hpp"
 
-
 namespace sky {
 
     void camera_system::create_camera()

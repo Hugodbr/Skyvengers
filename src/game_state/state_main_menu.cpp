@@ -4,7 +4,6 @@
 #include "game_manager.hpp"
 #include "../systems/main_menu_system.hpp"
 
-
 namespace sky 
 {
 	void state_main_menu::init()
