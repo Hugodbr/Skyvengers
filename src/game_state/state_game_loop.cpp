@@ -131,10 +131,10 @@ namespace sky {
 	void state_game_loop::set_level(level l){
 		switch (l) {
 		case level::ellipsoid:
-			level_name = "assets/ellipsoid.lua";
+			level_name = "assets/maps/ellipsoid.lua";
 			break;
 		case level::complex:
-			level_name = "assets/complex.lua";
+			level_name = "assets/maps/complex.lua";
 			break;
 		}
 	}
@@ -145,11 +145,22 @@ namespace sky {
 		auto& eng = tasy::engine::get_engine();
 		std::array<std::string, sky::PLAYER_COUNT> podio{};
 		for (auto [ent, aviones, progress] : eng.iter<const sky::plane_tag&, const sky::race_progress&>()) {
+
+			// Calculate index
+			int target_index = progress.rank - 1;
+
+			// Check index is valid
+			if (target_index < 0 || target_index >= sky::PLAYER_COUNT) {
+				std::cout << "[state_game_loop::comunicate_end] INVALID PLANE RANK" << std::endl;
+				continue; 
+			}
+
+			// Assign podium position
 			if (ent == gm.player) {
-				podio[progress.rank - 1] = "Player";
+				podio[target_index] = "Player";
 			}
 			else {
-				podio[progress.rank - 1] = "Enemigo" + std::to_string(ent - gm.player);
+				podio[target_index] = "Enemigo" + std::to_string(ent - gm.player);
 			}
 		}
 		state_results::set_podium(std::move(podio));
