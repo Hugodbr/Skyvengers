@@ -13,6 +13,61 @@ namespace sky {
 		return *_singleton;
 	}
 
+	void game_manager::init()
+	{
+		assert(!_singleton);
+		_singleton = new game_manager();
+
+		_singleton->register_components(tasy::engine::get_engine());
+
+		_singleton->start();
+	}
+
+	void game_manager::release() {
+		assert(_singleton);
+		_singleton->exit();
+		delete _singleton;
+	}
+
+	void game_manager::start() {
+
+		game_loop = new state_game_loop();
+		main_menu = new state_main_menu();
+		results = new state_results();
+		level_selection = new state_level_selection();
+
+		init_camera();
+
+		queue_state(MENU);
+
+		init_states();
+		update_state();
+	}
+
+	void game_manager::update(float delta_time)
+	{
+		current_state->update(delta_time);
+
+		exit_states();
+		init_states();
+		update_state();
+	}
+
+	void game_manager::fixed_update(float fixed_delta_time)
+	{
+		current_state->fixed_update(fixed_delta_time);
+	}
+
+	void game_manager::exit()
+	{
+		current_state->exit();
+
+		delete game_loop;
+		delete main_menu;
+		delete results;
+		delete level_selection;
+	}
+
 	void game_manager::register_components(tasy::engine& engine)
 	{
 		tasy::debugbreak_fail_if(components_has_been_registered, "This function must only be called once");
@@ -206,62 +261,6 @@ namespace sky {
 			states_to_exit.pop();
 		}
 	}
-
-	void game_manager::init()
-	{
-		assert(!_singleton);
-		_singleton = new game_manager();
-
-		_singleton->register_components(tasy::engine::get_engine());
-
-		_singleton->start();
-	}
-
-	void game_manager::release() {
-		assert(_singleton);
-		_singleton->exit();
-		delete _singleton;
-	}
-
-	void game_manager::start() {
-
-		game_loop = new state_game_loop();
-		main_menu = new state_main_menu();
-		results = new state_results();
-		level_selection = new state_level_selection();
-
-		init_camera();
-
-		queue_state(MENU);
-
-		init_states();
-		update_state();
-	}
-
-	void game_manager::update(float delta_time)
-	{
-		current_state->update(delta_time);
-
-		exit_states();
-		init_states();
-		update_state();
-	}
-
-	void game_manager::fixed_update(float fixed_delta_time)
-	{
-		current_state->fixed_update(fixed_delta_time);
-	}
-
-	void game_manager::exit()
-	{
-		current_state->exit();
-
-		delete game_loop;
-		delete main_menu;
-		delete results;
-		delete level_selection;
-	}
-
 
 	void game_manager::set_state_enabled(state s, bool enabled)
 	{

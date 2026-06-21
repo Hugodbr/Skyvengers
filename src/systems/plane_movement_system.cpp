@@ -79,7 +79,7 @@ namespace sky
                  player_vel_cmp.angular_body.x() = player_mov_decr.angular_vel_x;
         }
 
-
+        // Input detection
         if (engine.get_key(tasy::input::Key::A)) {
             player_acc_cmp.angular_world.y() = +player_mov_decr.angular_acc_y;
 
@@ -122,7 +122,7 @@ namespace sky
                 return;
             }
 
-            // --- TARGET ---
+            // Getting target way point
             tasy::vec3_f32 target = way_points[race.current_point];
             tasy::vec3_f32 toTarget = target - pos.pos;
 
@@ -131,7 +131,7 @@ namespace sky
 
             tasy::vec3_f32 desiredDir = toTarget.normalized();
             
-            // --- FORWARD ACTUAL ---
+            // Forward projection into world
             tasy::vec3_f32 currentDir;
 
             if (vel.linear.norm() > 0.01f)
@@ -143,20 +143,20 @@ namespace sky
                 currentDir = desiredDir;
             }
 
-            // --- GIRO SUAVE ---
+            // Softened turn
             float turnSpeed = 2.5f; 
             tasy::vec3_f32 newDir = (currentDir + (desiredDir - currentDir) * turnSpeed * fixed_delta_time).normalized();
 
             engine.look_towards_direction(enemy, -newDir);
 
-            // --- VELOCIDAD SUAVIZADA ---
+            // Softened speed
             float targetSpeed = enemy_speed;
             float accelerationRate = 5.0f;
 
             float currentSpeed = vel.linear.norm();
             float newSpeed = currentSpeed + (targetSpeed - currentSpeed) * accelerationRate * fixed_delta_time;
 
-            // --- NUEVO MOVIMIENTO ---
+            // The movement applied
             vel.linear = newDir * newSpeed;
              
         }

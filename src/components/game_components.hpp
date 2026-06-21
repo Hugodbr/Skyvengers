@@ -15,6 +15,7 @@ namespace sky {
 		float angular_vel_x;
 		float angular_vel_z;
 	};
+
 	struct movement_descriptor_enemy {
 		float linear_acc;
 		float angular_acc;

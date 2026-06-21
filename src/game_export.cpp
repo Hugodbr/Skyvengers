@@ -1,33 +1,19 @@
+#include <filesystem>
+
 #include <tasy_engine.hpp>
 #include <tasy_game_api.hpp>
 
-#include <filesystem>
-
-#include "game_manager.hpp"
 #include "game_manager.hpp"
 
 namespace sky {
-
-	void set_up_cenital_camera_for_debugging(tasy::engine* eng) {
-		auto ent = eng->create_entity();
-		eng->add_component<tasy::position>(ent, tasy::position{0, 400, 0});
-		eng->add_component<tasy::orientation>(ent, tasy::make_orientation_default());
-		tasy::camera_descriptor cam{
-			90,
-			0.1f,
-			10000.0f
-		};
-		eng->add_component_bundle_camera(ent,cam);
-		eng->set_as_main_camera(ent);
-		eng->look_towards_direction(ent, tasy::vec3_f32{ 0.02f, -0.98f, 0.02f });
-	}
-
 
 	extern "C" {
 		__declspec(dllexport) bool init_game(tasy::engine* eng) 
 		{
 			game_manager::init();
 			(void)eng;
+
+			tasy::log("Enter from Skyvengers");
 
 			return true;
 		}
@@ -52,11 +38,7 @@ namespace sky {
 			(void)eng;
 			game_manager::release();
 
-			// Leak test
-			//int *i = new int();
-			//(void)i;
-
-			tasy::log("Goodbye world!");
+			tasy::log("Exit from Skyvengers");
 			return true;
 		}
 

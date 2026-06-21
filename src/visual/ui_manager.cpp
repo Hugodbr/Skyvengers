@@ -1,29 +1,33 @@
 #include "ui_manager.hpp"
+
 #include <tasy_game_api.hpp>
-#include "components/game_components.hpp"
+#include "../components/game_components.hpp"
 #include "../components/constants.hpp"
 
 namespace sky {
 	ui_manager::ui_manager()
 	{
 		auto& eng = tasy::engine::get_engine();
+
 		try {
 			eng.instantiate("assets/ui/laps.lua");
 		}
 		catch (const std::exception& e) {
-			tasy::log(std::string("ERROR FATAL DE LUA: ") + e.what());
+			tasy::log(std::string("FATAL LUA ERROR: ") + e.what());
 		}
+
 		try {
 			eng.instantiate("assets/ui/ranking.lua");
 		}
 		catch (const std::exception& e) {
-			tasy::log(std::string("ERROR FATAL DE LUA: ") + e.what());
+			tasy::log(std::string("FATAL LUA ERROR: ") + e.what());
 		}
+
 		try {
 			eng.instantiate("assets/ui/time.lua");
 		}
 		catch (const std::exception& e) {
-			tasy::log(std::string("ERROR FATAL DE LUA: ") + e.what());
+			tasy::log(std::string("FATAL LUA ERROR: ") + e.what());
 		}
 
 		bool only_one = true;
@@ -32,6 +36,7 @@ namespace sky {
 			if (!only_one)tasy::debugbreak_fail_message("There was more than one entity with ui_time_tag");
 			only_one = false;
 		}
+
 		only_one = true;
 		for (auto [ent, ui_laps_tag] : eng.iter<ui_laps_tag>()) {
 			text_ents[UI_LAPS] = ent;
@@ -58,7 +63,7 @@ namespace sky {
 	void ui_manager::set_lap(int lap_number, int max_lap)
 	{
 		if (lap_number > max_lap) {
-			tasy::log("WARNING: max_lap was greater than lap_number in call to ui_manager::set_lap");
+			tasy::log("WARNING: lap_number was greater than max_lap in call to ui_manager::set_lap");
 		}
 		tasy::engine::get_engine().find_component<tasy::uitext>(text_ents[ui_text::UI_LAPS]).text = std::to_string(lap_number) + "/" + std::to_string(max_lap);
 	}

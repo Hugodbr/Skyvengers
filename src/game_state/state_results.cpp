@@ -2,11 +2,11 @@
 
 #include <tasy_engine.hpp>
 #include <tasy_game_api.hpp>
+
 #include "../systems/main_menu_system.hpp"
 #include "../components/game_components.hpp"
-
-
 #include "../game_manager.hpp"
+
 namespace sky {
 	void state_results::init()
 	{
@@ -15,7 +15,7 @@ namespace sky {
 
 		eng.load_level_n_unload_prior("assets/ui/results_ui_menu.lua");
 
-		//Hacer que cuadre el texto de cada botón con las posiciones finales
+		//Set position for texts
 		int i = 0;
 		for (auto [ent, txt] : eng.iter_leading<tasy::uitext&>()) {
 			txt.text = player_names_in_podium_order[i];

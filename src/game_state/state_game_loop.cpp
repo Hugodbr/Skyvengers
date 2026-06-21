@@ -10,21 +10,7 @@
 
 
 namespace sky {
-	void state_game_loop::comunicate_end()
-	{
-		auto& gm = game_manager::get_game_manager();
-		auto& eng = tasy::engine::get_engine();
-		std::array<std::string, sky::PLAYER_COUNT> podio{};
-		for (auto [ent, aviones, progress] : eng.iter<const sky::plane_tag&, const sky::race_progress&>()) {
-			if (ent == gm.player) {
-				podio[progress.rank-1] = "Player";
-			}
-			else {
-				podio[progress.rank-1] = "Enemigo" + std::to_string(ent - gm.player);
-			}
-		}
-		state_results::set_podium(std::move(podio));
-	}
+
 	void state_game_loop::init()
 	{
 		tasy::engine& engine = tasy::engine::get_engine();
@@ -50,8 +36,6 @@ namespace sky {
 		mov_sys->init();
 		coll_sys = std::make_unique<collision_system>();
 		coll_sys->init();
-		lap_sys = std::make_unique<lap_system>();
-		lap_sys->init();
 
 		chrono = new tasy::chrono();
 		ui_mngr = new ui_manager();
@@ -63,7 +47,6 @@ namespace sky {
 
 		ui_mngr->set_lap(fl_cmp.curr_lap, fl_cmp.num_laps);
 
-		//engine.play_sound(player);
 		for (auto [ent, plane_tag] : engine.iter_leading<sky::plane_tag>()) {
 			engine.play_sound(ent);
 		}
@@ -75,10 +58,9 @@ namespace sky {
 		if (engine.instantiate_ok("assets/ui/tutorial_image.lua", learn_how_to_play_image)) {
 			learn_htp_image_is_active = true;
 		}else learn_htp_image_is_active = false;
-		//engine.set_physics_enable(false);
+
 
 		for (auto [ent, the_dancing_sinbad_tag] : engine.iter_leading<sky::dancing_sinbad_tag>()) {
-			//engine.get_all_entity_animations(ent);
 			engine.play_animation(ent, "Dance");
 		}
 	}
@@ -91,7 +73,6 @@ namespace sky {
 		cam_sys->update(delta_time);
 		mov_sys->update(delta_time);
 		coll_sys->update(delta_time);
-		lap_sys->update(delta_time);
 
 		auto fline_view = engine.iter<finish_line&>();
 		assert(fline_view.begin() != fline_view.end() && "[state_game_loop::init] NO FINISH LINE FOUND.");
@@ -120,13 +101,10 @@ namespace sky {
 		cam_sys->fixed_update(fixed_delta_time);
 		mov_sys->fixed_update(fixed_delta_time);
 		coll_sys->fixed_update(fixed_delta_time);
-		lap_sys->fixed_update(fixed_delta_time);
 	}
 
 	void state_game_loop::exit()
 	{
-		///Por ahora lo dejo asi
-		//if(chrono!=nullptr)
 		comunicate_end();
 		
 		state_results::set_time(chrono->get_time_milliseconds());
@@ -144,10 +122,12 @@ namespace sky {
 		delete ui_mngr;
 		delete chrono;
 	}
+
 	void state_game_loop::set_enabled(bool enabled)
 	{
 		(void)enabled;
 	}
+
 	void state_game_loop::set_level(level l){
 		switch (l) {
 		case level::ellipsoid:
@@ -157,6 +137,22 @@ namespace sky {
 			level_name = "assets/complex.lua";
 			break;
 		}
+	}
+
+	void state_game_loop::comunicate_end()
+	{
+		auto& gm = game_manager::get_game_manager();
+		auto& eng = tasy::engine::get_engine();
+		std::array<std::string, sky::PLAYER_COUNT> podio{};
+		for (auto [ent, aviones, progress] : eng.iter<const sky::plane_tag&, const sky::race_progress&>()) {
+			if (ent == gm.player) {
+				podio[progress.rank - 1] = "Player";
+			}
+			else {
+				podio[progress.rank - 1] = "Enemigo" + std::to_string(ent - gm.player);
+			}
+		}
+		state_results::set_podium(std::move(podio));
 	}
 }
 

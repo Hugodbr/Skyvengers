@@ -75,7 +75,6 @@ project(
             src/systems/camera_system.cpp
             src/systems/plane_movement_system.cpp
             src/systems/main_menu_system.cpp
-	    src/systems/lap_system.cpp
 
         PUBLIC
             FILE_SET game_plugin_headers
@@ -100,7 +99,6 @@ project(
             src/systems/camera_system.hpp
             src/systems/plane_movement_system.hpp
             src/systems/main_menu_system.hpp
-	    src/systems/lap_system.hpp
 
     )
     source_group(
@@ -132,8 +130,6 @@ project(
             src/systems/camera_system.cpp
             src/systems/plane_movement_system.hpp
             src/systems/plane_movement_system.cpp
-            src/systems/lap_system.hpp
-            src/systems/lap_system.cpp
     )
 
 
