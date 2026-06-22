@@ -15,12 +15,9 @@ local level = {}
 --})
 
 -- Camera
-table.insert(level, {
-    components = 
-    {
-        camera_prefab = "assets/prefabs/camera.lua"
-    }    
-})
+-- table.insert(level, {
+--     prefab = "assets/prefabs/camera.lua" 
+-- })
 
 -- Menu Background
 table.insert(level,
