@@ -21,6 +21,7 @@ namespace sky
 
     void collision_system::init()
     {
+        race_finished = false;
         tasy::engine& engine = tasy::engine::get_engine();
 
         auto player_view = engine.iter<tasy::position&, tasy::orientation&, sky::player_tag&>();
@@ -77,6 +78,7 @@ namespace sky
                             finish_line& fl_cmp = ecstasy.find_component<sky::finish_line>(entity);
                             fl_cmp.curr_lap++;
                             if (fl_cmp.curr_lap > fl_cmp.num_laps) {
+                                race_finished = true;
                                 auto& gm = sky::game_manager::get_game_manager();
                                 gm.queue_state(sky::state::RESULTS);
                             }

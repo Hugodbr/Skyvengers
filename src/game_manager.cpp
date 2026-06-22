@@ -3,6 +3,7 @@
 #include <tasy_engine.hpp>
 #include "components/game_components.hpp"
 #include <crtdbg.h>
+#include <tasy_game_api.hpp>
 
 namespace sky {
 
@@ -13,44 +14,10 @@ namespace sky {
 		return *_singleton;
 	}
 
-	void game_manager::init()
-	{
-		assert(!_singleton);
-		_singleton = new game_manager();
-
-		_singleton->register_components(tasy::engine::get_engine());
-
-		_singleton->start();
-	}
-
 	void game_manager::release() {
 		assert(_singleton);
 		_singleton->exit();
 		delete _singleton;
-	}
-
-	void game_manager::start() {
-
-		game_loop = new state_game_loop();
-		main_menu = new state_main_menu();
-		results = new state_results();
-		level_selection = new state_level_selection();
-
-		init_camera();
-
-		queue_state(MENU);
-
-		init_states();
-		update_state();
-	}
-
-	void game_manager::update(float delta_time)
-	{
-		current_state->update(delta_time);
-
-		exit_states();
-		init_states();
-		update_state();
 	}
 
 	void game_manager::fixed_update(float fixed_delta_time)
@@ -236,12 +203,16 @@ namespace sky {
 		}
 	}
 
-	void game_manager::init_states()
+	bool game_manager::init_states()
 	{
 		while (!states_to_init.empty()) {
-			states_to_init.front()->init();
+			auto* state = states_to_init.front();
 			states_to_init.pop();
+			if (!state->init()) {
+				return false;
+			}
 		}
+		return true;
 	}
 
 	void game_manager::init_camera()
@@ -260,6 +231,69 @@ namespace sky {
 			states_to_exit.front()->exit();
 			states_to_exit.pop();
 		}
+	}
+
+	bool game_manager::init()
+	{
+		assert(!_singleton);
+		_singleton = new game_manager();
+
+		_singleton->register_components(tasy::engine::get_engine());
+
+		return _singleton->start();
+	}
+
+	void game_manager::release() {
+		assert(_singleton);
+		_singleton->exit();
+		delete _singleton;
+	}
+
+	bool game_manager::start() {
+
+		game_loop = new state_game_loop();
+		main_menu = new state_main_menu();
+		results = new state_results();
+		level_selection = new state_level_selection();
+
+		init_camera();
+
+		queue_state(MENU);
+
+		if (!init_states()) {
+			tasy::log("Failed to init state");
+			return false;
+		}
+		update_state();
+		return true;
+	}
+
+	bool game_manager::update(float delta_time)
+	{
+		current_state->update(delta_time);
+
+		exit_states();
+		bool value = init_states();
+		if (!value) {
+			tasy::log("Failed to init state");
+		}
+		update_state();
+		return value;
+	}
+
+	void game_manager::fixed_update(float fixed_delta_time)
+	{
+		current_state->fixed_update(fixed_delta_time);
+	}
+
+	void game_manager::exit()
+	{
+		current_state->exit();
+
+		delete game_loop;
+		delete main_menu;
+		delete results;
+		delete level_selection;
 	}
 
 	void game_manager::set_state_enabled(state s, bool enabled)

@@ -15,27 +15,24 @@ namespace sky {
 	class state_game_loop : public game_state {
 
 	public:
-		void init() override;
+		bool init() override;
 		void update(float delta_time) override;
 		void fixed_update(float fixed_delta_time) override;
 		void exit() override;
-
-		/// <summary>
-		/// Activates or deactivates state
-		/// </summary>
 		void set_enabled(bool enabled) override;
-
-		ui_manager* ui_mngr;
-
 		enum level {
 			ellipsoid,
 			complex
 		};
-		/// <summary>
-		/// Sets level choosen by player
-		/// </summary>
-		/// <param name="m"></param>
 		static void set_level(level m);
+		bool correctly_initialized = false;
+
+		/// <summary>
+		/// Activates or deactivates state
+		/// </summary>
+		// void set_enabled(bool enabled) override;
+
+		ui_manager* ui_mngr;
 
 	private:
 
@@ -52,7 +49,6 @@ namespace sky {
 		/// Sets final ranking
 		/// </summary>
 		void comunicate_end();
-
 	};
 }
 

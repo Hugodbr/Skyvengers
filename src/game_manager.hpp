@@ -50,16 +50,6 @@ namespace sky {
 		state_results* results = nullptr;
 
 		tasy::entity camera_ent;
-		tasy::entity player;
-
-		/// Basic methods for engine <-> game communication and regarding the main loop of the game
-		static void init();
-		static void release();
-
-		void start();
-		void update(float delta_time);
-		void fixed_update(float fixed_delta_time);
-		void exit();
 
 		/// <summary>
 		/// Getter for the game manager
@@ -74,7 +64,7 @@ namespace sky {
 		/// <summary>
 		/// Initializes the previously queued states.
 		/// </summary>
-		void init_states();
+		bool init_states();
 
 		/// <summary>
 		/// Updates the game state to the queued state, if any.
@@ -109,6 +99,15 @@ namespace sky {
 		/// </summary>
 		/// <param name="game_state">The state to be deleted.</param>
 		void queue_exit_state(game_state*);
+
+		tasy::entity player;
+		static bool init();
+		static void release();
+
+		bool start();
+		bool update(float delta_time);
+		void fixed_update(float fixed_delta_time);
+		void exit();
 
 		/// <summary>
 		/// Queues a specific state to be set as the active state at the end of the current game loop.

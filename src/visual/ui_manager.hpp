@@ -5,11 +5,8 @@
 namespace sky {
 
 	struct ui_manager {
-
-		ui_manager();
 		~ui_manager();
-
-		//Setters for the different ui sections
+		bool init();
 		void set_lap(int lap_number, int max_lap);
 		void set_time(double seconds_since_start);
 		void set_ranking(int ranking);
@@ -24,5 +21,7 @@ namespace sky {
 		};
 
 		tasy::entity text_ents[UI_ELEMS_COUNT];
+
+		bool entities_were_created = false;
 	};
 }

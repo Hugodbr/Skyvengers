@@ -7,7 +7,7 @@ namespace sky {
 	class game_state {
 
 	public:
-		virtual void init() {};
+		virtual bool init() { return true; };
 		virtual void update(float delta_time) = 0;
 		virtual void fixed_update(float fixed_delta_time) = 0;
 		virtual void exit() {};
