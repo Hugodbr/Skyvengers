@@ -20,11 +20,6 @@ namespace sky {
 		delete _singleton;
 	}
 
-	void game_manager::fixed_update(float fixed_delta_time)
-	{
-		current_state->fixed_update(fixed_delta_time);
-	}
-
 	void game_manager::exit()
 	{
 		current_state->exit();
@@ -207,6 +202,7 @@ namespace sky {
 	{
 		while (!states_to_init.empty()) {
 			auto* state = states_to_init.front();
+			current_state = state;
 			states_to_init.pop();
 			if (!state->init()) {
 				return false;
@@ -241,12 +237,6 @@ namespace sky {
 		_singleton->register_components(tasy::engine::get_engine());
 
 		return _singleton->start();
-	}
-
-	void game_manager::release() {
-		assert(_singleton);
-		_singleton->exit();
-		delete _singleton;
 	}
 
 	bool game_manager::start() {
@@ -284,16 +274,6 @@ namespace sky {
 	void game_manager::fixed_update(float fixed_delta_time)
 	{
 		current_state->fixed_update(fixed_delta_time);
-	}
-
-	void game_manager::exit()
-	{
-		current_state->exit();
-
-		delete game_loop;
-		delete main_menu;
-		delete results;
-		delete level_selection;
 	}
 
 	void game_manager::set_state_enabled(state s, bool enabled)
