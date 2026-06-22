@@ -95,23 +95,8 @@ for i=min_dancing_sinbad_x,max_dancing_sinbad_x,sinbad_x_delta do
         }
     })
 end
--- finish_line_pos.y = 20
 
--- for i=min_dancing_sinbad_x,max_dancing_sinbad_x,sinbad_x_delta do
---     table.insert(nivel, {
---         components = {
---             position = Position.new(Vec3.MakeVec3(finish_line_pos.x+i, finish_line_pos.y, finish_line_pos.z)),
---             orientation = Orientation.new(Quaternion.FromAxisAngle(Vec3.MakeVec3(1, 0, 0),pi)),
---             rendering_entity_descriptor = RenderingEntityDescriptor.MakeRenderingEntityDescriptor("Sinbad.mesh"),
---             dancing_sinbad_tag = DancingSinbadTag.new();
---         }
---     })
--- end
-
----------------------------
----------------------------
----------------------------
----------------------------
+------------------------
 local nivel_objects = {
     -- PLANE
     { pos = Vec3.MakeVec3(-19.342280, 6.281910, 61.638272), orient = Quaternion.MakeQuaternion(-0.000000, 0.327069, 0.000000, 0.945001), he = Vec3.MakeVec3(0.940000, 0.195000, 1.210000) },
@@ -202,12 +187,7 @@ for _, o in ipairs(nivel_objects) do
         }
     })
 end
----------------------------
----------------------------
----------------------------
----------------------------
 
--------------------
 -------------------
 local nivel_objects = {
     -- Cylinder
@@ -268,7 +248,7 @@ for _, o in ipairs(nivel_objects) do
         }
     })
 end
--------------------
+
 -------------------
 
 local waypoints_data = {
@@ -286,13 +266,9 @@ local waypoints_data = {
 }
 
 -- WAYPOINTS
--- WAYPOINTS
 for i=1, #waypoints_data,1 do
     table.insert(nivel, {
         components = {
-            -- world_image_descriptor = WorldImageDescriptor.MakeWorldImageDescriptor("assets/img/"..i..".png"),
-            -- rendering_entity_descriptor = RenderingEntityDescriptor.MakeRenderingEntityDescriptor("assets/3D/planes/planeG.mesh"),
-            -- scale = Scale.new(Vec3.MakeVec3(30,30,30)),
             sensor_box = SensorBox.new(Vec3.MakeVec3(240, 160, 5)),
             position = Position.new(waypoints_data[i].pos),
             orientation = Orientation.new(waypoints_data[i].ori),
@@ -348,7 +324,7 @@ table.insert(nivel, {
     }  
 })
 
--- música de fondo
+-- musica de fondo
 table.insert(nivel,{
     components = {
         speaker_bundle_flat = SpeakerBundleFlat.MakeSpeakerBundleFlat(
