@@ -4,6 +4,23 @@ setlocal
 set SOURCE_DIRECTORY="%~dp0"
 set ENGINE_DIRECTORY=%~dp0deps\ecstasy
 
+set REPO_URL=https://github.com/Proyecto3-FDI-UCM/2526-Grupo04-Skyvengers.git
+set BRANCH=main
+set REVISION=v0.2.1-sv
+
+if not exist ".git" (
+    git init || goto :error_gitinit
+    git remote add origin %REPO_URL% || goto :error_gitinit
+
+    git fetch --tags origin %BRANCH% || goto :error_gitinit
+    git reset --hard %REVISION% || goto :error_gitinit
+    goto :end_gitinit
+
+:error_gitinit
+    echo ERROR: Failed to initialize repository. & goto :end
+)
+:end_gitinit
+
 :: Ensure engine submodule is present
 git -C "%~dp0." submodule update --init --recursive
 if errorlevel 1 ( echo ERROR: Failed to initialize engine submodule. & goto :end )
