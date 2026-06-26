@@ -67,7 +67,7 @@ namespace sky
         tasy::vec3_f32 proj_uy = up.dot(tasy::UP) * tasy::UP;
 
         // Acceleration in forward direction
-        if (engine.get_key(tasy::input::Key::Space)) {
+        if (engine.get_key(tasy::input::Key::SPACE)) {
             player_acc_cmp.linear += forward * player_mov_decr.linear_acc;
         }
 

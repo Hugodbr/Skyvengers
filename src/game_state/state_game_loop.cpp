@@ -100,7 +100,7 @@ namespace sky {
 			ui_mngr->set_time(0.0);
 		}
 
-		if (engine.get_key_up(tasy::input::Key::Enter)) {
+		if (engine.get_key_up(tasy::input::Key::ENTER)) {
 			game_manager::get_game_manager().queue_state(sky::RESULTS);
 		}
 	}
