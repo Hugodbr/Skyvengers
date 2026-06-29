@@ -90,7 +90,7 @@ for i=min_dancing_sinbad_x,max_dancing_sinbad_x,sinbad_x_delta do
             scale = Scale.new(Vec3.MakeVec3(0.5,0.5,0.5)),
             position = Position.new(Vec3.MakeVec3(finish_line_pos.x+i, finish_line_pos.y, finish_line_pos.z-i)),
             orientation = Orientation.new(Quaternion.FromAxisAngle(Vec3.MakeVec3(0, 1, 0),pi/6)),
-            rendering_entity_descriptor = RenderingEntityDescriptor.MakeRenderingEntityDescriptor("Sinbad.mesh"),
+            rendering_entity_descriptor = RenderingEntityDescriptor.MakeRenderingEntityDescriptor("assets/3D/Sinbad.mesh"),
             dancing_sinbad_tag = DancingSinbadTag.new();
         }
     })
