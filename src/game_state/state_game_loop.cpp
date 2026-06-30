@@ -89,19 +89,23 @@ namespace sky {
 		coll_sys->update(delta_time);
 
 		auto fline_view = engine.iter<finish_line&>();
-		assert(fline_view.begin() != fline_view.end() && "[state_game_loop::init] NO FINISH LINE FOUND.");
-		
-		auto [fline, fl_cmp] = *fline_view.begin();
-		if (fl_cmp.curr_lap > 0) {
-			ui_mngr->set_time(chrono->get_time_seconds());
-			ui_mngr->set_lap(fl_cmp.curr_lap, fl_cmp.num_laps);
+		if (fline_view.begin() == fline_view.end()) {
+			tasy::log("[state_game_loop::init] NO FINISH LINE FOUND.");
+			engine.demand_exit();
 		}
 		else {
-			ui_mngr->set_time(0.0);
-		}
+			auto [fline, fl_cmp] = *fline_view.begin();
+			if (fl_cmp.curr_lap > 0) {
+				ui_mngr->set_time(chrono->get_time_seconds());
+				ui_mngr->set_lap(fl_cmp.curr_lap, fl_cmp.num_laps);
+			}
+			else {
+				ui_mngr->set_time(0.0);
+			}
 
-		if (engine.get_key_up(tasy::input::Key::ENTER)) {
-			game_manager::get_game_manager().queue_state(sky::RESULTS);
+			if (engine.get_key_up(tasy::input::Key::ENTER)) {
+				game_manager::get_game_manager().queue_state(sky::RESULTS);
+			}
 		}
 	}
 

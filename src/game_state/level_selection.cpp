@@ -42,5 +42,8 @@ void sky::state_level_selection::update(float delta_time)
 		}
 		++i;
 	}
-	assert(i == 3 && "In level selection there should be 3 buttons, but a different number was found");
+	if (i != 3) {
+		tasy::log("In level selection there should be 3 buttons, but a different number was found");
+		tasy::engine::get_engine().demand_exit();
+	}
 }

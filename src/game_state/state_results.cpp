@@ -33,7 +33,10 @@ namespace sky {
 			txt.text = tasy::format_as_clock_min_sec_mill(seconds_since_start);
 			++idx;
 		}
-		assert(idx == 1 && "None or More than one time counter were found on this scene. There should be exactly 1");
+		if (idx != 1) {
+			tasy::log("None or More than one time counter were found on this scene. There should be exactly 1");
+			eng.demand_exit();
+		}
 		(void)idx;
 
 		return true;
