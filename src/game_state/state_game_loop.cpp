@@ -84,7 +84,8 @@ namespace sky {
 			return false;
 		}
 		//engine.set_physics_enable(false);
-		for (auto [ent, the_dancing_sinbad_tag] : engine.iter_leading<sky::dancing_sinbad_tag>()) {
+		for (auto [ent, the_dancing_sinbad_tag, rendering_entity] : engine.iter_leading<sky::dancing_sinbad_tag, tasy::rendering_entity>()) {
+			(void)rendering_entity;
 			engine.play_animation(ent, "Dance");
 		}
 
