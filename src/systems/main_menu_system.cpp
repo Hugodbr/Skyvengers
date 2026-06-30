@@ -1,6 +1,7 @@
 #include "main_menu_system.hpp"
 
 #include <tasy_engine.hpp>
+#include <tasy_game_api.hpp>
 
 #include "../components/game_components.hpp"
 #include "../game_manager.hpp"
@@ -25,5 +26,8 @@ void sky::main_menu_system::update()
 		}
 		++buts;
 	}
-	assert(buts == 2 && "expected 1 menu start button but either 0 or more were found");
+	if (buts != 2) {
+		tasy::log("Expected 2 start menu buttons but either too many or too few were found.");
+		tasy::engine::get_engine().demand_exit();
+	}
 }
