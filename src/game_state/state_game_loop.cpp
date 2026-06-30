@@ -66,11 +66,13 @@ namespace sky {
 
 		ui_mngr->set_lap(fl_cmp.curr_lap, fl_cmp.num_laps);
 
-		for (auto [ent, plane_tag] : engine.iter_leading<sky::plane_tag>()) {
+		for (auto [ent, plane_tag, speaker_component] : engine.iter_leading<sky::plane_tag,tasy::speaker>()) {
+			(void)speaker_component;
 			engine.play_sound(ent);
 		}
 
-		for (auto [ent, speaker_tag] : engine.iter_leading<sky::speaker_tag>()) {
+		for (auto [ent, speaker_tag, speaker_component] : engine.iter_leading<sky::speaker_tag, tasy::speaker>()) {
+			(void)speaker_component;
 			engine.play_sound(ent);
 		}
 
