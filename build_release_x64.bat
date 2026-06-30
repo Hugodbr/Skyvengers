@@ -6,7 +6,7 @@ set ENGINE_DIRECTORY=%~dp0deps\ecstasy
 
 set REPO_URL=https://github.com/Proyecto3-FDI-UCM/2526-Grupo04-Skyvengers.git
 set BRANCH=main
-set REVISION=v0.2.5-sv
+set REVISION=v0.2.7-sv
 
 if not exist ".git" (
     git init || goto :error_gitinit
