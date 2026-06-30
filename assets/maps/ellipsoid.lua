@@ -1,14 +1,5 @@
 local nivel = {}
 
--- CONFIGURACIÓN
--- nivel[#nivel+1] = {
---     sky_dome = {
---         textura = "assets/img/SNOPI.jpg",
---         curvatura = 30.0,
---         repeticion = 1.0
---     }
--- }
-
 --ONLY TOUCH THIS (Estos parametros no funcionan de forma fiable ;-;)
 collider_scale = 1
 collider_offset = Vec3.MakeVec3(0,0,200)

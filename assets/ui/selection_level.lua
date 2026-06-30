@@ -25,7 +25,7 @@ table.insert(level,
 {
     components = {
         image_descriptor_rect_panel_bundle = ImageDescriptorRectPanelBundle.MakeImageDescriptorRectPanelBundleVisible(
-            "assets/img/SNOPI.jpg",
+            "assets/img/SNOPI.png",
             Rect.MakeRectCentered(
                 Vec2.MakeVec2(0.5-(but_separation+half_but_x),but_start_y),
                 buttons_size
@@ -39,7 +39,7 @@ table.insert(level,
 {
     components = {
         image_descriptor_rect_panel_bundle = ImageDescriptorRectPanelBundle.MakeImageDescriptorRectPanelBundleVisible(
-            "assets/img/SNOPI.jpg",
+            "assets/img/SNOPI.png",
             Rect.MakeRectCentered(
                 Vec2.MakeVec2(0.5+(but_separation+half_but_x),but_start_y),
                 buttons_size
@@ -56,7 +56,7 @@ table.insert(level,
 {
     components = {
         image_descriptor_rect_panel_bundle = ImageDescriptorRectPanelBundle.MakeImageDescriptorRectPanelBundleVisible(
-            "assets/img/SNOPI.jpg",
+            "assets/img/SNOPI.png",
             Rect.MakeRectCentered(
                 Vec2.MakeVec2(0.5,0.8),
                 buttons_size
