@@ -30,7 +30,11 @@ namespace sky {
         tasy::engine& engine = tasy::engine::get_engine();
 
         auto cam_view = engine.iter_leading<tasy::camera>();
-        assert(cam_view.begin() != cam_view.end() && "[camera_system::create_camera] NO CAMERA FOUND.");
+        if (cam_view.begin() == cam_view.end()) {
+            tasy::log("[camera_system::create_camera] NO CAMERA FOUND.");
+            engine.demand_exit();
+            return;
+        }
     }
 
     void camera_system::update_third_person_camera()
@@ -38,11 +42,19 @@ namespace sky {
         tasy::engine& engine = tasy::engine::get_engine();
 
         auto cam_view = engine.iter_leading<tasy::camera, tasy::position&>();
-        assert(cam_view.begin() != cam_view.end() && "[camera_system::update_third_person_camera] NO CAMERA FOUND.");
+        if (cam_view.begin() == cam_view.end()) {
+            tasy::log("[camera_system::update_third_person_camera] NO CAMERA FOUND.");
+            engine.demand_exit();
+            return;
+        }
         auto [camera, cam_cmp, cam_pos_cmp] = *cam_view.begin();
 
         auto player_view = engine.iter_leading<sky::player_tag, tasy::position&, tasy::orientation&>();
-        assert(player_view.begin() != player_view.end() && "[camera_system::update_third_person_camera] NO PLAYER FOUND.");
+        if (player_view.begin() == player_view.end()) {
+            tasy::log("[camera_system::update_third_person_camera] NO PLAYER FOUND.");
+            engine.demand_exit();
+            return;
+        }
         auto [player, player_tag, player_pos_cmp, player_ori_cmp] = *player_view.begin();
 
         // Player position

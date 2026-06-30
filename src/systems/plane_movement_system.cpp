@@ -20,7 +20,11 @@ namespace sky
         tasy::engine& engine = tasy::engine::get_engine();
 
         auto player_view = engine.iter_leading<sky::player_tag>();
-        assert(player_view.begin() != player_view.end() && "[plane_movement_system::update_player] NO PLAYER FOUND.");
+        if (player_view.begin() == player_view.end()) {
+            tasy::log("[plane_movement_system::init] NO PLAYER FOUND.");
+            engine.demand_exit();
+            return;
+        }
         auto [player, player_tag] = *player_view.begin();
 
         way_points = std::vector<tasy::vec3_f32>(0);
@@ -49,7 +53,11 @@ namespace sky
         tasy::engine& engine = tasy::engine::get_engine();
 
         auto player_view = engine.iter_leading<sky::player_tag, tasy::acceleration&, tasy::velocity&, tasy::orientation, sky::movement_descriptor_player>();
-        assert(player_view.begin() != player_view.end() && "[plane_movement_system::update_player] NO PLAYER FOUND.");
+        if (player_view.begin() == player_view.end()) {
+            tasy::log("[plane_movement_system::update_player] NO PLAYER FOUND.");
+            engine.demand_exit();
+            return;
+        }
         auto [player, player_tag, player_acc_cmp, player_vel_cmp, player_ori_cmp, player_mov_decr] = *player_view.begin();
 
         tasy::vec3_f32 forward = tasy::forward_world_Z<float>(tasy::versor_f32::from(player_ori_cmp.ori));

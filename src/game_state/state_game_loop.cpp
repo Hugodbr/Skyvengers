@@ -24,10 +24,18 @@ namespace sky {
 		cam_sys->init();
 
 		auto cam_view = engine.iter_leading< tasy::camera, tasy::position&>();
-		assert(cam_view.begin() != cam_view.end() && "[state_game_loop::init] NO CAMERA FOUND.");
+		if (cam_view.begin() == cam_view.end()) {
+			tasy::log("[state_game_loop::init] NO CAMERA FOUND.");
+			engine.demand_exit();
+			return false;
+		}
 
 		auto player_view = engine.iter_leading<sky::player_tag, tasy::position&, tasy::orientation&, tasy::aabb>();
-		assert(player_view.begin() != player_view.end() && "[camera_system::update_third_person_camera] NO PLAYER FOUND.");
+		if (player_view.begin() == player_view.end()) {
+			tasy::log("[state_game_loop::init] NO PLAYER FOUND.");
+			engine.demand_exit();
+			return false;
+		}
 		auto [player, player_tag, player_pos_cmp, player_ori_cmp, aabb] = *player_view.begin();
 		game_manager::get_game_manager().player = player;
 
@@ -48,7 +56,11 @@ namespace sky {
 		}
 
 		auto fline_view = engine.iter<finish_line&>();
-		assert(fline_view.begin() != fline_view.end() && "[state_game_loop::init] NO FINISH LINE FOUND.");
+		if (fline_view.begin() == fline_view.end()) {
+			tasy::log("[state_game_loop::init] NO FINISH LINE FOUND.");
+			engine.demand_exit();
+			return false;
+		}
 		
 		auto [fline, fl_cmp] = *fline_view.begin();
 
@@ -89,23 +101,17 @@ namespace sky {
 		coll_sys->update(delta_time);
 
 		auto fline_view = engine.iter<finish_line&>();
-		if (fline_view.begin() == fline_view.end()) {
-			tasy::log("[state_game_loop::init] NO FINISH LINE FOUND.");
-			engine.demand_exit();
+		auto [fline, fl_cmp] = *fline_view.begin();
+		if (fl_cmp.curr_lap > 0) {
+			ui_mngr->set_time(chrono->get_time_seconds());
+			ui_mngr->set_lap(fl_cmp.curr_lap, fl_cmp.num_laps);
 		}
 		else {
-			auto [fline, fl_cmp] = *fline_view.begin();
-			if (fl_cmp.curr_lap > 0) {
-				ui_mngr->set_time(chrono->get_time_seconds());
-				ui_mngr->set_lap(fl_cmp.curr_lap, fl_cmp.num_laps);
-			}
-			else {
-				ui_mngr->set_time(0.0);
-			}
+			ui_mngr->set_time(0.0);
+		}
 
-			if (engine.get_key_up(tasy::input::Key::ENTER)) {
-				game_manager::get_game_manager().queue_state(sky::RESULTS);
-			}
+		if (engine.get_key_up(tasy::input::Key::ENTER)) {
+			game_manager::get_game_manager().queue_state(sky::RESULTS);
 		}
 	}
 

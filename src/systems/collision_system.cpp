@@ -25,7 +25,11 @@ namespace sky
         tasy::engine& engine = tasy::engine::get_engine();
 
         auto player_view = engine.iter<tasy::position&, tasy::orientation&, sky::player_tag&>();
-        assert(player_view.begin() != player_view.end() && "[camera_system::update_third_person_camera] NO PLAYER FOUND.");
+        if (player_view.begin() == player_view.end()) {
+            tasy::log("[collision_system::init] NO PLAYER FOUND.");
+            engine.demand_exit();
+            return;
+        }
         auto [player, player_pos_cmp, player_ori_cmp, player_tag] = *player_view.begin();
 
         int waypoint_count = 0;
